@@ -1,2 +1,64 @@
-# local-ai-deployment-lab
-A research and engineering project exploring local LLM deployment, model quantization, performance benchmarking, and resource-efficient edge AI.
+# Local AI Deployment Lab
+
+A local research and engineering sandbox for studying large language model (LLM) quantization, inference benchmarking, and resource-efficient edge deployment.
+
+## Research objectives
+
+- Compare model precision and quantization methods with reproducible experiments.
+- Measure model size, RAM/VRAM use, latency, throughput and output quality under controlled conditions.
+- Investigate CPU/GPU inference trade-offs and deployment constraints on resource-limited devices.
+- Document experiment configurations, measurements, limitations and repeatability.
+
+## Initial scope and planned technologies
+
+The initial focus is small open-weight LLMs, local inference, quantization formats (such as GGUF), and controlled comparisons of hardware/resource usage. Model selection, benchmarks, evaluation datasets and runtime installations will be defined in later phases.
+
+Planned technologies (not installed or validated by project initialization): Python 3.12, PyTorch, CUDA Toolkit, llama.cpp, Ollama, CMake and C/C++; WSL2 and Docker may be considered after explicit approval if needed. No model weights or research packages have been downloaded or installed during this phase.
+
+## Current development status
+
+- P0.1 Environment Audit: previously passed; available findings rechecked and recorded in [docs/environment-audit.md](docs/environment-audit.md).
+- P0.1-A Workspace Permission Check: previously passed; write access demonstrated by repository initialization.
+- Project initialization: folder structure, isolated Python 3.12.10 environment, Git protections and documentation established. No experimental functionality implemented.
+
+| Directory | Purpose |
+| --- | --- |
+| `configs/` | Versioned configuration templates |
+| `scripts/` | Setup, validation and experiment scripts |
+| `src/` | Research implementation |
+| `benchmarks/` | Benchmark definitions and harnesses |
+| `datasets/` | Local data; only reviewed small fixtures in `curated/` |
+| `models/` | Local model weights and assets (ignored) |
+| `tools/` | Local downloaded tools (ignored) |
+| `cache/` | Local caches and temporary files (ignored) |
+| `results/` | Generated output; sanitized, approved results in `approved/` |
+| `tests/` | Automated checks |
+| `docs/` | Audit notes, methodology and research documentation |
+
+## Verified development hardware
+
+| Component | Specification |
+| --- | --- |
+| OS / architecture | Windows, build 26300; AMD64 (x86-64) |
+| CPU | Intel (exact marketing model not verified); 24 physical cores / 24 logical processors reported by OS |
+| RAM | 31.43 GiB usable; 15.75 GiB available at audit |
+| GPU | NVIDIA GeForce RTX 5070 Laptop GPU; 8151 MiB VRAM reported by NVIDIA-SMI |
+| NVIDIA driver | 616.56; CUDA UMD version 13.4 reported by NVIDIA-SMI |
+| Project drive free space | Approximately 813 GiB at audit |
+
+The CUDA Toolkit and actual CUDA computation are not verified. Available memory and drive space vary over time. See the audit for verification limitations.
+
+## Local Python environment
+
+Use the repository-specific `.venv`, created from an existing standalone Python 3.12.10 installation. Do not use another project's environment or the default `python` launcher. From the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -m pip --version
+```
+
+No activation or system PATH changes are necessary. The virtual environment is ignored by Git, and contains only the bootstrapped pip at initialization.
+
+## Project isolation and system protection
+
+[AGENTS.md](AGENTS.md) is the mandatory operational policy. All project writes must stay inside the authorized repository, including environments, downloaded assets, caches and temporary files. No global installations, other-project changes, system configuration changes, administrator operations, or system-level software installations are permitted without the required explicit approval. Stop before any external write or elevation; never bypass the sandbox. Do not publish personal identifiers, full machine-specific paths, credentials, raw sensitive data or unapproved artifacts. Do not automatically commit or push.
