@@ -21,6 +21,7 @@ Planned technologies (not installed or validated by project initialization): Pyt
 - P0.1-A Workspace Permission Check: previously passed; write access demonstrated by repository initialization.
 - Project initialization: folder structure, isolated Python 3.12.10 environment, Git protections and documentation established. No experimental functionality implemented.
 - P0.3 Portable llama.cpp CPU runtime: PASS. Official stable v1.2.0 / matching b13368 binary installed locally under `tools/llama.cpp/cpu/`; archive SHA-256, safe extraction, x86-64 executable/DLL architecture and four requested executable startup checks verified. CPU/GPU model inference, actual quantization, benchmarking workloads and API serving remain unverified. See [docs/llama-cpp-setup.md](docs/llama-cpp-setup.md).
+- P0.4 First CPU inference: PASS. Official Qwen2.5-1.5B-Instruct FP16 GGUF SHA-256 verified; three CPU-only local inference smoke tests passed at 1024 context, 4 threads and 64-token limit. See [docs/cpu-inference-verification.md](docs/cpu-inference-verification.md). GPU inference, quantization and formal benchmarking remain unverified.
 
 | Directory | Purpose |
 | --- | --- |
