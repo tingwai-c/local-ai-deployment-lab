@@ -13,7 +13,7 @@ A local research and engineering sandbox for studying large language model (LLM)
 
 The initial focus is small open-weight LLMs, local inference, quantization formats (such as GGUF), and controlled comparisons of hardware/resource usage. Model selection, benchmarks, evaluation datasets and runtime installations will be defined in later phases.
 
-Planned technologies (not installed or validated by project initialization): Python 3.12, PyTorch, CUDA Toolkit, llama.cpp, Ollama, CMake and C/C++; WSL2 and Docker may be considered after explicit approval if needed. No model weights or research packages have been downloaded or installed during this phase.
+Planned technologies (not installed or validated by project initialization): Python 3.12, PyTorch, CUDA Toolkit, llama.cpp, Ollama, CMake and C/C++; WSL2 was subsequently validated in P0.5 (manual reported evidence); Docker may be considered after explicit approval if needed. No model weights or research packages have been downloaded or installed during this phase.
 
 ## Current development status
 
@@ -23,6 +23,7 @@ Planned technologies (not installed or validated by project initialization): Pyt
 - P0.3 Portable llama.cpp CPU runtime: PASS. Official stable v1.2.0 / matching b13368 binary installed locally under `tools/llama.cpp/cpu/`; archive SHA-256, safe extraction, x86-64 executable/DLL architecture and four requested executable startup checks verified. CPU/GPU model inference, actual quantization, benchmarking workloads and API serving remain unverified. See [docs/llama-cpp-setup.md](docs/llama-cpp-setup.md).
 - P0.4 First CPU inference: PASS. Official Qwen2.5-1.5B-Instruct FP16 GGUF SHA-256 verified; three CPU-only local inference smoke tests passed at 1024 context, 4 threads and 64-token limit. See [docs/cpu-inference-verification.md](docs/cpu-inference-verification.md). Quantization and formal benchmarking remain unverified.
 - P0.4-B GPU inference: PASS. Portable CUDA 13.5 build b13368 successfully used RTX 5070 Laptop GPU with driver 616.56; three FP16 smoke tests verified 29/29 layer offload. See [docs/gpu-inference-verification.md](docs/gpu-inference-verification.md).
+- P0.5 WSL2 / Linux deployment validation: PASS (manual reported evidence). Ubuntu 24.04.5 LTS on WSL2, llama.cpp b13368 and verified Qwen2.5 FP16 model; Linux CPU and GPU smoke tests returned 6/6 correct responses, with mean generation speeds of 10.90 and 76.60 tokens/s respectively (7.03x), and GPU offload of 29/29 layers in all three GPU tests. See [docs/wsl2-linux-deployment.md](docs/wsl2-linux-deployment.md) for troubleshooting, safety checks and limitations. Formal benchmarking and independent reproduction remain unverified.
 
 | Directory | Purpose |
 | --- | --- |
@@ -49,7 +50,7 @@ Planned technologies (not installed or validated by project initialization): Pyt
 | NVIDIA driver | 616.56; CUDA UMD version 13.4 reported by NVIDIA-SMI |
 | Project drive free space | Approximately 813 GiB at audit |
 
-The CUDA Toolkit and actual CUDA computation are not verified. Available memory and drive space vary over time. See the audit for verification limitations.
+The CUDA Toolkit installation is not verified; CUDA runtime inference was validated in P0.4-B, and Linux GPU inference was subsequently reported in P0.5. Available memory and drive space vary over time. See the audit for verification limitations.
 
 ## Local Python environment
 
