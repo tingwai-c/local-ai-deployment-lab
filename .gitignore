@@ -307,3 +307,12 @@ secrets.*
 *.secrets
 /configs/local/
 /configs/*.local.*
+
+# Docker image exports and virtual disk artifacts
+*.tar.xz
+*.tar.bz2
+*.tar.zst
+*.vhd
+*.vhdx
+*.avhd
+*.avhdx

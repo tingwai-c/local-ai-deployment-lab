@@ -13,7 +13,7 @@ A local research and engineering sandbox for studying large language model (LLM)
 
 The initial focus is small open-weight LLMs, local inference, quantization formats (such as GGUF), and controlled comparisons of hardware/resource usage. Model selection, benchmarks, evaluation datasets and runtime installations will be defined in later phases.
 
-Planned technologies (not installed or validated by project initialization): Python 3.12, PyTorch, CUDA Toolkit, llama.cpp, Ollama, CMake and C/C++; WSL2 was subsequently validated in P0.5 (manual reported evidence); Docker may be considered after explicit approval if needed. No model weights or research packages have been downloaded or installed during this phase.
+Planned technologies (not installed or validated by project initialization): Python 3.12, PyTorch, CUDA Toolkit, llama.cpp, Ollama, CMake and C/C++; WSL2 was subsequently validated in P0.5 and Docker CPU container deployment in P0.6 (manual reported evidence); GPU container inference remains unverified. No model weights or research packages have been downloaded or installed during this phase.
 
 ## Current development status
 
@@ -24,6 +24,7 @@ Planned technologies (not installed or validated by project initialization): Pyt
 - P0.4 First CPU inference: PASS. Official Qwen2.5-1.5B-Instruct FP16 GGUF SHA-256 verified; three CPU-only local inference smoke tests passed at 1024 context, 4 threads and 64-token limit. See [docs/cpu-inference-verification.md](docs/cpu-inference-verification.md). Quantization and formal benchmarking remain unverified.
 - P0.4-B GPU inference: PASS. Portable CUDA 13.5 build b13368 successfully used RTX 5070 Laptop GPU with driver 616.56; three FP16 smoke tests verified 29/29 layer offload. See [docs/gpu-inference-verification.md](docs/gpu-inference-verification.md).
 - P0.5 WSL2 / Linux deployment validation: PASS (manual reported evidence). Ubuntu 24.04.5 LTS on WSL2, llama.cpp b13368 and verified Qwen2.5 FP16 model; Linux CPU and GPU smoke tests returned 6/6 correct responses, with mean generation speeds of 10.90 and 76.60 tokens/s respectively (7.03x), and GPU offload of 29/29 layers in all three GPU tests. See [docs/wsl2-linux-deployment.md](docs/wsl2-linux-deployment.md) for troubleshooting, safety checks and limitations. Formal benchmarking and independent reproduction remain unverified.
+- P0.6 Docker container deployment: PASS (manual reported evidence). Docker Engine 29.1.3, Ubuntu 24.04 CPU image and llama.cpp b13368; three CPU inference smoke tests returned 3/3 correct answers with exit codes 0, 0, 0 and mean generation speed of 11.33 tokens/s (mean prompt processing: 89.53 tokens/s). Reported security controls were applied at container runtime; GPU container inference is deferred and NOT VERIFIED. Final reported service state: docker.service, docker.socket, containerd.service and ubuntu-fan.service inactive and disabled after authorized manual shutdown; Docker installation and images retained. See [docs/docker-container-deployment.md](docs/docker-container-deployment.md) and [docker/cpu/Dockerfile](docker/cpu/Dockerfile).
 
 | Directory | Purpose |
 | --- | --- |
@@ -37,6 +38,7 @@ Planned technologies (not installed or validated by project initialization): Pyt
 | `cache/` | Local caches and temporary files (ignored) |
 | `results/` | Generated output; sanitized, approved results in `approved/` |
 | `tests/` | Automated checks |
+| `docker/` | Versioned container build recipes (runtime archives and image exports ignored) |
 | `docs/` | Audit notes, methodology and research documentation |
 
 ## Verified development hardware
