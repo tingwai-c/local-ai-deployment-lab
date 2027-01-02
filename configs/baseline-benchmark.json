@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.1.1",
   "protocol_id": "ladl-fp16-baseline-v1",
   "stage": "P1.1",
   "status": "revised_pilot_only_formal_not_executed",
@@ -239,6 +239,7 @@
         1
       ],
       "max_points_per_item": 4,
+      "justification_required_for_scores": [0],
       "score": "sum four criteria; report per criterion and mean normalized score out of 100; no equivalence to objective accuracy",
       "review": "blind randomized response IDs, same rubric and reviewer for all conditions; prefer two independent reviewers and report agreement and adjudication; if one reviewer label single-rater",
       "denominator": "8 scheduled subjective items x 4 points; failed/missing responses score 0 in intent-to-test summary; report valid-only score and coverage separately",
@@ -856,6 +857,13 @@
       "version": "1.1.0",
       "date": "2027-01-01",
       "description": "User-approved: llama-completion.exe for raw fixed-length performance only; llama-cli.exe for conversational quality; preserve all workloads, controls, schedule, scoring, model and backend settings. Enable verbose prompt evidence and literal no-escape for raw performance; ignore EOS only there."
+    },
+    {
+      "version": "1.1.1",
+      "date": "2027-01-02",
+      "description": "User-authorized after completed FP16 manual scoring and before backend unblinding: require a short justification for score 0 only; justification for score 1 is optional. Reduce clerical burden while preserving all human scores, reasons, rubrics, questions, raw responses and other experimental requirements. Apply the same rule to FP16 and all future quantized models.",
+      "previous_config_sha256": "d85d72c14fabeae0fb4609117c5872637c9eb9b6ab1267a6d1ccc8a0e7f130e4",
+      "previous_methodology_sha256": "e7f98acfe32732d7fb7b91baca4ce8514b3c9da788c93c5b0efe5ec5b57a05cb"
     }
   ]
 }

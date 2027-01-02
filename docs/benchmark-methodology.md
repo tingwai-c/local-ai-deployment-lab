@@ -2,7 +2,7 @@
 
 **Date:** 2027-01-01  
 **Status:** DESIGN REVISED; formal benchmark execution and quantization NOT VERIFIED. See P1.2 automation report for pilot evidence.
-**Protocol:** `ladl-fp16-baseline-v1`, version 1.1.0 (user-approved revision). Machine-readable source of truth: [configs/baseline-benchmark.json](../configs/baseline-benchmark.json).
+**Protocol:** `ladl-fp16-baseline-v1`, version 1.1.1 (user-approved revision). Machine-readable source of truth: [configs/baseline-benchmark.json](../configs/baseline-benchmark.json).
 
 ## Revision history
 
@@ -10,6 +10,9 @@
 | --- | --- | --- |
 | 1.0.0 | 2027-01-01 | Original design used llama-cli for both tracks. P1.2 found the pinned CLI lacks `--no-conversation`; raw performance was blocked. Original quality pilots and parser-correction history are retained in the automation report and ignored raw records. |
 | 1.1.0 | 2027-01-01 | User-approved explicit split: `llama-completion.exe` for fixed-length raw-text performance and `llama-cli.exe` for conversational quality. Performance uses `--no-conversation --ignore-eos --verbose-prompt --no-escape`; quality retains normal EOS and original chat-template behavior. Fixed model/build, backends, settings, workloads, repetitions and scoring unchanged. No formal execution authorized. |
+| 1.1.1 | 2027-01-02 | User-authorized minor revision: score 0 requires a short justification; score 1 does not. Authorized after FP16 human scoring but before backend unblinding. Reduces clerical burden without changing any scores, criteria, data, or other requirements; identical rule for FP16 and all future quantized models. |
+
+The version 1.1.0 configuration SHA-256 was `d85d72c14fabeae0fb4609117c5872637c9eb9b6ab1267a6d1ccc8a0e7f130e4` and methodology SHA-256 was `e7f98acfe32732d7fb7b91baca4ce8514b3c9da788c93c5b0efe5ec5b57a05cb`. Existing inference sessions remain attributed to v1.1.0; v1.1.1 changes only the manual justification requirement, not inference or scoring. Historical files remain in Git history.
 
 The version 1.0.0 configuration SHA-256 was `ba944a877083a2a11a513467d0e4e5500163e25043891ccfe053878b4f65a200`. Git history retains the prior methodology and configuration. New sessions record v1.1 hashes; never overwrite or merge pilot data from v1.0. Both tracks use pinned executables in the same existing CPU/CUDA directories; performance timing and token-counter provenance are completion-specific, not interchangeable with conversational quality or synthetic llama-bench.
 
@@ -100,7 +103,7 @@ An objective answer has a predetermined accepted string. Apply Unicode NFC and s
 
 ### Subjective scoring
 
-Each subjective item has four task-specific binary criteria in the JSON. Award 1 only if the criterion is satisfied, else 0; no half points. The criteria specify key factual content, fidelity, readability and requested format as appropriate. Example S03 asks for a two-sentence library summary; its four checks are weekday hours extended by two hours, unchanged weekend hours, both increased visits and greater staff workload, and no invented facts with at most two sentences. This is a reference rubric rather than an exact reference sentence, so valid paraphrases can succeed. Preserve raw replies and a short justification per criterion. The total is 0–4 per item; normalized aggregate = points / (8 × 4) × 100, failed/missing outputs score zero; separately report valid-only score and coverage. Do not combine subjective score with objective accuracy.
+Each subjective item has four task-specific binary criteria in the JSON. Award 1 only if the criterion is satisfied, else 0; no half points. The criteria specify key factual content, fidelity, readability and requested format as appropriate. Example S03 asks for a two-sentence library summary; its four checks are weekday hours extended by two hours, unchanged weekend hours, both increased visits and greater staff workload, and no invented facts with at most two sentences. This is a reference rubric rather than an exact reference sentence, so valid paraphrases can succeed. Preserve raw replies and all entered justifications. A score of 0 requires a short justification; a score of 1 does not require one (optional). Use the same requirement for FP16 and every future quantized model. The total is 0–4 per item; normalized aggregate = points / (8 × 4) × 100, failed/missing outputs score zero; separately report valid-only score and coverage. Do not combine subjective score with objective accuracy.
 
 Use anonymized response IDs, hide model precision/backend and performance data, randomize presentation with recorded order, and keep each rating before revealing other outputs for the same item. Prefer two independent human reviewers with per-criterion agreement and adjudication of disagreements; if only one is available, label results single-rater and preserve that reviewer and rubric for P2 where possible. No external LLM judge. Preserve all raw ratings, final adjudicated scores and reasons. A response ending at the 128-token cap is flagged as truncated; score actual visible content with the same rubric, not an imagined continuation. Report failure/truncation counts. This is not a broad standardized capability benchmark and does not establish generalization beyond these tasks.
 

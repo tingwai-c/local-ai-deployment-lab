@@ -572,7 +572,7 @@ def quality_exports(c, rows, out):
         for crit in x["criteria"]:
             lines += [f"{crit['id']}: {crit['description']}","Score (0 or 1): ____", "Reason: ____", ""]
         (cards/f"{i:02d}-{x['response_id']}.txt").write_text("\n".join(lines)+"\n",encoding="utf-8")
-    (cards/"README.txt").write_text("Open only one numbered response card at a time in order. Save each binary score and reason before opening the next card. Do not open the parent raw logs, private map, objective summary or other output for the same question before saving ratings. Use a reviewer pseudonym; preferably two independent reviewers with separate saved scores and adjudication. Missing/failed replies are not scored by reviewers; they remain zero in intent-to-test scoring. No scores have been entered.\n",encoding="utf-8")
+    (cards/"README.txt").write_text("Open only one numbered response card at a time in order. Save each binary score before opening the next card. A score of 0 requires a short justification; a score of 1 does not require one. Do not open the parent raw logs, private map, objective summary or other output for the same question before saving ratings. Use a reviewer pseudonym; preferably two independent reviewers with separate saved scores and adjudication. Missing/failed replies are not scored by reviewers; they remain zero in intent-to-test scoring. No scores have been entered.\n",encoding="utf-8")
 
 
 def run_trials(c, chash, evidence, track, plan, out, prompt_manifest=None, pilot=False):

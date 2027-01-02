@@ -71,3 +71,57 @@ Reviewer scale: each of four criteria is 0 or 1 (no partial credit); sum 0-4 per
 All 48 resource gates passed unchanged. Entry CPU mean 2.24-6.02%, GPU mean 2.59-6.00%, GPU temp 42-44 C, free VRAM 6988-7026 MiB, available RAM 20.41-20.72 GiB, disk free 798.82-798.85 GiB, AC connected. Finish-to-next-start gaps 20.11-20.17 s (>=15 s). Final five-second snapshot: available RAM 20.60 GiB, disk free 798.82 GiB, CPU mean 4.04%, GPU mean 4.94%, GPU last temperature 42 C, VRAM used 881 MiB, reported free 7011 MiB, AC connected. Both harness sessions exited 0; post-session zero residual llama processes. Existing power profile, full-system snapshot and unintended external writes beyond observed evidence NOT VERIFIED. No intentional/observed external project writes, drivers/Windows/system settings changes, administrator actions, dependencies, WSL/Docker execution, device power changes, quantization, external AI, commit or push.
 
 Raw pilot and formal ledgers, CSV, native logs/stdout/stderr/telemetry, original and reviewed exports and private mappings remain in Git-ignored locations. Dataset/model/config/protocol immutable. Review is a separate derived interpretation rather than a replacement of measured raw data. P1.4 inference and objective evaluation complete; **manual subjective rating remains pending**. P1.5 and P2 not executed.
+
+
+---
+
+## Finalization - 2027-01-02 (local), protocol v1.1.1
+
+**P1.4 COMPLETE / PASS.** Formal inference and objective scores remain the v1.1.0 results above. Human ratings were completed while blinded, then the user explicitly authorized v1.1.1 before CPU/GPU unblinding. This minor post-scoring, pre-unblinding revision changes only justification documentation: score 0 requires a short reason; score 1 does not. Rationale: reduce clerical burden without changing any binary score, question, criterion, rubric, raw response, measurement, denominator or experimental treatment. Apply identically to FP16 and all future quantized models. The chronology is recorded to disclose this post-scoring protocol change rather than imply the rule was preregistered. All existing scores and reasons remain untouched.
+
+Current config SHA-256: `749aae02b8884d8be5901d66ae8f593494bae960d61cb2980d09c7f93cd17c7b`; current methodology SHA-256: `ce6fba93a3332f965ae77b653b249e1aff4a75970cd18eb9b21747799cbc3a2b`. Original v1.1.0 config/methodology hashes and inference provenance remain above and in the original manifests. No historical data was rewritten. All 13 offline harness tests pass; no additional inference, quantization or model modification.
+
+### Manual review validation (before unblinding)
+
+- 16/16 unique response IDs and original prompt/response/rubric integrity verified against the reviewed blind export.
+- 64/64 binary scores validated, including underscores surrounding score digits; all 62 score-1 values and 2 score-0 values preserved. Both required zero-score reasons present; 62 optional positive reasons blank. One consistent reviewer pseudonym; no missing required fields or identical-response scoring conflicts found. No automatic adjustment, no fabricated reasons or scores.
+- Validation and raw-field blind ratings written to the ignored `manual-ratings-v1.1.1/` directory under `reviewed-quality-3087bb08/` **before** resolving the mapping. The 16 original card file SHA-256 values were preserved and rechecked after unblinding. Mapping is one-to-one to all 16 valid formal subjective responses; 8 per backend. Original failure/parser records, pilot, formal responses and raw scores remain separate.
+
+### Final quality metrics (do not combine into one score)
+
+| Metric | CPU | GPU |
+| --- | ---: | ---: |
+| Objective accuracy | 9/16 (56.25%) | 9/16 (56.25%) |
+| Objective valid coverage | 16/16 | 16/16 |
+| Subjective rubric points | 30/32 | 32/32 |
+| Subjective normalized percentage | 93.75% | 100.00% |
+| Subjective valid-only percentage | 93.75% | 100.00% |
+| Subjective rated coverage | 8/8 | 8/8 |
+
+| Subjective category | CPU | GPU |
+| --- | ---: | ---: |
+| Explanation | 8/8 (100.00%) | 8/8 (100.00%) |
+| Summarization | 7/8 (87.50%) | 8/8 (100.00%) |
+| Translation | 8/8 (100.00%) | 8/8 (100.00%) |
+| Practical instructions/writing | 7/8 (87.50%) | 8/8 (100.00%) |
+
+Individual item-specific rubric scores (C1-C4 in frozen order; criteria with the same number in different questions are not assumed equivalent):
+
+| Item | CPU C1 | C2 | C3 | C4 | CPU total | GPU C1 | C2 | C3 | C4 | GPU total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S01 | 1 | 1 | 1 | 1 | 4 | 1 | 1 | 1 | 1 | 4 |
+| S02 | 1 | 1 | 1 | 1 | 4 | 1 | 1 | 1 | 1 | 4 |
+| S03 | 1 | 1 | 1 | 0 | 3 | 1 | 1 | 1 | 1 | 4 |
+| S04 | 1 | 1 | 1 | 1 | 4 | 1 | 1 | 1 | 1 | 4 |
+| S05 | 1 | 1 | 1 | 1 | 4 | 1 | 1 | 1 | 1 | 4 |
+| S06 | 1 | 1 | 1 | 1 | 4 | 1 | 1 | 1 | 1 | 4 |
+| S07 | 1 | 1 | 1 | 0 | 3 | 1 | 1 | 1 | 1 | 4 |
+| S08 | 1 | 1 | 1 | 1 | 4 | 1 | 1 | 1 | 1 | 4 |
+
+Both deductions occurred on CPU S03 C4 and S07 C4 (format/fidelity and sentence/subject-line requirements respectively). The original human reasons are retained privately in the scored cards and JSONL; not replaced with generated explanations. Aggregate criterion positions C1/C2/C3/C4: CPU 8/8, 8/8, 8/8, 6/8; GPU 8/8, 8/8, 8/8, 8/8. These positions are bookkeeping only, not common capability categories. The GPU score is 6.25 percentage points higher for these subjective items; the sample is tiny and does not establish a causal GPU quality advantage. The objective score is unchanged and separate. Two capped outputs were flagged and assessed on visible text only; no inference failure after documented offline CRLF review. No missing ratings or missing output.
+
+### Reviewer limitations and provenance
+
+Single human rater with user-reported translation assistance during manual review; exact translation provider, scope and effects were not independently verified. Translation assistance is a potential interpretation influence, not an automatically assigned score or a second independent reviewer. No inter-rater reliability estimate or adjudication is available. The 0-only justification change occurred after ratings were entered and before unblinding; even though scores/rubrics were frozen, this makes documentation less exhaustive for positive scores. Report this limitation in future comparisons; use the same scoring/justification rule and preferably the same rater/translation approach for P2. No external AI scoring was performed in this finalization. Do not generalize beyond this finite synthetic dataset.
+
+Original cards, blind and unblinded rating JSONL (including raw score/reason fields and pseudonym), pre-unblinding validation JSON, private mapping provenance, criterion CSV and quality summary JSON are stored in ignored `benchmarks/raw/20270102T045918Z-1.1.0-formal-quality-836d5dab/reviewed-quality-3087bb08/manual-ratings-v1.1.1/` (original cards remain in sibling `manual-review/`). No raw personal details or reasons copied into tracked documentation. All work confined to the repository; no intentional or observed external writes, system changes, dependency installs, extra inference, quantization, admin operations or commit/push. Full-system comparison not performed. P1.4 is finalized; P1.5 and P2 not executed.

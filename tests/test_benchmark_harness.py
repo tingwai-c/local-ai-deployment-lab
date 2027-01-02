@@ -109,7 +109,8 @@ class HarnessTests(unittest.TestCase):
         for spec in d["frozen_inputs"]:
             prompt=i.candidate(d,spec["word_count"])
             self.assertEqual(hashlib.sha256(prompt.encode()).hexdigest(),spec["prompt_sha256"])
-        self.assertEqual(self.c["schema_version"],"1.1.0")
+        self.assertEqual(self.c["schema_version"],"1.1.1")
+        self.assertEqual(self.c["quality"]["subjective_scoring"]["justification_required_for_scores"],[0])
 
     def test_candidate(self):
         d=self.c["performance"]["prompt_definition"]
