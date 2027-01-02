@@ -1,7 +1,7 @@
 # P1.2 - Benchmark automation and runtime preflight
 
 **Date:** 2027-01-01 (local; raw session IDs use UTC)  
-**Status:** PARTIAL / BLOCKED for formal performance execution. Automation, tokenizer preparation, static tests, dry-run and two minimal quality pilots completed; no formal P1 benchmark or quantization.  
+**Historical v1.0 status:** PARTIAL / BLOCKED for formal performance execution. Automation, tokenizer preparation, static tests, dry-run and two minimal quality pilots completed; no formal P1 benchmark or quantization.
 Protocol unchanged: [P1.1 methodology](benchmark-methodology.md), [baseline JSON](../configs/baseline-benchmark.json).
 
 ## Architecture
@@ -96,3 +96,65 @@ From the authorized repository root:
 | Cleanup, ignored raw artifacts, repository path restrictions | PASS for observed session |
 
 P1.2 is not an unconditional PASS. Formal performance remains blocked pending a documented protocol decision.
+
+## P1.2 continuation — protocol v1.1.0, raw completion pilot (2027-01-01 local)
+
+**Current status: PARTIAL PASS / resource-gated.** The original v1.0.0 compatibility blocker is resolved by the explicit user-approved protocol revision. The four-cell v1.1 pilot session was initiated but stopped at the resource gate before either 512-token inference process launched. No full P1.3/P1.4 experiment, formal repetition, quantization, software installation, or system setting change occurred.
+
+### Approved revision and implementation
+
+- Performance uses Windows native `llama-completion.exe` from the existing b13368 CPU/CUDA directories. Quality continues to use `llama-cli.exe` with the original conversational configuration, normal EOS and 128-token cap; no new quality model requests were executed in this continuation.
+- Updated [methodology](benchmark-methodology.md) and [JSON](../configs/baseline-benchmark.json) to v1.1.0 with explicit revision history. The FP16 artifact, original model lineage, b13368 commit, backends, 128/512 input lengths, 128 generation length, five repetitions, four warm-ups, 48 quality requests, all original control settings, resource gates, and scoring remain unchanged. The performance executable now explicitly receives `--no-conversation --ignore-eos --verbose-prompt --no-escape` (literal text and native token listing; ignore EOS only on the performance track). A separate `llama-bench` synthetic workload remains outside this protocol.
+- Both selected completion/CLI executables on each backend reported the pinned build/version and supported their respective exact flags. Read-only help and version evidence is in `benchmarks/raw/20270102T035128Z-1.1.0-inspect-b1587226/`.
+- `benchmark_harness.py` now routes executable, version check, artifact hash, flags, parser and pilot evidence separately by track. The completion parser checks native prompt IDs/count against the frozen IDs, the native prompt-eval count, complete generation-budget countdown, sequential n_past progression, native sampler accept count, separately reported generation eval count and negative EOG logit biases. No generated count is inferred from requested cap or re-tokenized text. The formal gate requires all four valid matching pilot cells. Offline review mode writes a new derived ledger with source hashes and original status preserved; no model launches or overwrite. Unit tests include wrong IDs, incomplete countdown, missing EOS evidence and cross-track flag checks.
+- `benchmark_inputs.py` reproduces the original first-match text from version-controlled prefix/cycle and word counts, validates its exact byte SHA-256 and canonical JSON token-ID SHA-256 using both installed native tokenizers, and writes a new manifest. The previous exhaustive search and files are unchanged. New manifest: `benchmarks/raw/20270102T035125Z-1.1.0-tokenizer-a93b46a6/prompts.json`. Both 128 and 512 raw tokenizer counts and CPU/CUDA ID equality PASS. Reproduction does not itself establish the 512 actual runtime evaluated count.
+
+### Revised performance pilot evidence
+
+Session: `benchmarks/raw/20270102T035154Z-1.1.0-pilot-performance-d0d62b1d/`. The original `trials.jsonl` and `trials.csv` preserve the initial NOT_VERIFIED statuses produced before completion-specific interpretation was implemented. `reviewed-trials-140264be.jsonl` records a separate offline parser review of the same raw logs, retaining original status and source hashes. No pilot was repeated for the parser correction. Previous v1.0 quality pilot FAIL rows and `offline-parser-review.json` remain unchanged.
+
+| Backend | Workload | Actual evaluated prompt tokens | Actual sampled/generated tokens | Native generation eval runs | Layer offload | Exit / cleanup | Reviewed status |
+| --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| Windows CPU | P128-G128 | 128 | 128 | 127 | 0/29 | 0 / PASS | PASS |
+| Windows GPU | P128-G128 | 128 | 128 | 127 | 29/29 | 0 / PASS | PASS |
+| Windows CPU | P512-G128 | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | Not launched | ABORTED |
+| Windows GPU | P512-G128 | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | NOT VERIFIED | Not launched | ABORTED |
+
+For each completed run, the native verbose prompt lists exactly the 128 frozen IDs in order and reports 128 prompt-eval tokens. Model metadata and runtime log show automatic BOS disabled (add_bos: 0); no chat-template tokens were inserted. Native `n_remain` records each decrement from 127 through 0 and the corresponding `n_past` values progress from 128 through 255. The native sampler accept count is 256 (= 128 prompt + 128 sampled tokens); the native prompt/generation eval counts are 128 and 127. The final sampled token has no subsequent decoding step, so 127 eval runs is not a 127-token output. All six runtime-listed EOG tokens (including the model EOS) have negative infinity logit bias. The complete native countdown and independent counters establish 128 generated tokens, without retokenizing visible text. Both processes exited 0 with verified job cleanup. Native context, batch, microbatch, flash attention disabled, 4/4 threads, single sequence, F16 KV and correct KV device, temperature 0, warm-up, and mmap were verified. Seed 42 was passed; the native sampler log prints 4294967295 and a greedy sampler chain, not seed 42 as an effective random seed; temperature-zero greedy behavior is verified, effective RNG seed is NOT VERIFIED. No listener line was present in the completion logs; no residual processes were found.
+
+### Timing and resource observations (pilot only)
+
+| Metric | CPU P128-G128 | GPU P128-G128 |
+| --- | ---: | ---: |
+| Prompt processing (tokens/s) | 105.59 | 837.42 |
+| Generation (tokens/s, native 127 eval runs) | 11.23 | 82.06 |
+| Wall time (ms) | 13791.55 | 3977.66 |
+| Native completion load time (ms) | 833.03 | 1554.79 |
+| Peak sampled working set (MiB) | 3068.71 | 3636.86 |
+| Peak sampled private bytes (MiB) | 241.30 | 4157.55 |
+| Peak GPU device VRAM used (MiB) | 1198 | 4504 |
+| Increase vs idle median (MiB) | 0 | 3306 |
+| GPU device mean power (W, sampled interval) | 19.36 | 45.76 |
+| GPU device energy (J, covered interval) | 264.21 | 177.84 |
+| Covered power interval (s) | 13.65 | 3.89 |
+
+Native completion load time is its own reported metric; the v1.0 CLI loading-to-initialized marker interval is not available in completion and remains NOT VERIFIED. Native throughput uses its own eval denominator, not generated sample count divided by wall time. True TTFT, TTFV, last-visible-response latency, CPU package power, process-specific power and whole-system power remain NOT VERIFIED. GPU device readings during CPU inference are not CPU or process power; power integration covers only usable sampled intervals. All observations are pilot evidence, not formal benchmarks.
+
+### Resource gate interruption
+
+The 512-token CPU preflight exceeded the unchanged 30% mean GPU-utilization entry gate (last five-second observation 40.65%; CPU 6.28%, available RAM 17.07 GiB, GPU 47 C, free VRAM 6694 MiB, on AC). The wait limit was reached. Per the protocol the session stopped; the 512-token GPU row was also aborted without starting. No gate adjustment, unrelated process termination, OS/driver modification or automatic retry. Both 512 native tokenizer counts remain verified, but actual evaluation, generation, offload, timing and cleanup of an inference process cannot be claimed for unlaunched trials. A new complete pilot session with separate ID requires explicit authorization after the host is idle; retain this session as partial evidence and do not pool or fill its missing rows.
+
+### Current validation
+
+| Check | Status |
+| --- | --- |
+| Explicit protocol/tool revision and flags | PASS |
+| Native reconstruction and IDs (both raw lengths, both tokenizers) | PASS |
+| 128-token actual input/output counts, BOS/EOS, CPU/GPU backend and cleanup | PASS (offline review of two completed pilots) |
+| 512-token actual runtime pilot (both backends) | NOT VERIFIED (both aborted before launch) |
+| Resource gate protection | PASS (blocked as designed) |
+| Automated tests (11), dry-run schedules, pilot/formal separation | PASS |
+| Exact TTFT/TTFV, CPU/process/whole-system power | NOT VERIFIED |
+| Formal P1.3/P1.4, P2 quantization | NOT VERIFIED (not executed) |
+
+The performance track remains blocked from formal execution by incomplete four-cell pilot validation. The previous quality pilot history remains valid as historical evidence, but v1.1 formal quality entry still requires matching v1.1 quality pilot evidence. No software or dependency changes, settings changes, administrator access, other-project changes, commits/push, or intentional/observed external writes; no full-system snapshot comparison. All new raw artifacts remain Git-ignored.

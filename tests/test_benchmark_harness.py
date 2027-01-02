@@ -30,6 +30,11 @@ class HarnessTests(unittest.TestCase):
         self.assertIn("--no-conversation",a)
         self.assertIn("--ignore-eos",a)
         self.assertNotIn("--ignore-eos",q)
+        self.assertNotIn("--no-conversation",q)
+        self.assertIn("--verbose-prompt",a)
+        self.assertIn("--no-escape",a)
+        self.assertEqual(h.executable(self.c,p,"performance").name,"llama-completion.exe")
+        self.assertEqual(h.executable(self.c,p,"quality").name,"llama-cli.exe")
         self.assertIn("--no-kv-offload",a)
         self.assertEqual(a[a.index("--batch-size")+1],"128")
         self.assertEqual(a[a.index("--ubatch-size")+1],"128")
@@ -70,6 +75,41 @@ class HarnessTests(unittest.TestCase):
         self.assertIsNone(parsed["actual_prompt_tokens"])
         self.assertIsNone(parsed["generation_tps"])
         self.assertIsNone(parsed["offloaded_layers"])
+
+    def test_completion_countdown_not_eval_count(self):
+        ids=[10,20]; log=("0.00.001.001 D n_ctx: 1024, add_bos: 0\n"
+            "0.00.002.001 I llama_completion: number of tokens in prompt = 2\n"
+            "0.00.002.002 I 10 -> 'a'\n0.00.002.003 I 20 -> 'b'\n"
+            "0.00.003.001 I generate: n_ctx = 1024, n_batch = 128, n_predict = 3\n"
+            "0.00.005.001 D n_past = 2\n0.00.005.002 D n_remain: 2\n"
+            "x0.00.006.001 D n_past = 3\n0.00.006.002 D n_remain: 1\n"
+            "y0.00.007.001 D n_past = 4\n0.00.007.002 D n_remain: 0\n"
+            "0.00.007.003 I common_perf_print: samplers time = 1.00 ms / 5 tokens\n"
+            "prompt eval time = 2.00 ms / 2 tokens (1 ms per token, 1000.00 tokens per second)\n"
+            "eval time = 2.00 ms / 2 runs (1 ms per token, 1000.00 tokens per second)\n"
+            "print_info: EOG token = 123 '<end>'\ncommon_init_: added <end> logit bias = -inf\n")
+        parsed=h.parse_completion(log,"xyz",ids,3)
+        self.assertEqual(parsed["actual_prompt_tokens"],2)
+        self.assertEqual(parsed["actual_generated_tokens"],3)
+        self.assertEqual(parsed["generation_eval_count"],2)
+        self.assertTrue(all(v=="PASS" for v in parsed["completion_checks"].values()))
+        early=h.parse_completion(log.replace("D n_remain: 0","D n_remain: 1"),"xy",ids,3)
+        self.assertIsNone(early["actual_generated_tokens"])
+        self.assertEqual(early["completion_checks"]["generated_count"],"FAIL")
+        wrong=h.parse_completion(log,"xyz",[20,10],3)
+        self.assertIsNone(wrong["actual_prompt_tokens"])
+        self.assertEqual(wrong["completion_checks"]["prompt_ids"],"FAIL")
+        bias=h.parse_completion(log.replace("logit bias = -inf","logit bias = 0"),"xyz",ids,3)
+        self.assertEqual(bias["completion_checks"]["ignore_eos"],"NOT_VERIFIED")
+
+    def test_frozen_input_reconstruction(self):
+        import hashlib
+        d=self.c["performance"]["prompt_definition"]
+        self.assertEqual({s["prompt_tokens"] for s in d["frozen_inputs"]},{128,512})
+        for spec in d["frozen_inputs"]:
+            prompt=i.candidate(d,spec["word_count"])
+            self.assertEqual(hashlib.sha256(prompt.encode()).hexdigest(),spec["prompt_sha256"])
+        self.assertEqual(self.c["schema_version"],"1.1.0")
 
     def test_candidate(self):
         d=self.c["performance"]["prompt_definition"]

@@ -35,7 +35,7 @@ def read_config(path):
     path = local(path)
     c = json.loads(path.read_text(encoding="utf-8"))
     baseline = json.loads(local(BASE).read_text(encoding="utf-8"))
-    for key in ("runtime", "common", "session", "performance", "quality", "telemetry", "metrics", "data", "p2"):
+    for key in ("schema_version", "protocol_id", "revision_history", "runtime", "common", "session", "performance", "quality", "telemetry", "metrics", "data", "p2"):
         if c[key] != baseline[key]:
             raise ValueError(f"protocol changed: {key}; explicit new version required")
     if c["model"]["precision"] == "FP16":
@@ -59,6 +59,13 @@ def read_config(path):
 
 def profiles(c):
     return {p["id"]: p for p in c["runtime"]["backend_profiles"]}
+
+
+def executable(c, profile, track):
+    path = local(profile["performance_path"] if track == "performance" else profile["path"])
+    if path.name != c["runtime"]["tool_by_track"][track]:
+        raise ValueError("track executable mismatch")
+    return path
 
 
 def schedule(c, track):
@@ -92,7 +99,7 @@ def flags(c, profile, track):
          "--log-timestamps", "--n-predict", str(c["performance"]["fixed_generation_tokens"]
             if track == "performance" else c["quality"]["max_generation_tokens"])]
     if track == "performance":
-        a += ["--no-conversation", "--ignore-eos"]
+        a += ["--no-conversation", "--ignore-eos", "--verbose-prompt", "--no-escape"]
     return a
 
 
@@ -109,14 +116,16 @@ def inspect(c):
             helptext = (r.stdout + r.stderr).decode("utf-8", errors="replace")
             info[name] = {"exit": r.returncode, "flags": sorted(set(FLAG_RE.findall(helptext))),
                           "sha256": digest(tool), "help": helptext}
-        r = subprocess.run([str(exe), "--version"], cwd=exe.parent, env=env,
-                           capture_output=True, timeout=20, stdin=subprocess.DEVNULL)
-        version = (r.stdout+r.stderr).decode("utf-8", errors="replace")
-        info["version"] = version
-        info["version_ok"] = r.returncode == 0 and "build 13368" in version and c["runtime"]["commit"][:9] in version
-        available = set(info["llama-cli.exe"]["flags"])
-        info["missing"] = {t: sorted(set(FLAG_RE.findall(" ".join(flags(c, profile, t)+["--model","--prompt","--log-file"]))) - available)
-                           for t in ("performance","quality")}
+        info["version"], info["version_ok"], info["missing"] = {}, {}, {}
+        for t in ("performance", "quality"):
+            selected = executable(c, profile, t)
+            r = subprocess.run([str(selected), "--version"], cwd=selected.parent, env=env,
+                               capture_output=True, timeout=20, stdin=subprocess.DEVNULL)
+            version = (r.stdout+r.stderr).decode("utf-8", errors="replace")
+            info["version"][t] = version
+            info["version_ok"][t] = r.returncode == 0 and "build 13368" in version and c["runtime"]["commit"][:9] in version
+            available = set(info[selected.name]["flags"])
+            info["missing"][t] = sorted(set(FLAG_RE.findall(" ".join(flags(c, profile, t)+["--model","--prompt","--log-file"]))) - available)
         info["dll_inventory"] = {p.name: digest(local(p.relative_to(ROOT))) for p in exe.parent.glob("*.dll")}
         evidence[b] = info
     return evidence
@@ -155,7 +164,54 @@ def parse_native(log, stdout, prompt=None):
     return result
 
 
-def effective_controls(log, c, p):
+def parse_completion(log, stdout, expected_ids, requested):
+    """Pinned b13368 completion: distinguish sampled budget from eval runs.
+
+    Require independent native prompt listing, prompt-eval count, contiguous
+    sampling budget countdown, n_past progression, and sampler accept count.
+    Never infer emitted count from the requested limit or decoded text.
+    """
+    result = parse_native(log, stdout)
+    result["actual_prompt_tokens"] = None
+    result["actual_generated_tokens"] = None
+    result["completion_checks"] = {}
+    checks = result["completion_checks"]
+    counts = re.findall(r"llama_completion: number of tokens in prompt = (\d+)", log)
+    ids = [int(v) for v in re.findall(r"(?m)^\d+\.\d+\.\d+\.\d+ I\s+(\d+) -> ", log)]
+    expected = len(expected_ids)
+    checks["prompt_ids"] = "PASS" if ids == expected_ids and counts == [str(expected)] and result["prompt_eval_count"] == expected else ("FAIL" if ids or counts else "NOT_VERIFIED")
+    if checks["prompt_ids"] == "PASS":
+        result["actual_prompt_tokens"] = len(ids)
+    result["native_prompt_ids"] = ids
+    result["native_prompt_count"] = int(counts[0]) if len(counts) == 1 else None
+    bos = re.findall(r"D n_ctx: \d+, add_bos: (\d+)", log)
+    result["add_bos"] = int(bos[0]) if len(bos)==1 else None
+    checks["bos_handling"] = ("PASS" if result["add_bos"] == 0 and checks["prompt_ids"] == "PASS" else "FAIL") if result["add_bos"] is not None else "NOT_VERIFIED"
+    budgets = [int(v) for v in re.findall(r"\bD n_remain: (-?\d+)", log)]
+    past = [int(v) for v in re.findall(r"\bD n_past = (\d+)", log)]
+    accepts = re.findall(r"common_perf_print:\s*samplers time =\s*[\d.]+ ms /\s*(\d+) tokens", log)
+    prediction = re.findall(r"generate: n_ctx = \d+, n_batch = \d+, n_predict = (\d+)", log)
+    result.update(sample_budget_countdown=budgets, native_sampler_accept_count=int(accepts[0]) if len(accepts)==1 else None,
+                  native_prediction_budget=int(prediction[0]) if len(prediction)==1 else None,
+                  native_n_past=past)
+    count_ok = (budgets == list(range(requested-1,-1,-1)) and prediction == [str(requested)]
+                and result["prompt_eval_count"] == expected and result["generation_eval_count"] == requested-1
+                and accepts == [str(expected+requested)] and past[-requested:] == list(range(expected,expected+requested)))
+    checks["generated_count"] = "PASS" if count_ok else ("FAIL" if budgets and prediction and accepts else "NOT_VERIFIED")
+    if count_ok:
+        result["actual_generated_tokens"] = len(budgets)
+    eog = re.findall(r"print_info: EOG token\s*=\s*\d+ '([^'\r\n]+)'", log)
+    biases = re.findall(r"common_init_: added (.*?) logit bias = -inf", log)
+    result["native_eog_tokens"] = eog; result["native_eog_negative_biases"] = biases
+    checks["ignore_eos"] = ("PASS" if set(eog).issubset(biases) else "FAIL") if eog and biases else "NOT_VERIFIED"
+    checks["raw_mode"] = "PASS" if checks["prompt_ids"]=="PASS" and not re.search(r"listening on https?://", log) else "NOT_VERIFIED"
+    loads = re.findall(r"common_perf_print:\s*load time =\s*([\d.]+) ms", log)
+    result["native_completion_load_ms"] = float(loads[0]) if len(loads)==1 else None
+    result["response"] = stdout if stdout and stdout.strip() else None
+    return result
+
+
+def effective_controls(log, c, p, track="quality"):
     x = c["common"]
     settings = {"context": ("n_ctx", x["context_tokens"]), "batch": ("n_batch", x["batch_tokens"]),
                 "microbatch": ("n_ubatch", x["micro_batch_tokens"]), "flash": ("flash_attn", x["flash_attention"])}
@@ -179,7 +235,10 @@ def effective_controls(log, c, p):
     modes=re.findall(r"load_mode = (\w+)",log)
     checks["load_mode"]=("PASS" if set(modes)=={"mmap"} else "FAIL") if modes else "NOT_VERIFIED"
     listeners=re.findall(r"listening on (https?://[^\s]+)",log)
-    checks["listener"]=("PASS" if all(re.match(r"https?://127\.0\.0\.1:\d+$",v) for v in listeners) else "FAIL") if listeners else "NOT_VERIFIED"
+    if track=="performance":
+        checks["listener"]="FAIL" if listeners else "PASS"  # no listener in completion log; no persistent process checked separately
+    else:
+        checks["listener"]=("PASS" if all(re.match(r"https?://127\.0\.0\.1:\d+$",v) for v in listeners) else "FAIL") if listeners else "NOT_VERIFIED"
     return checks
 
 
@@ -188,6 +247,40 @@ def objective_score(item, response):
         return 0
     norm = unicodedata.normalize("NFC",response).strip()
     return int(norm in [unicodedata.normalize("NFC",v).strip() for v in item["accepted_answers"]])
+
+
+def interpret_attempt(c, row, log, stdout, prompt, prompt_ids=None):
+    """Shared live/offline interpretation; preserve original pilot rows unchanged."""
+    track=row["source_track"]; b=row["backend"]; p=profiles(c)[b]
+    expected=row["expected_prompt_tokens"]
+    native=(parse_completion(log,stdout,prompt_ids,row["expected_generated_tokens"])
+            if track=="performance" else parse_native(log,stdout,prompt))
+    controls=effective_controls(log,c,p,track)
+    if track=="performance":
+        controls.update(native["completion_checks"])
+        row["completion_evidence"]={k:v for k,v in native.items() if k.startswith("native_") or k in ("sample_budget_countdown","add_bos")}
+        row["completion_evidence"]["sampler_seed_log"]=re.findall(r"sampler seed:\s*(\d+)",log)
+        row["completion_evidence"]["greedy_sampler"]=bool(re.search(r"sampler chain:[^\r\n]*\bgreedy\b",log))
+    row.update(actual_prompt_tokens=native["actual_prompt_tokens"],actual_generated_tokens=native["actual_generated_tokens"],
+               offloaded_layers=native["offloaded_layers"],controls=controls,response=native["response"],
+               native_counts={k:v for k,v in native.items() if k.endswith("_count") or k.endswith("_eval_ms")})
+    measure=row["metrics"]
+    measure.update({k:native[k] for k in ("prompt_tps","generation_tps","load_initialize_ms")})
+    if track=="performance": measure["native_completion_load_ms"]=native["native_completion_load_ms"]
+    row["metric_status"]={k:{"status":"PASS" if v is not None else "NOT_VERIFIED",
+                             "reason":None if v is not None else "no reliable measurement source"} for k,v in measure.items()}
+    actual=native["offloaded_layers"]
+    backend_ok=(actual==[p["expected_offloaded_layers"],29] and "CUDA0 model buffer size" in log) if b=="win-gpu" else (actual==[0,29] and not re.search(r"CUDA\d+ model buffer size",log) and bool(re.search(r"CPU(?:_Mapped)? model buffer size",log)))
+    fail=row["exit_code"]!=0 or row["timeout"] or not backend_ok or "FAIL" in controls.values() or not row.get("cleanup_verified")
+    unknown="NOT_VERIFIED" in controls.values() or native["prompt_tps"] is None or native["generation_tps"] is None
+    if track=="performance":
+        fail=fail or (native["actual_prompt_tokens"] is not None and native["actual_prompt_tokens"]!=expected) or (native["actual_generated_tokens"] is not None and native["actual_generated_tokens"]!=row["expected_generated_tokens"])
+        unknown=unknown or native["actual_prompt_tokens"] is None or native["actual_generated_tokens"] is None
+    else:
+        unknown=unknown or native["response"] is None or native["actual_prompt_tokens"] is None
+    row["status"]="FAIL" if fail else "NOT_VERIFIED" if unknown else "PASS"
+    row["failure_reason"]=None if row["status"]=="PASS" else "exit/timeout/backend/controls/count mismatch or missing required evidence; see raw logs"
+    return row
 
 
 def gpu_sample(env):
@@ -400,16 +493,20 @@ def run_trials(c, chash, evidence, track, plan, out, prompt_manifest=None, pilot
     write_json(out/"manifest.json",manifest)
     rows=[]; blocked=None
     quality={x["id"]:x for x in c["quality"]["items"]}
-    prompts={}
+    prompts={}; prompt_ids={}
     if prompt_manifest:
         pp=local(prompt_manifest); frozen=json.loads(pp.read_text(encoding="utf-8"))
         if frozen["config_hash"]!=chash or frozen["model_sha256"]!=model_sha: raise ValueError("prompt provenance changed")
         for x in frozen["prompts"]:
             f=local(pp.parent.joinpath(x["text_file"]).relative_to(ROOT))
             if digest(f)!=x["prompt_sha256"] or len(x["token_ids"])!=x["prompt_tokens"]: raise ValueError("prompt manifest mismatch")
+            spec=next((v for v in c["performance"]["prompt_definition"]["frozen_inputs"] if v["item_id"]==x["item_id"]),None)
+            if not spec or spec["prompt_tokens"]!=x["prompt_tokens"] or spec["prompt_sha256"]!=x["prompt_sha256"] or spec["token_ids_sha256"]!=hashlib.sha256(json.dumps(x["token_ids"],separators=(",",":")).encode()).hexdigest():
+                raise ValueError("frozen prompt provenance mismatch")
             prompts[x["item_id"]]=(f.read_bytes().decode("utf-8"),x["prompt_tokens"])
+            prompt_ids[x["item_id"]]=x["token_ids"]
     for b,item,rep,warmup in plan:
-        p=profiles(c)[b]; e=evidence[b]
+        p=profiles(c)[b]; e=evidence[b]; selected=executable(c,p,track)
         title="pilot" if pilot else track
         rid=f"{out.name}__{c['model']['precision']}__{b}__{title}__{item}__r{rep:02}__a01"
         row={k:None for k in c["data"]["required_trial_fields"]}
@@ -418,11 +515,12 @@ def run_trials(c, chash, evidence, track, plan, out, prompt_manifest=None, pilot
         row["source_track"]=track
         row.update(session_id=out.name,run_id=rid,protocol_hash=manifest["protocol_hash"],config_hash=chash,
                    precision=c["model"]["precision"],model_sha256=model_sha,backend=b,
-                   runtime_hash=e["llama-cli.exe"]["sha256"],track=title,item_id=item,rep=rep,attempt=1,
+                   runtime_hash=e[selected.name]["sha256"],track=title,item_id=item,rep=rep,attempt=1,
                    warmup=warmup,expected_prompt_tokens=expected,
                    expected_generated_tokens=c["performance"]["fixed_generation_tokens"] if track=="performance" else None,
                    status="ABORTED",metrics={},metric_status={},artifact_paths={})
-        if not blocked and (not e["version_ok"] or e["missing"][track]): blocked="runtime flags/version incompatible: "+str(e["missing"][track])
+        row["runtime_executable"]=selected.name
+        if not blocked and (not e["version_ok"][track] or e["missing"][track]): blocked="runtime flags/version incompatible: "+str(e["missing"][track])
         if not blocked:
             if rows: time.sleep(c["session"]["minimum_pause_seconds"])
             ok,snap=gate(c,b,env)
@@ -433,7 +531,7 @@ def run_trials(c, chash, evidence, track, plan, out, prompt_manifest=None, pilot
         else:
             attempt=out/rid; attempt.mkdir()
             log=attempt/"runtime.log"
-            exe=local(p["path"])
+            exe=selected
             argv=[str(exe),"--model",str(model),*flags(c,p,track),"--log-file",str(log),"--prompt",prompt]
             row["actual_argv_sanitized"]=[v.replace(str(ROOT),"<repo>") for v in argv]
             row["artifact_paths"]={k:str((attempt/k).relative_to(ROOT)) for k in ("runtime.log","stdout.bin","stderr.bin","telemetry.jsonl")}
@@ -444,30 +542,11 @@ def run_trials(c, chash, evidence, track, plan, out, prompt_manifest=None, pilot
                 try: stdout=raw.decode("utf-8",errors="strict")
                 except UnicodeError: stdout=None
                 text=log.read_text(encoding="utf-8",errors="replace") if log.exists() else ""
-                native=parse_native(text,stdout or "",prompt)
-                controls=effective_controls(text,c,p)
-                row.update(actual_prompt_tokens=native["actual_prompt_tokens"],actual_generated_tokens=native["actual_generated_tokens"],
-                           offloaded_layers=native["offloaded_layers"],controls=controls,response=native["response"],
-                           native_counts={k:v for k,v in native.items() if k.endswith("_count") or k.endswith("_eval_ms")})
-                measure.update({k:native[k] for k in ("prompt_tps","generation_tps","load_initialize_ms")})
                 measure["model_size_bytes"]=model.stat().st_size
                 row["metrics"]=measure
-                row["metric_status"]={k:{"status":"PASS" if v is not None else "NOT_VERIFIED",
-                                         "reason":None if v is not None else "no reliable measurement source"} for k,v in measure.items()}
-                actual=native["offloaded_layers"]
-                backend_ok=(actual==[p["expected_offloaded_layers"],p["expected_offloaded_layers"]] and "CUDA0" in text) if b=="win-gpu" else (not actual or actual[0]==0) and not re.search(r"CUDA\d+ model buffer size",text)
-                if b=="win-cpu" and not re.search(r"CPU(?:_Mapped)? model buffer size",text): backend_ok=False
-                fail=ec!=0 or to or not backend_ok or "FAIL" in controls.values()
-                unknown="NOT_VERIFIED" in controls.values() or native["prompt_tps"] is None or native["generation_tps"] is None
-                if track=="performance":
-                    fail=fail or (native["actual_prompt_tokens"] is not None and native["actual_prompt_tokens"]!=expected) or (native["actual_generated_tokens"] is not None and native["actual_generated_tokens"]!=row["expected_generated_tokens"])
-                    unknown=unknown or native["actual_prompt_tokens"] is None or native["actual_generated_tokens"] is None
-                else:
-                    unknown=unknown or native["response"] is None or native["actual_prompt_tokens"] is None
-                row["status"]="FAIL" if fail else "NOT_VERIFIED" if unknown else "PASS"
-                row["failure_reason"]=None if row["status"]=="PASS" else "exit/timeout/backend/controls/count mismatch or missing required evidence; see raw logs"
+                interpret_attempt(c,row,text,stdout or "",prompt,prompt_ids.get(item))
                 if track=="quality" and quality[item]["type"]=="objective":
-                    row["objective_score"]=objective_score(quality[item],native["response"] if row["status"]=="PASS" else None)
+                    row["objective_score"]=objective_score(quality[item],row["response"] if row["status"]=="PASS" else None)
                 if warmup and row["status"]!="PASS": blocked="warm-up invalid; session stopped"
             except (OSError,RuntimeError,subprocess.TimeoutExpired) as exc:
                 row.update(status="FAIL",failure_reason=str(exc),cleanup_verified=False)
@@ -476,7 +555,7 @@ def run_trials(c, chash, evidence, track, plan, out, prompt_manifest=None, pilot
         with (out/"trials.jsonl").open("a",encoding="utf-8") as f: f.write(json.dumps(row,ensure_ascii=False,allow_nan=False)+"\n")
         print(json.dumps({"backend":b,"item":item,"status":row["status"],"reason":row["failure_reason"]},ensure_ascii=True),flush=True)
     with (out/"trials.csv").open("x",encoding="utf-8",newline="") as f:
-        fields=["run_id","backend","item_id","rep","warmup","status","exit_code","actual_prompt_tokens","actual_generated_tokens","failure_reason"]+list({m["id"]:None for m in c["metrics"]})
+        fields=["run_id","backend","item_id","rep","warmup","status","exit_code","actual_prompt_tokens","actual_generated_tokens","failure_reason"]+list({m["id"]:None for m in c["metrics"]})+["native_completion_load_ms"]
         writer=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore");writer.writeheader()
         for row in rows: writer.writerow({**row,**row["metrics"]})
     if not pilot and track=="performance":
@@ -484,7 +563,7 @@ def run_trials(c, chash, evidence, track, plan, out, prompt_manifest=None, pilot
         for b,item in sorted({(r["backend"],r["item_id"]) for r in rows}):
             group=[r for r in rows if r["backend"]==b and r["item_id"]==item and not r["warmup"]]
             valid=[r for r in group if r["status"]=="PASS"]
-            for m in c["metrics"]:
+            for m in [*c["metrics"],{"id":"native_completion_load_ms"}]:
                 key=m["id"]; vals=[r["metrics"][key] for r in valid if r["metrics"].get(key) is not None]
                 summary.append({"backend":b,"item":item,"metric":key,"n_scheduled":len(group),"n_valid":len(valid),
                                 "n_failed":len(group)-len(valid),"n_available":len(vals),"complete":len(valid)==5 and len(vals)==5,
@@ -516,9 +595,54 @@ def run_trials(c, chash, evidence, track, plan, out, prompt_manifest=None, pilot
     return rows
 
 
+def review_performance_pilot(c,chash,source,manifest_path):
+    """Reparse exactly the four existing pilot attempts, never launch/rewrite."""
+    source=local(source); pp=local(manifest_path)
+    if not source.is_relative_to(local(c["data"]["raw_root"])):
+        raise ValueError("review output must remain under ignored raw root")
+    frozen=json.loads(pp.read_text(encoding="utf-8"))
+    if frozen["config_hash"]!=chash or frozen["model_sha256"]!=c["model"]["expected_sha256"]:
+        raise ValueError("manifest provenance mismatch")
+    rows=[json.loads(line) for line in source.read_text(encoding="utf-8").splitlines()]
+    expected=set(c["performance"]["external_warmup_order"])
+    if len(rows)!=4 or {r["backend"]+"/"+r["item_id"] for r in rows}!=expected:
+        raise ValueError("expected exactly one pilot per performance cell")
+    specs={s["item_id"]:s for s in c["performance"]["prompt_definition"]["frozen_inputs"]}
+    items={s["item_id"]:s for s in frozen["prompts"]}
+    original_hash=digest(source)
+    review=[]
+    for row in rows:
+        b=row["backend"]; item=row["item_id"]; spec=specs[item]; x=items[item]
+        if (row["track"]!="pilot" or row["source_track"]!="performance" or row["config_hash"]!=chash
+                or row["model_sha256"]!=c["model"]["expected_sha256"] or row["runtime_executable"]!="llama-completion.exe"
+                or row["runtime_hash"]!=digest(executable(c,profiles(c)[b],"performance"))
+                or row["prompt_sha256"]!=spec["prompt_sha256"] or row["expected_generated_tokens"]!=128
+                or row["expected_prompt_tokens"]!=spec["prompt_tokens"]):
+            raise ValueError("pilot provenance or workload mismatch")
+        prompt=local(pp.parent.joinpath(x["text_file"]).relative_to(ROOT))
+        if digest(prompt)!=spec["prompt_sha256"] or hashlib.sha256(json.dumps(x["token_ids"],separators=(",",":")).encode()).hexdigest()!=spec["token_ids_sha256"]:
+            raise ValueError("prompt/IDs mismatch")
+        if row["status"]=="ABORTED" and row["exit_code"] is None and not row["artifact_paths"]:
+            row["interpretation_revision"]={"kind":"offline parser review; unlaunched row preserved", "original_status":"ABORTED",
+                                            "original_trials_sha256":original_hash,"parser_sha256":digest(local("src/benchmark_harness.py"))}
+            review.append(row)
+            continue
+        log=local(row["artifact_paths"]["runtime.log"]); stdout=local(row["artifact_paths"]["stdout.bin"])
+        original_status=row["status"]
+        row["interpretation_revision"]={"kind":"offline parser review", "original_status":original_status,
+                                        "original_trials_sha256":original_hash,"runtime_log_sha256":digest(log),
+                                        "stdout_sha256":digest(stdout),"parser_sha256":digest(local("src/benchmark_harness.py"))}
+        interpret_attempt(c,row,log.read_text(encoding="utf-8",errors="replace"),stdout.read_bytes().decode("utf-8",errors="replace"),prompt.read_bytes().decode("utf-8"),x["token_ids"])
+        review.append(row)
+    output=source.parent/("reviewed-trials-"+uuid.uuid4().hex[:8]+".jsonl")
+    with output.open("x",encoding="utf-8") as f:
+        for row in review: f.write(json.dumps(row,ensure_ascii=False,allow_nan=False)+"\n")
+    return output,review
+
+
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("mode",choices=["dry-run","inspect","prepare","pilot","run"])
+    parser.add_argument("mode",choices=["dry-run","inspect","prepare","pilot","review-pilot","run"])
     parser.add_argument("--config",default=BASE);parser.add_argument("--track",choices=["performance","quality"],default="performance")
     parser.add_argument("--prompt-manifest");parser.add_argument("--reference-prompts",help="FP16 frozen manifest for P2 performance comparisons");parser.add_argument("--authorize-formal",action="store_true")
     parser.add_argument("--pilot-evidence",help="prior successful pilot trials.jsonl")
@@ -527,10 +651,15 @@ def main():
     c,chash=read_config(args.config)
     if args.mode=="dry-run":
         plan=list(schedule(c,args.track))
-        print(json.dumps({"track":args.track,"planned":len(plan),"warmups":sum(x[3] for x in plan),"plan":plan,
+        print(json.dumps({"track":args.track,"executable":c["runtime"]["tool_by_track"][args.track],"planned":len(plan),"warmups":sum(x[3] for x in plan),"plan":plan,
                           "launches":0,"flags":{b:flags(c,p,args.track) for b,p in profiles(c).items()}},indent=2));return
     if args.mode=="prepare":
         out=session_dir(c,"tokenizer");print(out.relative_to(ROOT),flush=True);freeze(c,chash,out,workers=2);return
+    if args.mode=="review-pilot":
+        if args.track!="performance" or not args.pilot_evidence or not args.prompt_manifest: parser.error("review-pilot requires performance source trials and prompt manifest")
+        out,rows=review_performance_pilot(c,chash,args.pilot_evidence,args.prompt_manifest)
+        print(out.relative_to(ROOT))
+        print(json.dumps([{k:r[k] for k in ("backend","item_id","status","actual_prompt_tokens","actual_generated_tokens")} for r in rows])); return
     if args.mode in ("pilot","run") and args.track=="performance" and c["model"]["precision"]!="FP16":
         if not args.prompt_manifest or not args.reference_prompts: parser.error("P2 performance needs both frozen manifests")
         current=json.loads(local(args.prompt_manifest).read_text(encoding="utf-8"))
@@ -548,8 +677,8 @@ def main():
         print(out.relative_to(ROOT))
         print(json.dumps({b:{"version_ok":x["version_ok"],"missing":x["missing"]} for b,x in e.items()}));return
     if args.mode=="pilot":
-        if any(not x["version_ok"] or x["missing"][args.track] for x in e.values()):
-            parser.error("selected pilot track incompatible with pinned CLI; do not substitute another tool")
+        if any(not x["version_ok"][args.track] or x["missing"][args.track] for x in e.values()):
+            parser.error("selected pilot track incompatible with pinned tool; do not substitute another tool")
         if args.track=="performance" and not args.prompt_manifest:
             parser.error("performance pilot requires verified prompt manifest")
         plan=[("win-cpu","O01",1,False),("win-gpu","O01",1,False)] if args.track=="quality" else [(*cell.split("/"),1,False) for cell in c["performance"]["external_warmup_order"]]
@@ -557,17 +686,18 @@ def main():
         print(out.relative_to(ROOT),flush=True)
         run_trials(c,chash,e,args.track,plan,out,args.prompt_manifest,pilot=True)
         return
-    if any(not x["version_ok"] or x["missing"][args.track] for x in e.values()):
-        parser.error("selected track incompatible with pinned CLI; no substitution")
+    if any(not x["version_ok"][args.track] or x["missing"][args.track] for x in e.values()):
+        parser.error("selected track incompatible with pinned tool; no substitution")
     # Require session evidence from both backends, exact same immutable config.
     proof=[json.loads(line) for line in local(args.pilot_evidence).read_text(encoding="utf-8").splitlines()]
-    if any(not any(r.get("backend")==b and r.get("track")=="pilot" and r.get("source_track")==args.track and r.get("status")=="PASS" and r.get("config_hash")==chash and r.get("cleanup_verified") and r.get("runtime_hash")==e[b]["llama-cli.exe"]["sha256"] for r in proof) for b in profiles(c)):
+    if any(not any(r.get("backend")==b and r.get("track")=="pilot" and r.get("source_track")==args.track and r.get("status")=="PASS" and r.get("config_hash")==chash and r.get("cleanup_verified") and r.get("runtime_hash")==e[b][c["runtime"]["tool_by_track"][args.track]]["sha256"] for r in proof) for b in profiles(c)):
         parser.error("matching successful pilot evidence required")
     if args.track=="performance":
         if not args.prompt_manifest: parser.error("formal performance requires frozen prompt manifest")
         for cell in c["performance"]["external_warmup_order"]:
             b,item=cell.split("/")
-            if not any(r.get("backend")==b and r.get("item_id")==item and r.get("status")=="PASS" and r.get("config_hash")==chash and r.get("cleanup_verified") and r.get("actual_generated_tokens")==128 and r.get("actual_prompt_tokens")==int(item.split("-")[0][1:]) for r in proof):
+            spec=next(x for x in c["performance"]["prompt_definition"]["frozen_inputs"] if x["item_id"]==item)
+            if not any(r.get("backend")==b and r.get("item_id")==item and r.get("track")=="pilot" and r.get("source_track")=="performance" and r.get("status")=="PASS" and r.get("config_hash")==chash and r.get("model_sha256")==c["model"]["expected_sha256"] and r.get("runtime_hash")==e[b]["llama-completion.exe"]["sha256"] and r.get("prompt_sha256")==spec["prompt_sha256"] and r.get("cleanup_verified") and r.get("actual_generated_tokens")==128 and r.get("actual_prompt_tokens")==spec["prompt_tokens"] for r in proof):
                 parser.error("all four fixed-length pilot cells must pass")
     out=session_dir(c,"formal-"+args.track);run_trials(c,chash,e,args.track,list(schedule(c,args.track)),out,args.prompt_manifest)
 

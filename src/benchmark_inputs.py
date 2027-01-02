@@ -87,6 +87,33 @@ def freeze(config, config_hash, out, workers=2):
     gpu_exe = local(config["runtime"]["backend_profiles"][1]["path"]).with_name("llama-tokenize.exe")
     gpu_exe = local(gpu_exe.relative_to(ROOT))
     env = child_env()
+    # v1.1: the exhaustive v1.0 search is preserved. Recreate the two frozen
+    # candidates from tracked generation logic; verify fresh native IDs on both
+    # builds and the recorded exact-byte/ID hashes before writing a new manifest.
+    if definition.get("frozen_inputs"):
+        records = []
+        for spec in definition["frozen_inputs"]:
+            prompt = candidate(definition, spec["word_count"])
+            ids, warning = tokenize(exe, model, prompt, env)
+            other, other_warning = tokenize(gpu_exe, model, prompt, env)
+            data = prompt.encode("utf-8")
+            id_hash = hashlib.sha256(json.dumps(ids, separators=(",", ":")).encode()).hexdigest()
+            if (ids != other or len(ids) != spec["prompt_tokens"] or targets.get(len(ids)) != spec["item_id"]
+                    or hashlib.sha256(data).hexdigest() != spec["prompt_sha256"] or id_hash != spec["token_ids_sha256"]):
+                raise ValueError("frozen prompt text/token identity mismatch")
+            path = out / (spec["item_id"] + ".txt")
+            with path.open("xb") as f:
+                f.write(data)
+            records.append({**spec, "token_ids": ids, "text_file": path.name,
+                            "cpu_tokenizer_stderr": warning, "gpu_tokenizer_stderr": other_warning})
+        if len(records) != len(targets) or {r["item_id"] for r in records} != set(targets.values()):
+            raise ValueError("incomplete frozen inputs")
+        manifest = {"config_hash": config_hash, "model_sha256": config["model"]["expected_sha256"],
+                    "tokenizer_cpu_sha256": digest(exe), "tokenizer_gpu_sha256": digest(gpu_exe),
+                    "scope": "recreated frozen v1.0 search results; fresh CPU/CUDA native token IDs validated; runtime evaluation separately verified",
+                    "prompts": records}
+        out.joinpath("prompts.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        return manifest
     found = {}
     def one(n):
         prompt = candidate(definition, n)

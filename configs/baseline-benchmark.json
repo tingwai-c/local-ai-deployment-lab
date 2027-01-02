@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "protocol_id": "ladl-fp16-baseline-v1",
   "stage": "P1.1",
-  "status": "design_only_not_executed",
+  "status": "revised_pilot_only_formal_not_executed",
   "date": "2027-01-01",
   "model": {
     "id": "qwen2.5-1.5b-instruct",
@@ -22,7 +22,6 @@
   "runtime": {
     "build": "b13368",
     "commit": "7b923e60af99239b876f33c192b736623ab573cf",
-    "tool": "llama-cli.exe",
     "validate_help_before_execution": true,
     "record_executable_and_loaded_dll_sha256": true,
     "backend_profiles": [
@@ -34,7 +33,8 @@
         "kv_offload": false,
         "op_offload": false,
         "fit": "off",
-        "expected_offloaded_layers": 0
+        "expected_offloaded_layers": 0,
+        "performance_path": "tools/llama.cpp/cpu/llama-completion.exe"
       },
       {
         "id": "win-gpu",
@@ -44,9 +44,14 @@
         "kv_offload": true,
         "op_offload": true,
         "fit": "off",
-        "expected_offloaded_layers": 29
+        "expected_offloaded_layers": 29,
+        "performance_path": "tools/llama.cpp/cuda/llama-completion.exe"
       }
-    ]
+    ],
+    "tool_by_track": {
+      "performance": "llama-completion.exe",
+      "quality": "llama-cli.exe"
+    }
   },
   "common": {
     "context_tokens": 1024,
@@ -151,7 +156,23 @@
         "actual evaluated input token count"
       ],
       "if_no_exact_match": "block; revise protocol openly before measured runs",
-      "verify_actual_counts": "native runtime logs/token events; do not re-tokenize output as authoritative generation count"
+      "verify_actual_counts": "native runtime logs/token events; do not re-tokenize output as authoritative generation count",
+      "frozen_inputs": [
+        {
+          "item_id": "P128-G128",
+          "word_count": 120,
+          "prompt_tokens": 128,
+          "prompt_sha256": "1467a6ea4855d68c76d1130d8654d915a9a7f7b6bf92191332ff0a22ffedf729",
+          "token_ids_sha256": "65a3bbd7ea8d5974e253a473f8b178db3f82c03659d618f0f4e11bb3e4ec63cc"
+        },
+        {
+          "item_id": "P512-G128",
+          "word_count": 504,
+          "prompt_tokens": 512,
+          "prompt_sha256": "9a0e6daa50900cffbbbd66852c77de3489b7b5b2e4294f2c337e654ceeb94ec4",
+          "token_ids_sha256": "79f16a8a2a6af05d3c7c72eedb89c73fefca9d9cd8cc4ba8a1c787a17b939f3f"
+        }
+      ]
     },
     "repetitions_per_backend_workload": 5,
     "discarded_external_warmups_per_backend_workload_per_session": 1,
@@ -196,7 +217,7 @@
     "planned_measured_runs": 20,
     "planned_warmups": 4,
     "correctness_scored": false,
-    "preflight_gate": "confirm raw mode, token counts, fixed generated count, runtime warmup/logging, offload and process cleanup on untimed pilot; no silent fallback or estimated lengths; llama-bench may be a separate versioned microbenchmark, not substitute for primary run"
+    "preflight_gate": "Confirm completion raw/no-conversation, native input IDs/count, independent native sampled/output count and EOS handling, warmup/logging, offload and cleanup on separate pilot; no substitution or estimated counts."
   },
   "quality": {
     "dataset_id": "ladl-quality-v1",
@@ -823,5 +844,18 @@
     ],
     "report_if_not_comparable": "different tokenizer/template, unsupported flags, offload changes, environment/tool changes or incomplete runs; version and re-baseline if necessary",
     "quantization_execution_authorized": false
-  }
+  },
+  "revision_history": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-01",
+      "description": "Original design: llama-cli for both tracks; raw performance blocked in P1.2 by missing --no-conversation.",
+      "config_sha256": "ba944a877083a2a11a513467d0e4e5500163e25043891ccfe053878b4f65a200"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2027-01-01",
+      "description": "User-approved: llama-completion.exe for raw fixed-length performance only; llama-cli.exe for conversational quality; preserve all workloads, controls, schedule, scoring, model and backend settings. Enable verbose prompt evidence and literal no-escape for raw performance; ignore EOS only there."
+    }
+  ]
 }
