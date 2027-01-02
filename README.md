@@ -36,6 +36,8 @@ Planned technologies (not installed or validated by project initialization): Pyt
 
 - P2.2 Model quantization: COMPLETE / PASS. Following user-authorized trailing-singleton GGUF shape validation correction (28/28 unit tests passed), the original Q8_0 artifact was revalidated without requantization; Q5_K_M and Q4_K_M were independently converted from the unchanged FP16 source in one sequential continuation. Actual file sizes: Q8_0 1.895 GB (46.79% smaller), Q5_K_M 1.286 GB (63.89% smaller), Q4_K_M 1.117 GB (68.62% smaller). All three passed structural and SHA-256 acceptance; original FAIL/BLOCKED records preserved. See [docs/model-quantization.md](docs/model-quantization.md) and [results/approved/quantization-models.json](results/approved/quantization-models.json). P2.3 inference and formal benchmarks remain NOT VERIFIED and unexecuted.
 
+- P2.3 Quantized model inference validation: COMPLETE / PASS (new independently authorized campaign). All 24 pilot requests passed across Q8_0, Q5_K_M and Q4_K_M (12 performance, 12 quality); exact input/output counts, normal/ignore EOS behavior by track, 0/29 CPU and 29/29 GPU offload, objective scoring and blind review exports, resource gates and cleanup verified. The prior aborted campaign is preserved and excluded. See [docs/quantized-inference-validation.md](docs/quantized-inference-validation.md) and [results/approved/quantized-inference-pilot.json](results/approved/quantized-inference-pilot.json). P2.4/P2.5 formal experiments remain NOT VERIFIED and unexecuted.
+
 | Directory | Purpose |
 | --- | --- |
 | `configs/` | Versioned configuration templates |

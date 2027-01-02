@@ -1,0 +1,3717 @@
+{
+  "schema_version": "1.0.0",
+  "stage": "P2.3",
+  "status": "PASS",
+  "pilot_only": true,
+  "protocol_version": "1.1.1",
+  "campaign": "benchmarks/raw/20270102T101545Z-1.1.1-p2.3-pilot-campaign-fbe8397b",
+  "campaign_summary_sha256": "9fdd723a39d5769a6cbed06f27304cbac5d46ff171a665eeb29ee92c8632d5bd",
+  "preflight_sha256": "1bac9a0ba5e703814ad1c4de3d5759168f2af88395f9c4c04d2821131f9d20ea",
+  "prior_evidence_sha256": {
+    "benchmarks/raw/20270102T100143Z-1.1.1-p2.3-pilot-campaign-e774470f/summary.json": "c63b4e95f659b444d87aa00e20e7a21ef223bf9c420a175a4ef5da5711d588db",
+    "benchmarks/raw/20270102T100148Z-1.1.1-pilot-performance-p2.3-Q8_0-907e3d5c/trials.jsonl": "33058e4c73aedbe2b42d29412744190e8e71092600ea1aeb755e9b488f11df21"
+  },
+  "prior_evidence_unchanged": true,
+  "planned": 24,
+  "valid": 24,
+  "formal_runs": 0,
+  "model_hashes_after": {
+    "Q8_0": "8b1b72c20c081b8c18a13c8df51b847ac69bae50b0bc4ffabd4acb8f7c00cb34",
+    "Q5_K_M": "8095a20e1809ee6cf9056d76fc04e907d16348b98fe89ec5230779c8c7533b19",
+    "Q4_K_M": "1c317569216dd8b6169c5def536e18394b948468afb408b067e70c9840e53ad0",
+    "FP16": "fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649"
+  },
+  "model_hashes_unchanged": true,
+  "prompt_manifests": {
+    "Q8_0": {
+      "path": "benchmarks/raw/20270102T101545Z-1.1.1-tokenizer-p2.3-Q8_0-dcad4018/prompts.json",
+      "sha256": "7a02224e6a56a490ff5670788b808f4a97ebf0e9ddb9315faadaca6477b30cb5"
+    },
+    "Q5_K_M": {
+      "path": "benchmarks/raw/20270102T101546Z-1.1.1-tokenizer-p2.3-Q5_K_M-5c4c93e3/prompts.json",
+      "sha256": "f87dc9ab51f371c344cd478871369dd1e735df23eea3c93a50c34ff26d18f431"
+    },
+    "Q4_K_M": {
+      "path": "benchmarks/raw/20270102T101548Z-1.1.1-tokenizer-p2.3-Q4_K_M-969f995f/prompts.json",
+      "sha256": "04db41cd595998d69b991f1c8d084776da532fdf9387ee944dfb4efb8b9184f8"
+    }
+  },
+  "sessions": [
+    {
+      "precision": "Q8_0",
+      "track": "performance",
+      "path": "benchmarks/raw/20270102T101550Z-1.1.1-pilot-performance-p2.3-Q8_0-98bc517b",
+      "status": "PASS",
+      "planned": 4,
+      "trials_sha256": "2254708c683c7cd16b3f537a2e687a0198a66e4beca7ac660ec2b3ab9d799540"
+    },
+    {
+      "precision": "Q8_0",
+      "track": "quality",
+      "path": "benchmarks/raw/20270102T101734Z-1.1.1-pilot-quality-p2.3-Q8_0-e12e7656",
+      "status": "PASS",
+      "planned": 4,
+      "quality_checks": {
+        "normal_eos_both_backends": true,
+        "objective_scoring_verified": true,
+        "blind_exports_verified": true,
+        "subjective_scores_assigned": false
+      },
+      "trials_sha256": "2a7687cfd9b0d55c41541a751611d720b243831d1735c97d6bd4d56ad4856413"
+    },
+    {
+      "precision": "Q5_K_M",
+      "track": "performance",
+      "path": "benchmarks/raw/20270102T101905Z-1.1.1-pilot-performance-p2.3-Q5_K_M-6b467e63",
+      "status": "PASS",
+      "planned": 4,
+      "trials_sha256": "fe85670a8d6f8774616ad76701de709c908c40f57024f9969dabb7d1afed5ab3"
+    },
+    {
+      "precision": "Q5_K_M",
+      "track": "quality",
+      "path": "benchmarks/raw/20270102T102041Z-1.1.1-pilot-quality-p2.3-Q5_K_M-a919b75b",
+      "status": "PASS",
+      "planned": 4,
+      "quality_checks": {
+        "normal_eos_both_backends": true,
+        "objective_scoring_verified": true,
+        "blind_exports_verified": true,
+        "subjective_scores_assigned": false
+      },
+      "trials_sha256": "fa702e0e72ee3884230547a9f933bcbc4962d7d2869a847c371c3106b6fdbd24"
+    },
+    {
+      "precision": "Q4_K_M",
+      "track": "performance",
+      "path": "benchmarks/raw/20270102T102211Z-1.1.1-pilot-performance-p2.3-Q4_K_M-3fd5ffb6",
+      "status": "PASS",
+      "planned": 4,
+      "trials_sha256": "bc6a8ca50881ec2b9e15368d26e2d72c798c4e72261f289d5b64a19b6967e55a"
+    },
+    {
+      "precision": "Q4_K_M",
+      "track": "quality",
+      "path": "benchmarks/raw/20270102T102347Z-1.1.1-pilot-quality-p2.3-Q4_K_M-6bda10be",
+      "status": "PASS",
+      "planned": 4,
+      "quality_checks": {
+        "normal_eos_both_backends": true,
+        "objective_scoring_verified": true,
+        "blind_exports_verified": true,
+        "subjective_scores_assigned": false
+      },
+      "trials_sha256": "0a2471437994c3584a4223e093f791f99e0580751f01819ce21141c3ebebffea"
+    }
+  ],
+  "min_inter_launch_cooldown_seconds": 20.114303,
+  "resource_gate_ranges": {
+    "available_ram_gib": {
+      "min": 19.272323608398438,
+      "max": 19.544639587402344
+    },
+    "disk_free_gib": {
+      "min": 794.7998313903809,
+      "max": 794.8125076293945
+    },
+    "cpu_avg_percent": {
+      "min": 2.659506456974814,
+      "max": 5.089706069474486
+    },
+    "gpu_avg_percent": {
+      "min": 2.0,
+      "max": 4.823529411764706
+    },
+    "gpu_temperature_c": {
+      "min": 43.0,
+      "max": 45.0
+    },
+    "gpu_free_vram_mib": {
+      "min": 6553.0,
+      "max": 6745.0
+    },
+    "ac": {
+      "min": 1,
+      "max": 1
+    }
+  },
+  "rows": [
+    {
+      "precision": "Q8_0",
+      "backend": "win-cpu",
+      "source_track": "performance",
+      "item_id": "P128-G128",
+      "actual_prompt_tokens": 128,
+      "actual_generated_tokens": 128,
+      "offloaded_layers": [
+        0,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "prompt_ids": "PASS",
+        "bos_handling": "PASS",
+        "generated_count": "PASS",
+        "ignore_eos": "PASS",
+        "raw_mode": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 7442.039000015939,
+        "peak_working_set_mib": 1689.48046875,
+        "peak_private_bytes_mib": 238.94140625,
+        "peak_vram_used_mib": 1366.0,
+        "delta_vram_mib": 27.0,
+        "gpu_energy_j": 69.33458852601339,
+        "gpu_power_mean_w": 9.385064423061241,
+        "power_observed_seconds": 7.387758400000166,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1894538688,
+        "prompt_tps": 162.18,
+        "generation_tps": 21.44,
+        "load_initialize_ms": null,
+        "native_completion_load_ms": 427.79
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "native_completion_load_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 128,
+        "generation_eval_count": 127,
+        "prompt_eval_ms": 789.25,
+        "generation_eval_ms": 5923.96,
+        "native_prompt_count": 128,
+        "native_sampler_accept_count": 256
+      },
+      "started_at_utc": "2027-01-02T10:15:55.851766+00:00",
+      "finished_at_utc": "2027-01-02T10:16:03.293898+00:00",
+      "model_sha256": "8b1b72c20c081b8c18a13c8df51b847ac69bae50b0bc4ffabd4acb8f7c00cb34",
+      "config_hash": "ebc739396eac26c280a169d750fe8f54772404be29bcc77944d635ff561946ad",
+      "runtime_hash": "3bea3a2ed9a75a57daeb5148886d4811fe62d45f4d12d851750e0a0fcfcc995d",
+      "preflight": {
+        "available_ram_gib": 19.47783660888672,
+        "disk_free_gib": 794.8125076293945,
+        "cpu_avg_percent": 3.2707295259997493,
+        "gpu_avg_percent": 2.235294117647059,
+        "gpu_temperature_c": 45.0,
+        "gpu_free_vram_mib": 6553.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q8_0",
+      "backend": "win-gpu",
+      "source_track": "performance",
+      "item_id": "P128-G128",
+      "actual_prompt_tokens": 128,
+      "actual_generated_tokens": 128,
+      "offloaded_layers": [
+        29,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "prompt_ids": "PASS",
+        "bos_handling": "PASS",
+        "generated_count": "PASS",
+        "ignore_eos": "PASS",
+        "raw_mode": "PASS",
+        "gpu_vram_evidence": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 2313.817400019616,
+        "peak_working_set_mib": 2272.39453125,
+        "peak_private_bytes_mib": 2818.3203125,
+        "peak_vram_used_mib": 3240.0,
+        "delta_vram_mib": 1902.0,
+        "gpu_energy_j": 54.82762069874123,
+        "gpu_power_mean_w": 23.905136351836106,
+        "power_observed_seconds": 2.293549800000619,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1894538688,
+        "prompt_tps": 1158.63,
+        "generation_tps": 157.47,
+        "load_initialize_ms": null,
+        "native_completion_load_ms": 858.71
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "native_completion_load_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 128,
+        "generation_eval_count": 127,
+        "prompt_eval_ms": 110.48,
+        "generation_eval_ms": 806.5,
+        "native_prompt_count": 128,
+        "native_sampler_accept_count": 256
+      },
+      "started_at_utc": "2027-01-02T10:16:23.424954+00:00",
+      "finished_at_utc": "2027-01-02T10:16:25.727823+00:00",
+      "model_sha256": "8b1b72c20c081b8c18a13c8df51b847ac69bae50b0bc4ffabd4acb8f7c00cb34",
+      "config_hash": "ebc739396eac26c280a169d750fe8f54772404be29bcc77944d635ff561946ad",
+      "runtime_hash": "3bea3a2ed9a75a57daeb5148886d4811fe62d45f4d12d851750e0a0fcfcc995d",
+      "preflight": {
+        "available_ram_gib": 19.315692901611328,
+        "disk_free_gib": 794.8120574951172,
+        "cpu_avg_percent": 2.957367814620404,
+        "gpu_avg_percent": 2.4705882352941178,
+        "gpu_temperature_c": 45.0,
+        "gpu_free_vram_mib": 6554.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q8_0",
+      "backend": "win-cpu",
+      "source_track": "performance",
+      "item_id": "P512-G128",
+      "actual_prompt_tokens": 512,
+      "actual_generated_tokens": 128,
+      "offloaded_layers": [
+        0,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "prompt_ids": "PASS",
+        "bos_handling": "PASS",
+        "generated_count": "PASS",
+        "ignore_eos": "PASS",
+        "raw_mode": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 9976.73070000019,
+        "peak_working_set_mib": 1689.59765625,
+        "peak_private_bytes_mib": 238.95703125,
+        "peak_vram_used_mib": 1231.0,
+        "delta_vram_mib": -22.0,
+        "gpu_energy_j": 77.2334126693719,
+        "gpu_power_mean_w": 7.762104284293725,
+        "power_observed_seconds": 9.950061199982883,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1894538688,
+        "prompt_tps": 157.74,
+        "generation_tps": 21.32,
+        "load_initialize_ms": null,
+        "native_completion_load_ms": 463.39
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "native_completion_load_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 512,
+        "generation_eval_count": 127,
+        "prompt_eval_ms": 3245.92,
+        "generation_eval_ms": 5957.26,
+        "native_prompt_count": 512,
+        "native_sampler_accept_count": 640
+      },
+      "started_at_utc": "2027-01-02T10:16:45.883325+00:00",
+      "finished_at_utc": "2027-01-02T10:16:55.860751+00:00",
+      "model_sha256": "8b1b72c20c081b8c18a13c8df51b847ac69bae50b0bc4ffabd4acb8f7c00cb34",
+      "config_hash": "ebc739396eac26c280a169d750fe8f54772404be29bcc77944d635ff561946ad",
+      "runtime_hash": "3bea3a2ed9a75a57daeb5148886d4811fe62d45f4d12d851750e0a0fcfcc995d",
+      "preflight": {
+        "available_ram_gib": 19.296154022216797,
+        "disk_free_gib": 794.8116149902344,
+        "cpu_avg_percent": 2.9757343550447013,
+        "gpu_avg_percent": 3.0588235294117645,
+        "gpu_temperature_c": 44.0,
+        "gpu_free_vram_mib": 6661.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q8_0",
+      "backend": "win-gpu",
+      "source_track": "performance",
+      "item_id": "P512-G128",
+      "actual_prompt_tokens": 512,
+      "actual_generated_tokens": 128,
+      "offloaded_layers": [
+        29,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "prompt_ids": "PASS",
+        "bos_handling": "PASS",
+        "generated_count": "PASS",
+        "ignore_eos": "PASS",
+        "raw_mode": "PASS",
+        "gpu_vram_evidence": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 2370.9186999767553,
+        "peak_working_set_mib": 2282.16015625,
+        "peak_private_bytes_mib": 2832.375,
+        "peak_vram_used_mib": 3157.0,
+        "delta_vram_mib": 1926.0,
+        "gpu_energy_j": 55.80770125407376,
+        "gpu_power_mean_w": 24.41813285970895,
+        "power_observed_seconds": 2.2855023999873083,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1894538688,
+        "prompt_tps": 3330.08,
+        "generation_tps": 167.03,
+        "load_initialize_ms": null,
+        "native_completion_load_ms": 896.9
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "native_completion_load_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 512,
+        "generation_eval_count": 127,
+        "prompt_eval_ms": 153.75,
+        "generation_eval_ms": 760.33,
+        "native_prompt_count": 512,
+        "native_sampler_accept_count": 640
+      },
+      "started_at_utc": "2027-01-02T10:17:16.036550+00:00",
+      "finished_at_utc": "2027-01-02T10:17:18.397847+00:00",
+      "model_sha256": "8b1b72c20c081b8c18a13c8df51b847ac69bae50b0bc4ffabd4acb8f7c00cb34",
+      "config_hash": "ebc739396eac26c280a169d750fe8f54772404be29bcc77944d635ff561946ad",
+      "runtime_hash": "3bea3a2ed9a75a57daeb5148886d4811fe62d45f4d12d851750e0a0fcfcc995d",
+      "preflight": {
+        "available_ram_gib": 19.437320709228516,
+        "disk_free_gib": 794.8111228942871,
+        "cpu_avg_percent": 3.6396029524051965,
+        "gpu_avg_percent": 2.5294117647058822,
+        "gpu_temperature_c": 45.0,
+        "gpu_free_vram_mib": 6640.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q8_0",
+      "backend": "win-cpu",
+      "source_track": "quality",
+      "item_id": "O01",
+      "actual_prompt_tokens": 44,
+      "actual_generated_tokens": 3,
+      "offloaded_layers": [
+        0,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "normal_stop": "PASS",
+        "generation_budget": "PASS",
+        "context_capacity": "PASS",
+        "chat_template": "PASS",
+        "response_extraction": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 1906.6341000143439,
+        "peak_working_set_mib": 1684.40234375,
+        "peak_private_bytes_mib": 180.1796875,
+        "peak_vram_used_mib": 1175.0,
+        "delta_vram_mib": -78.0,
+        "gpu_energy_j": 13.434146249502373,
+        "gpu_power_mean_w": 7.541863369859079,
+        "power_observed_seconds": 1.7812768000003416,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1894538688,
+        "prompt_tps": 158.27,
+        "generation_tps": 21.66,
+        "load_initialize_ms": 506.51800000000003
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 44,
+        "generation_eval_count": 3,
+        "prompt_eval_ms": 278.0,
+        "generation_eval_ms": 92.35
+      },
+      "started_at_utc": "2027-01-02T10:17:39.869249+00:00",
+      "finished_at_utc": "2027-01-02T10:17:41.776218+00:00",
+      "model_sha256": "8b1b72c20c081b8c18a13c8df51b847ac69bae50b0bc4ffabd4acb8f7c00cb34",
+      "config_hash": "ebc739396eac26c280a169d750fe8f54772404be29bcc77944d635ff561946ad",
+      "runtime_hash": "56a50c65c050fb02f264f119fe9cd4ed6657624136c68ba8da573efa58410d68",
+      "native_eos": true,
+      "finish_reason": "stop",
+      "objective_score": 1,
+      "truncated": false,
+      "preflight": {
+        "available_ram_gib": 19.314266204833984,
+        "disk_free_gib": 794.8103713989258,
+        "cpu_avg_percent": 4.855977568187608,
+        "gpu_avg_percent": 4.823529411764706,
+        "gpu_temperature_c": 44.0,
+        "gpu_free_vram_mib": 6717.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q8_0",
+      "backend": "win-gpu",
+      "source_track": "quality",
+      "item_id": "O01",
+      "actual_prompt_tokens": 44,
+      "actual_generated_tokens": 3,
+      "offloaded_layers": [
+        29,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "normal_stop": "PASS",
+        "generation_budget": "PASS",
+        "context_capacity": "PASS",
+        "chat_template": "PASS",
+        "response_extraction": "PASS",
+        "gpu_vram_evidence": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 1859.1583999805152,
+        "peak_working_set_mib": 2051.9375,
+        "peak_private_bytes_mib": 2385.67578125,
+        "peak_vram_used_mib": 2989.0,
+        "delta_vram_mib": 1839.0,
+        "gpu_energy_j": 21.839490187085033,
+        "gpu_power_mean_w": 12.299024759725185,
+        "power_observed_seconds": 1.7757091000094078,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1894538688,
+        "prompt_tps": 402.59,
+        "generation_tps": 43.99,
+        "load_initialize_ms": 905.3169999999999
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 44,
+        "generation_eval_count": 3,
+        "prompt_eval_ms": 109.29,
+        "generation_eval_ms": 45.46
+      },
+      "started_at_utc": "2027-01-02T10:18:01.910757+00:00",
+      "finished_at_utc": "2027-01-02T10:18:03.760377+00:00",
+      "model_sha256": "8b1b72c20c081b8c18a13c8df51b847ac69bae50b0bc4ffabd4acb8f7c00cb34",
+      "config_hash": "ebc739396eac26c280a169d750fe8f54772404be29bcc77944d635ff561946ad",
+      "runtime_hash": "56a50c65c050fb02f264f119fe9cd4ed6657624136c68ba8da573efa58410d68",
+      "native_eos": true,
+      "finish_reason": "stop",
+      "objective_score": 1,
+      "truncated": false,
+      "preflight": {
+        "available_ram_gib": 19.498836517333984,
+        "disk_free_gib": 794.8099327087402,
+        "cpu_avg_percent": 2.864482980089922,
+        "gpu_avg_percent": 2.4705882352941178,
+        "gpu_temperature_c": 43.0,
+        "gpu_free_vram_mib": 6742.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q8_0",
+      "backend": "win-cpu",
+      "source_track": "quality",
+      "item_id": "S01",
+      "actual_prompt_tokens": 44,
+      "actual_generated_tokens": 50,
+      "offloaded_layers": [
+        0,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "normal_stop": "PASS",
+        "generation_budget": "PASS",
+        "context_capacity": "PASS",
+        "chat_template": "PASS",
+        "response_extraction": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 4057.3764000146184,
+        "peak_working_set_mib": 1684.671875,
+        "peak_private_bytes_mib": 180.171875,
+        "peak_vram_used_mib": 1151.0,
+        "delta_vram_mib": 0.0,
+        "gpu_energy_j": 34.0904988835055,
+        "gpu_power_mean_w": 8.890449047036695,
+        "power_observed_seconds": 3.8345081000006758,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1894538688,
+        "prompt_tps": 156.93,
+        "generation_tps": 21.35,
+        "load_initialize_ms": 509.1650000000001
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 44,
+        "generation_eval_count": 50,
+        "prompt_eval_ms": 280.37,
+        "generation_eval_ms": 2295.2
+      },
+      "started_at_utc": "2027-01-02T10:18:23.884333+00:00",
+      "finished_at_utc": "2027-01-02T10:18:27.942264+00:00",
+      "model_sha256": "8b1b72c20c081b8c18a13c8df51b847ac69bae50b0bc4ffabd4acb8f7c00cb34",
+      "config_hash": "ebc739396eac26c280a169d750fe8f54772404be29bcc77944d635ff561946ad",
+      "runtime_hash": "56a50c65c050fb02f264f119fe9cd4ed6657624136c68ba8da573efa58410d68",
+      "native_eos": true,
+      "finish_reason": "stop",
+      "truncated": false,
+      "preflight": {
+        "available_ram_gib": 19.347240447998047,
+        "disk_free_gib": 794.8094940185547,
+        "cpu_avg_percent": 3.7981136885037015,
+        "gpu_avg_percent": 2.3529411764705883,
+        "gpu_temperature_c": 43.0,
+        "gpu_free_vram_mib": 6741.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q8_0",
+      "backend": "win-gpu",
+      "source_track": "quality",
+      "item_id": "S01",
+      "actual_prompt_tokens": 44,
+      "actual_generated_tokens": 32,
+      "offloaded_layers": [
+        29,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "normal_stop": "PASS",
+        "generation_budget": "PASS",
+        "context_capacity": "PASS",
+        "chat_template": "PASS",
+        "response_extraction": "PASS",
+        "gpu_vram_evidence": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 2045.3657000034582,
+        "peak_working_set_mib": 2281.65625,
+        "peak_private_bytes_mib": 2765.85546875,
+        "peak_vram_used_mib": 2990.0,
+        "delta_vram_mib": 1839.0,
+        "gpu_energy_j": 21.52692455344688,
+        "gpu_power_mean_w": 12.068248070387817,
+        "power_observed_seconds": 1.7837655000039376,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1894538688,
+        "prompt_tps": 408.0,
+        "generation_tps": 138.15,
+        "load_initialize_ms": 899.692
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 44,
+        "generation_eval_count": 32,
+        "prompt_eval_ms": 107.84,
+        "generation_eval_ms": 224.4
+      },
+      "started_at_utc": "2027-01-02T10:18:48.067458+00:00",
+      "finished_at_utc": "2027-01-02T10:18:50.109690+00:00",
+      "model_sha256": "8b1b72c20c081b8c18a13c8df51b847ac69bae50b0bc4ffabd4acb8f7c00cb34",
+      "config_hash": "ebc739396eac26c280a169d750fe8f54772404be29bcc77944d635ff561946ad",
+      "runtime_hash": "56a50c65c050fb02f264f119fe9cd4ed6657624136c68ba8da573efa58410d68",
+      "native_eos": true,
+      "finish_reason": "stop",
+      "truncated": false,
+      "preflight": {
+        "available_ram_gib": 19.374252319335938,
+        "disk_free_gib": 794.8088874816895,
+        "cpu_avg_percent": 3.051972928106239,
+        "gpu_avg_percent": 2.6470588235294117,
+        "gpu_temperature_c": 43.0,
+        "gpu_free_vram_mib": 6741.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q5_K_M",
+      "backend": "win-cpu",
+      "source_track": "performance",
+      "item_id": "P128-G128",
+      "actual_prompt_tokens": 128,
+      "actual_generated_tokens": 128,
+      "offloaded_layers": [
+        0,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "prompt_ids": "PASS",
+        "bos_handling": "PASS",
+        "generated_count": "PASS",
+        "ignore_eos": "PASS",
+        "raw_mode": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 4440.370099997381,
+        "peak_working_set_mib": 1193.8359375,
+        "peak_private_bytes_mib": 239.95703125,
+        "peak_vram_used_mib": 1172.0,
+        "delta_vram_mib": 22.0,
+        "gpu_energy_j": 39.877572212931405,
+        "gpu_power_mean_w": 9.224860127298372,
+        "power_observed_seconds": 4.322837599989725,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1285500864,
+        "prompt_tps": 278.54,
+        "generation_tps": 37.97,
+        "load_initialize_ms": null,
+        "native_completion_load_ms": 380.03
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "native_completion_load_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 128,
+        "generation_eval_count": 127,
+        "prompt_eval_ms": 459.55,
+        "generation_eval_ms": 3344.58,
+        "native_prompt_count": 128,
+        "native_sampler_accept_count": 256
+      },
+      "started_at_utc": "2027-01-02T10:19:11.366222+00:00",
+      "finished_at_utc": "2027-01-02T10:19:15.797788+00:00",
+      "model_sha256": "8095a20e1809ee6cf9056d76fc04e907d16348b98fe89ec5230779c8c7533b19",
+      "config_hash": "eb607ae7b991455267e78f6b06cde3888d9f5f374c99ca87fd298440161c377e",
+      "runtime_hash": "3bea3a2ed9a75a57daeb5148886d4811fe62d45f4d12d851750e0a0fcfcc995d",
+      "preflight": {
+        "available_ram_gib": 19.413604736328125,
+        "disk_free_gib": 794.8080635070801,
+        "cpu_avg_percent": 5.089706069474486,
+        "gpu_avg_percent": 3.0,
+        "gpu_temperature_c": 44.0,
+        "gpu_free_vram_mib": 6720.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q5_K_M",
+      "backend": "win-gpu",
+      "source_track": "performance",
+      "item_id": "P128-G128",
+      "actual_prompt_tokens": 128,
+      "actual_generated_tokens": 128,
+      "offloaded_layers": [
+        29,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "prompt_ids": "PASS",
+        "bos_handling": "PASS",
+        "generated_count": "PASS",
+        "ignore_eos": "PASS",
+        "raw_mode": "PASS",
+        "gpu_vram_evidence": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 1848.6384999996517,
+        "peak_working_set_mib": 1784.76953125,
+        "peak_private_bytes_mib": 2328.7890625,
+        "peak_vram_used_mib": 2551.0,
+        "delta_vram_mib": 1404.0,
+        "gpu_energy_j": 35.4810382845605,
+        "gpu_power_mean_w": 19.811223927531678,
+        "power_observed_seconds": 1.790956399985589,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1285500864,
+        "prompt_tps": 1097.56,
+        "generation_tps": 221.44,
+        "load_initialize_ms": null,
+        "native_completion_load_ms": 648.21
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "native_completion_load_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 128,
+        "generation_eval_count": 127,
+        "prompt_eval_ms": 116.62,
+        "generation_eval_ms": 573.53,
+        "native_prompt_count": 128,
+        "native_sampler_accept_count": 256
+      },
+      "started_at_utc": "2027-01-02T10:19:35.924893+00:00",
+      "finished_at_utc": "2027-01-02T10:19:37.763309+00:00",
+      "model_sha256": "8095a20e1809ee6cf9056d76fc04e907d16348b98fe89ec5230779c8c7533b19",
+      "config_hash": "eb607ae7b991455267e78f6b06cde3888d9f5f374c99ca87fd298440161c377e",
+      "runtime_hash": "3bea3a2ed9a75a57daeb5148886d4811fe62d45f4d12d851750e0a0fcfcc995d",
+      "preflight": {
+        "available_ram_gib": 19.419898986816406,
+        "disk_free_gib": 794.8076171875,
+        "cpu_avg_percent": 2.754048195843428,
+        "gpu_avg_percent": 3.411764705882353,
+        "gpu_temperature_c": 44.0,
+        "gpu_free_vram_mib": 6745.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q5_K_M",
+      "backend": "win-cpu",
+      "source_track": "performance",
+      "item_id": "P512-G128",
+      "actual_prompt_tokens": 512,
+      "actual_generated_tokens": 128,
+      "offloaded_layers": [
+        0,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "prompt_ids": "PASS",
+        "bos_handling": "PASS",
+        "generated_count": "PASS",
+        "ignore_eos": "PASS",
+        "raw_mode": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 5970.871500001522,
+        "peak_working_set_mib": 1193.95703125,
+        "peak_private_bytes_mib": 239.98046875,
+        "peak_vram_used_mib": 1149.0,
+        "delta_vram_mib": 0.0,
+        "gpu_energy_j": 45.648606262953834,
+        "gpu_power_mean_w": 7.7572941077789626,
+        "power_observed_seconds": 5.884604299993953,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1285500864,
+        "prompt_tps": 276.21,
+        "generation_tps": 36.55,
+        "load_initialize_ms": null,
+        "native_completion_load_ms": 377.82
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "native_completion_load_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 512,
+        "generation_eval_count": 127,
+        "prompt_eval_ms": 1853.65,
+        "generation_eval_ms": 3475.1,
+        "native_prompt_count": 512,
+        "native_sampler_accept_count": 640
+      },
+      "started_at_utc": "2027-01-02T10:19:57.900033+00:00",
+      "finished_at_utc": "2027-01-02T10:20:03.868710+00:00",
+      "model_sha256": "8095a20e1809ee6cf9056d76fc04e907d16348b98fe89ec5230779c8c7533b19",
+      "config_hash": "eb607ae7b991455267e78f6b06cde3888d9f5f374c99ca87fd298440161c377e",
+      "runtime_hash": "3bea3a2ed9a75a57daeb5148886d4811fe62d45f4d12d851750e0a0fcfcc995d",
+      "preflight": {
+        "available_ram_gib": 19.440773010253906,
+        "disk_free_gib": 794.8071784973145,
+        "cpu_avg_percent": 2.659506456974814,
+        "gpu_avg_percent": 3.0588235294117645,
+        "gpu_temperature_c": 43.0,
+        "gpu_free_vram_mib": 6743.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q5_K_M",
+      "backend": "win-gpu",
+      "source_track": "performance",
+      "item_id": "P512-G128",
+      "actual_prompt_tokens": 512,
+      "actual_generated_tokens": 128,
+      "offloaded_layers": [
+        29,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "prompt_ids": "PASS",
+        "bos_handling": "PASS",
+        "generated_count": "PASS",
+        "ignore_eos": "PASS",
+        "raw_mode": "PASS",
+        "gpu_vram_evidence": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 1906.8458000256214,
+        "peak_working_set_mib": 1794.94921875,
+        "peak_private_bytes_mib": 2343.9609375,
+        "peak_vram_used_mib": 2554.0,
+        "delta_vram_mib": 1405.0,
+        "gpu_energy_j": 32.27392319432212,
+        "gpu_power_mean_w": 18.07700978779835,
+        "power_observed_seconds": 1.7853573999891523,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1285500864,
+        "prompt_tps": 3139.01,
+        "generation_tps": 221.19,
+        "load_initialize_ms": null,
+        "native_completion_load_ms": 647.49
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "native_completion_load_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 512,
+        "generation_eval_count": 127,
+        "prompt_eval_ms": 163.11,
+        "generation_eval_ms": 574.18,
+        "native_prompt_count": 512,
+        "native_sampler_accept_count": 640
+      },
+      "started_at_utc": "2027-01-02T10:20:23.983013+00:00",
+      "finished_at_utc": "2027-01-02T10:20:25.890192+00:00",
+      "model_sha256": "8095a20e1809ee6cf9056d76fc04e907d16348b98fe89ec5230779c8c7533b19",
+      "config_hash": "eb607ae7b991455267e78f6b06cde3888d9f5f374c99ca87fd298440161c377e",
+      "runtime_hash": "3bea3a2ed9a75a57daeb5148886d4811fe62d45f4d12d851750e0a0fcfcc995d",
+      "preflight": {
+        "available_ram_gib": 19.434398651123047,
+        "disk_free_gib": 794.8066940307617,
+        "cpu_avg_percent": 3.0054994244788302,
+        "gpu_avg_percent": 2.5294117647058822,
+        "gpu_temperature_c": 44.0,
+        "gpu_free_vram_mib": 6743.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q5_K_M",
+      "backend": "win-cpu",
+      "source_track": "quality",
+      "item_id": "O01",
+      "actual_prompt_tokens": 44,
+      "actual_generated_tokens": 3,
+      "offloaded_layers": [
+        0,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "normal_stop": "PASS",
+        "generation_budget": "PASS",
+        "context_capacity": "PASS",
+        "chat_template": "PASS",
+        "response_extraction": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 1689.3261999939568,
+        "peak_working_set_mib": 1186.671875,
+        "peak_private_bytes_mib": 178.78125,
+        "peak_vram_used_mib": 1167.0,
+        "delta_vram_mib": 20.0,
+        "gpu_energy_j": 11.641496421966004,
+        "gpu_power_mean_w": 7.660493472408586,
+        "power_observed_seconds": 1.5196796999953222,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1285500864,
+        "prompt_tps": 234.07,
+        "generation_tps": 37.03,
+        "load_initialize_ms": 454.241
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 44,
+        "generation_eval_count": 3,
+        "prompt_eval_ms": 187.97,
+        "generation_eval_ms": 54.01
+      },
+      "started_at_utc": "2027-01-02T10:20:46.948743+00:00",
+      "finished_at_utc": "2027-01-02T10:20:48.634960+00:00",
+      "model_sha256": "8095a20e1809ee6cf9056d76fc04e907d16348b98fe89ec5230779c8c7533b19",
+      "config_hash": "eb607ae7b991455267e78f6b06cde3888d9f5f374c99ca87fd298440161c377e",
+      "runtime_hash": "56a50c65c050fb02f264f119fe9cd4ed6657624136c68ba8da573efa58410d68",
+      "native_eos": true,
+      "finish_reason": "stop",
+      "objective_score": 1,
+      "truncated": false,
+      "preflight": {
+        "available_ram_gib": 19.40795135498047,
+        "disk_free_gib": 794.8059463500977,
+        "cpu_avg_percent": 4.131599081866866,
+        "gpu_avg_percent": 3.3529411764705883,
+        "gpu_temperature_c": 44.0,
+        "gpu_free_vram_mib": 6725.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q5_K_M",
+      "backend": "win-gpu",
+      "source_track": "quality",
+      "item_id": "O01",
+      "actual_prompt_tokens": 44,
+      "actual_generated_tokens": 3,
+      "offloaded_layers": [
+        29,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "normal_stop": "PASS",
+        "generation_budget": "PASS",
+        "context_capacity": "PASS",
+        "chat_template": "PASS",
+        "response_extraction": "PASS",
+        "gpu_vram_evidence": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 1810.842999984743,
+        "peak_working_set_mib": 1572.6953125,
+        "peak_private_bytes_mib": 1967.9765625,
+        "peak_vram_used_mib": 2488.0,
+        "delta_vram_mib": 1341.0,
+        "gpu_energy_j": 22.363738400779695,
+        "gpu_power_mean_w": 12.46472081630315,
+        "power_observed_seconds": 1.7941627999825869,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1285500864,
+        "prompt_tps": 384.25,
+        "generation_tps": 47.82,
+        "load_initialize_ms": 683.876
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 44,
+        "generation_eval_count": 3,
+        "prompt_eval_ms": 114.51,
+        "generation_eval_ms": 41.82
+      },
+      "started_at_utc": "2027-01-02T10:21:08.759448+00:00",
+      "finished_at_utc": "2027-01-02T10:21:10.559183+00:00",
+      "model_sha256": "8095a20e1809ee6cf9056d76fc04e907d16348b98fe89ec5230779c8c7533b19",
+      "config_hash": "eb607ae7b991455267e78f6b06cde3888d9f5f374c99ca87fd298440161c377e",
+      "runtime_hash": "56a50c65c050fb02f264f119fe9cd4ed6657624136c68ba8da573efa58410d68",
+      "native_eos": true,
+      "finish_reason": "stop",
+      "objective_score": 1,
+      "truncated": false,
+      "preflight": {
+        "available_ram_gib": 19.544639587402344,
+        "disk_free_gib": 794.8055076599121,
+        "cpu_avg_percent": 2.825003195704967,
+        "gpu_avg_percent": 2.0588235294117645,
+        "gpu_temperature_c": 43.0,
+        "gpu_free_vram_mib": 6745.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q5_K_M",
+      "backend": "win-cpu",
+      "source_track": "quality",
+      "item_id": "S01",
+      "actual_prompt_tokens": 44,
+      "actual_generated_tokens": 56,
+      "offloaded_layers": [
+        0,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "normal_stop": "PASS",
+        "generation_budget": "PASS",
+        "context_capacity": "PASS",
+        "chat_template": "PASS",
+        "response_extraction": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 3117.411400016863,
+        "peak_working_set_mib": 1189.0703125,
+        "peak_private_bytes_mib": 180.89453125,
+        "peak_vram_used_mib": 1245.0,
+        "delta_vram_mib": -77.0,
+        "gpu_energy_j": 34.384250074463495,
+        "gpu_power_mean_w": 11.197325529419075,
+        "power_observed_seconds": 3.0707555999979377,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1285500864,
+        "prompt_tps": 232.1,
+        "generation_tps": 37.78,
+        "load_initialize_ms": 453.07099999999997
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 44,
+        "generation_eval_count": 56,
+        "prompt_eval_ms": 189.57,
+        "generation_eval_ms": 1455.97
+      },
+      "started_at_utc": "2027-01-02T10:21:30.733666+00:00",
+      "finished_at_utc": "2027-01-02T10:21:33.847648+00:00",
+      "model_sha256": "8095a20e1809ee6cf9056d76fc04e907d16348b98fe89ec5230779c8c7533b19",
+      "config_hash": "eb607ae7b991455267e78f6b06cde3888d9f5f374c99ca87fd298440161c377e",
+      "runtime_hash": "56a50c65c050fb02f264f119fe9cd4ed6657624136c68ba8da573efa58410d68",
+      "native_eos": true,
+      "finish_reason": "stop",
+      "truncated": false,
+      "preflight": {
+        "available_ram_gib": 19.360492706298828,
+        "disk_free_gib": 794.8050689697266,
+        "cpu_avg_percent": 3.9163158566143608,
+        "gpu_avg_percent": 4.352941176470588,
+        "gpu_temperature_c": 44.0,
+        "gpu_free_vram_mib": 6647.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q5_K_M",
+      "backend": "win-gpu",
+      "source_track": "quality",
+      "item_id": "S01",
+      "actual_prompt_tokens": 44,
+      "actual_generated_tokens": 54,
+      "offloaded_layers": [
+        29,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "normal_stop": "PASS",
+        "generation_budget": "PASS",
+        "context_capacity": "PASS",
+        "chat_template": "PASS",
+        "response_extraction": "PASS",
+        "gpu_vram_evidence": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 2027.9702999978326,
+        "peak_working_set_mib": 1794.26171875,
+        "peak_private_bytes_mib": 2275.96484375,
+        "peak_vram_used_mib": 2535.0,
+        "delta_vram_mib": 1342.0,
+        "gpu_energy_j": 28.517869297628785,
+        "gpu_power_mean_w": 14.122770661614103,
+        "power_observed_seconds": 2.0192829000006896,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1285500864,
+        "prompt_tps": 390.8,
+        "generation_tps": 193.29,
+        "load_initialize_ms": 682.98
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 44,
+        "generation_eval_count": 54,
+        "prompt_eval_ms": 112.59,
+        "generation_eval_ms": 274.2
+      },
+      "started_at_utc": "2027-01-02T10:21:53.999197+00:00",
+      "finished_at_utc": "2027-01-02T10:21:56.026343+00:00",
+      "model_sha256": "8095a20e1809ee6cf9056d76fc04e907d16348b98fe89ec5230779c8c7533b19",
+      "config_hash": "eb607ae7b991455267e78f6b06cde3888d9f5f374c99ca87fd298440161c377e",
+      "runtime_hash": "56a50c65c050fb02f264f119fe9cd4ed6657624136c68ba8da573efa58410d68",
+      "native_eos": true,
+      "finish_reason": "stop",
+      "truncated": false,
+      "preflight": {
+        "available_ram_gib": 19.367843627929688,
+        "disk_free_gib": 794.8044471740723,
+        "cpu_avg_percent": 2.7412692452121634,
+        "gpu_avg_percent": 2.6470588235294117,
+        "gpu_temperature_c": 44.0,
+        "gpu_free_vram_mib": 6699.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q4_K_M",
+      "backend": "win-cpu",
+      "source_track": "performance",
+      "item_id": "P128-G128",
+      "actual_prompt_tokens": 128,
+      "actual_generated_tokens": 128,
+      "offloaded_layers": [
+        0,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "prompt_ids": "PASS",
+        "bos_handling": "PASS",
+        "generated_count": "PASS",
+        "ignore_eos": "PASS",
+        "raw_mode": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 5061.096799996449,
+        "peak_working_set_mib": 1657.72265625,
+        "peak_private_bytes_mib": 837.4375,
+        "peak_vram_used_mib": 1152.0,
+        "delta_vram_mib": -36.0,
+        "gpu_energy_j": 44.1588993645458,
+        "gpu_power_mean_w": 9.068835794407082,
+        "power_observed_seconds": 4.8693019000056665,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1117327296,
+        "prompt_tps": 357.59,
+        "generation_tps": 33.12,
+        "load_initialize_ms": null,
+        "native_completion_load_ms": 600.62
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "native_completion_load_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 128,
+        "generation_eval_count": 127,
+        "prompt_eval_ms": 357.95,
+        "generation_eval_ms": 3834.03,
+        "native_prompt_count": 128,
+        "native_sampler_accept_count": 256
+      },
+      "started_at_utc": "2027-01-02T10:22:17.067166+00:00",
+      "finished_at_utc": "2027-01-02T10:22:22.125696+00:00",
+      "model_sha256": "1c317569216dd8b6169c5def536e18394b948468afb408b067e70c9840e53ad0",
+      "config_hash": "d7b0c07abe59b3c62e829848f1771b8e5cb9741c7a40e3cad17833fa69fcda29",
+      "runtime_hash": "3bea3a2ed9a75a57daeb5148886d4811fe62d45f4d12d851750e0a0fcfcc995d",
+      "preflight": {
+        "available_ram_gib": 19.54253387451172,
+        "disk_free_gib": 794.8035430908203,
+        "cpu_avg_percent": 3.3257460799190675,
+        "gpu_avg_percent": 2.5294117647058822,
+        "gpu_temperature_c": 44.0,
+        "gpu_free_vram_mib": 6740.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q4_K_M",
+      "backend": "win-gpu",
+      "source_track": "performance",
+      "item_id": "P128-G128",
+      "actual_prompt_tokens": 128,
+      "actual_generated_tokens": 128,
+      "offloaded_layers": [
+        29,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "prompt_ids": "PASS",
+        "bos_handling": "PASS",
+        "generated_count": "PASS",
+        "ignore_eos": "PASS",
+        "raw_mode": "PASS",
+        "gpu_vram_evidence": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 1727.0175999728963,
+        "peak_working_set_mib": 1651.984375,
+        "peak_private_bytes_mib": 2194.98828125,
+        "peak_vram_used_mib": 2425.0,
+        "delta_vram_mib": 1271.0,
+        "gpu_energy_j": 21.678006356763944,
+        "gpu_power_mean_w": 14.195574435093926,
+        "power_observed_seconds": 1.5270960999769159,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1117327296,
+        "prompt_tps": 1112.41,
+        "generation_tps": 243.28,
+        "load_initialize_ms": null,
+        "native_completion_load_ms": 591.0
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "native_completion_load_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 128,
+        "generation_eval_count": 127,
+        "prompt_eval_ms": 115.06,
+        "generation_eval_ms": 522.03,
+        "native_prompt_count": 128,
+        "native_sampler_accept_count": 256
+      },
+      "started_at_utc": "2027-01-02T10:22:42.257948+00:00",
+      "finished_at_utc": "2027-01-02T10:22:43.984777+00:00",
+      "model_sha256": "1c317569216dd8b6169c5def536e18394b948468afb408b067e70c9840e53ad0",
+      "config_hash": "d7b0c07abe59b3c62e829848f1771b8e5cb9741c7a40e3cad17833fa69fcda29",
+      "runtime_hash": "3bea3a2ed9a75a57daeb5148886d4811fe62d45f4d12d851750e0a0fcfcc995d",
+      "preflight": {
+        "available_ram_gib": 19.278236389160156,
+        "disk_free_gib": 794.8030548095703,
+        "cpu_avg_percent": 4.512728207765493,
+        "gpu_avg_percent": 3.1176470588235294,
+        "gpu_temperature_c": 44.0,
+        "gpu_free_vram_mib": 6738.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q4_K_M",
+      "backend": "win-cpu",
+      "source_track": "performance",
+      "item_id": "P512-G128",
+      "actual_prompt_tokens": 512,
+      "actual_generated_tokens": 128,
+      "offloaded_layers": [
+        0,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "prompt_ids": "PASS",
+        "bos_handling": "PASS",
+        "generated_count": "PASS",
+        "ignore_eos": "PASS",
+        "raw_mode": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 6268.3862000121735,
+        "peak_working_set_mib": 1657.86328125,
+        "peak_private_bytes_mib": 837.48046875,
+        "peak_vram_used_mib": 1154.0,
+        "delta_vram_mib": 0.0,
+        "gpu_energy_j": 46.595220159546436,
+        "gpu_power_mean_w": 7.616883406311686,
+        "power_observed_seconds": 6.117360300006112,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1117327296,
+        "prompt_tps": 342.71,
+        "generation_tps": 32.5,
+        "load_initialize_ms": null,
+        "native_completion_load_ms": 595.97
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "native_completion_load_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 512,
+        "generation_eval_count": 127,
+        "prompt_eval_ms": 1493.96,
+        "generation_eval_ms": 3907.26,
+        "native_prompt_count": 512,
+        "native_sampler_accept_count": 640
+      },
+      "started_at_utc": "2027-01-02T10:23:04.100887+00:00",
+      "finished_at_utc": "2027-01-02T10:23:10.360165+00:00",
+      "model_sha256": "1c317569216dd8b6169c5def536e18394b948468afb408b067e70c9840e53ad0",
+      "config_hash": "d7b0c07abe59b3c62e829848f1771b8e5cb9741c7a40e3cad17833fa69fcda29",
+      "runtime_hash": "3bea3a2ed9a75a57daeb5148886d4811fe62d45f4d12d851750e0a0fcfcc995d",
+      "preflight": {
+        "available_ram_gib": 19.272323608398438,
+        "disk_free_gib": 794.8026161193848,
+        "cpu_avg_percent": 3.485530546623794,
+        "gpu_avg_percent": 3.176470588235294,
+        "gpu_temperature_c": 43.0,
+        "gpu_free_vram_mib": 6738.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q4_K_M",
+      "backend": "win-gpu",
+      "source_track": "performance",
+      "item_id": "P512-G128",
+      "actual_prompt_tokens": 512,
+      "actual_generated_tokens": 128,
+      "offloaded_layers": [
+        29,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "prompt_ids": "PASS",
+        "bos_handling": "PASS",
+        "generated_count": "PASS",
+        "ignore_eos": "PASS",
+        "raw_mode": "PASS",
+        "gpu_vram_evidence": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 1768.8856000022497,
+        "peak_working_set_mib": 1662.20703125,
+        "peak_private_bytes_mib": 2211.30859375,
+        "peak_vram_used_mib": 2422.0,
+        "delta_vram_mib": 1273.0,
+        "gpu_energy_j": 26.111746789489843,
+        "gpu_power_mean_w": 17.20085672445014,
+        "power_observed_seconds": 1.5180491999781225,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1117327296,
+        "prompt_tps": 3233.77,
+        "generation_tps": 241.67,
+        "load_initialize_ms": null,
+        "native_completion_load_ms": 592.61
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "native_completion_load_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 512,
+        "generation_eval_count": 127,
+        "prompt_eval_ms": 158.33,
+        "generation_eval_ms": 525.51,
+        "native_prompt_count": 512,
+        "native_sampler_accept_count": 640
+      },
+      "started_at_utc": "2027-01-02T10:23:30.498977+00:00",
+      "finished_at_utc": "2027-01-02T10:23:32.259288+00:00",
+      "model_sha256": "1c317569216dd8b6169c5def536e18394b948468afb408b067e70c9840e53ad0",
+      "config_hash": "d7b0c07abe59b3c62e829848f1771b8e5cb9741c7a40e3cad17833fa69fcda29",
+      "runtime_hash": "3bea3a2ed9a75a57daeb5148886d4811fe62d45f4d12d851750e0a0fcfcc995d",
+      "preflight": {
+        "available_ram_gib": 19.38399887084961,
+        "disk_free_gib": 794.8020858764648,
+        "cpu_avg_percent": 2.891351420201249,
+        "gpu_avg_percent": 3.1176470588235294,
+        "gpu_temperature_c": 44.0,
+        "gpu_free_vram_mib": 6743.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q4_K_M",
+      "backend": "win-cpu",
+      "source_track": "quality",
+      "item_id": "O01",
+      "actual_prompt_tokens": 44,
+      "actual_generated_tokens": 3,
+      "offloaded_layers": [
+        0,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "normal_stop": "PASS",
+        "generation_budget": "PASS",
+        "context_capacity": "PASS",
+        "chat_template": "PASS",
+        "response_extraction": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 1695.5135999887716,
+        "peak_working_set_mib": 1650.515625,
+        "peak_private_bytes_mib": 776.26171875,
+        "peak_vram_used_mib": 1149.0,
+        "delta_vram_mib": 0.0,
+        "gpu_energy_j": 11.622155789506358,
+        "gpu_power_mean_w": 7.495255415688716,
+        "power_observed_seconds": 1.5506017000006977,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1117327296,
+        "prompt_tps": 322.33,
+        "generation_tps": 32.71,
+        "load_initialize_ms": 663.9939999999999
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 44,
+        "generation_eval_count": 3,
+        "prompt_eval_ms": 136.51,
+        "generation_eval_ms": 61.15
+      },
+      "started_at_utc": "2027-01-02T10:23:53.182397+00:00",
+      "finished_at_utc": "2027-01-02T10:23:54.875413+00:00",
+      "model_sha256": "1c317569216dd8b6169c5def536e18394b948468afb408b067e70c9840e53ad0",
+      "config_hash": "d7b0c07abe59b3c62e829848f1771b8e5cb9741c7a40e3cad17833fa69fcda29",
+      "runtime_hash": "56a50c65c050fb02f264f119fe9cd4ed6657624136c68ba8da573efa58410d68",
+      "native_eos": true,
+      "finish_reason": "stop",
+      "objective_score": 1,
+      "truncated": false,
+      "preflight": {
+        "available_ram_gib": 19.384658813476562,
+        "disk_free_gib": 794.8013381958008,
+        "cpu_avg_percent": 4.489323385644461,
+        "gpu_avg_percent": 3.6470588235294117,
+        "gpu_temperature_c": 43.0,
+        "gpu_free_vram_mib": 6743.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q4_K_M",
+      "backend": "win-gpu",
+      "source_track": "quality",
+      "item_id": "O01",
+      "actual_prompt_tokens": 44,
+      "actual_generated_tokens": 3,
+      "offloaded_layers": [
+        29,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "normal_stop": "PASS",
+        "generation_budget": "PASS",
+        "context_capacity": "PASS",
+        "chat_template": "PASS",
+        "response_extraction": "PASS",
+        "gpu_vram_evidence": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 1817.1349000185728,
+        "peak_working_set_mib": 1421.79296875,
+        "peak_private_bytes_mib": 1751.05078125,
+        "peak_vram_used_mib": 2359.0,
+        "delta_vram_mib": 1210.0,
+        "gpu_energy_j": 22.893034688299814,
+        "gpu_power_mean_w": 12.755137002598715,
+        "power_observed_seconds": 1.7948089999845251,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1117327296,
+        "prompt_tps": 387.44,
+        "generation_tps": 48.27,
+        "load_initialize_ms": 630.775
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 44,
+        "generation_eval_count": 3,
+        "prompt_eval_ms": 113.56,
+        "generation_eval_ms": 41.43
+      },
+      "started_at_utc": "2027-01-02T10:24:15.007232+00:00",
+      "finished_at_utc": "2027-01-02T10:24:16.823817+00:00",
+      "model_sha256": "1c317569216dd8b6169c5def536e18394b948468afb408b067e70c9840e53ad0",
+      "config_hash": "d7b0c07abe59b3c62e829848f1771b8e5cb9741c7a40e3cad17833fa69fcda29",
+      "runtime_hash": "56a50c65c050fb02f264f119fe9cd4ed6657624136c68ba8da573efa58410d68",
+      "native_eos": true,
+      "finish_reason": "stop",
+      "objective_score": 1,
+      "truncated": false,
+      "preflight": {
+        "available_ram_gib": 19.543033599853516,
+        "disk_free_gib": 794.8008613586426,
+        "cpu_avg_percent": 3.0434228957086473,
+        "gpu_avg_percent": 2.6470588235294117,
+        "gpu_temperature_c": 43.0,
+        "gpu_free_vram_mib": 6743.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q4_K_M",
+      "backend": "win-cpu",
+      "source_track": "quality",
+      "item_id": "S01",
+      "actual_prompt_tokens": 44,
+      "actual_generated_tokens": 35,
+      "offloaded_layers": [
+        0,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "normal_stop": "PASS",
+        "generation_budget": "PASS",
+        "context_capacity": "PASS",
+        "chat_template": "PASS",
+        "response_extraction": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 2659.592200012412,
+        "peak_working_set_mib": 1652.82421875,
+        "peak_private_bytes_mib": 778.30859375,
+        "peak_vram_used_mib": 1150.0,
+        "delta_vram_mib": 0.0,
+        "gpu_energy_j": 22.4376813069098,
+        "gpu_power_mean_w": 8.733701995538564,
+        "power_observed_seconds": 2.5690916999883484,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1117327296,
+        "prompt_tps": 322.74,
+        "generation_tps": 33.32,
+        "load_initialize_ms": 669.093
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 44,
+        "generation_eval_count": 35,
+        "prompt_eval_ms": 136.33,
+        "generation_eval_ms": 1020.51
+      },
+      "started_at_utc": "2027-01-02T10:24:36.982367+00:00",
+      "finished_at_utc": "2027-01-02T10:24:39.642108+00:00",
+      "model_sha256": "1c317569216dd8b6169c5def536e18394b948468afb408b067e70c9840e53ad0",
+      "config_hash": "d7b0c07abe59b3c62e829848f1771b8e5cb9741c7a40e3cad17833fa69fcda29",
+      "runtime_hash": "56a50c65c050fb02f264f119fe9cd4ed6657624136c68ba8da573efa58410d68",
+      "native_eos": true,
+      "finish_reason": "stop",
+      "truncated": false,
+      "preflight": {
+        "available_ram_gib": 19.407161712646484,
+        "disk_free_gib": 794.800422668457,
+        "cpu_avg_percent": 3.0102040816326503,
+        "gpu_avg_percent": 2.0,
+        "gpu_temperature_c": 43.0,
+        "gpu_free_vram_mib": 6742.0,
+        "ac": 1
+      }
+    },
+    {
+      "precision": "Q4_K_M",
+      "backend": "win-gpu",
+      "source_track": "quality",
+      "item_id": "S01",
+      "actual_prompt_tokens": 44,
+      "actual_generated_tokens": 49,
+      "offloaded_layers": [
+        29,
+        29
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "controls": {
+        "context": "PASS",
+        "batch": "PASS",
+        "microbatch": "PASS",
+        "flash": "PASS",
+        "threads": "PASS",
+        "parallel": "PASS",
+        "kv_types": "PASS",
+        "kv_device": "PASS",
+        "temperature": "PASS",
+        "warmup": "PASS",
+        "load_mode": "PASS",
+        "listener": "PASS",
+        "normal_stop": "PASS",
+        "generation_budget": "PASS",
+        "context_capacity": "PASS",
+        "chat_template": "PASS",
+        "response_extraction": "PASS",
+        "gpu_vram_evidence": "PASS"
+      },
+      "metrics": {
+        "wall_latency_ms": 1986.9163999974262,
+        "peak_working_set_mib": 1661.41796875,
+        "peak_private_bytes_mib": 2142.12890625,
+        "peak_vram_used_mib": 2359.0,
+        "delta_vram_mib": 1209.0,
+        "gpu_energy_j": 22.61155376943672,
+        "gpu_power_mean_w": 12.559171527969156,
+        "power_observed_seconds": 1.8004016999911983,
+        "ttft_ms": null,
+        "ttfv_ms": null,
+        "response_latency_ms": null,
+        "cpu_package_power_mean_w": null,
+        "wall_power_mean_w": null,
+        "model_size_bytes": 1117327296,
+        "prompt_tps": 387.3,
+        "generation_tps": 205.36,
+        "load_initialize_ms": 621.93
+      },
+      "metric_status": {
+        "wall_latency_ms": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_working_set_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_private_bytes_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "peak_vram_used_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "delta_vram_mib": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_energy_j": {
+          "status": "PASS",
+          "reason": null
+        },
+        "gpu_power_mean_w": {
+          "status": "PASS",
+          "reason": null
+        },
+        "power_observed_seconds": {
+          "status": "PASS",
+          "reason": null
+        },
+        "ttft_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "ttfv_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "response_latency_ms": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "cpu_package_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "wall_power_mean_w": {
+          "status": "NOT_VERIFIED",
+          "reason": "no reliable measurement source"
+        },
+        "model_size_bytes": {
+          "status": "PASS",
+          "reason": null
+        },
+        "prompt_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "generation_tps": {
+          "status": "PASS",
+          "reason": null
+        },
+        "load_initialize_ms": {
+          "status": "PASS",
+          "reason": null
+        }
+      },
+      "native_counts": {
+        "prompt_eval_count": 44,
+        "generation_eval_count": 49,
+        "prompt_eval_ms": 113.61,
+        "generation_eval_ms": 233.74
+      },
+      "started_at_utc": "2027-01-02T10:24:59.766019+00:00",
+      "finished_at_utc": "2027-01-02T10:25:01.741801+00:00",
+      "model_sha256": "1c317569216dd8b6169c5def536e18394b948468afb408b067e70c9840e53ad0",
+      "config_hash": "d7b0c07abe59b3c62e829848f1771b8e5cb9741c7a40e3cad17833fa69fcda29",
+      "runtime_hash": "56a50c65c050fb02f264f119fe9cd4ed6657624136c68ba8da573efa58410d68",
+      "native_eos": true,
+      "finish_reason": "stop",
+      "truncated": false,
+      "preflight": {
+        "available_ram_gib": 19.403549194335938,
+        "disk_free_gib": 794.7998313903809,
+        "cpu_avg_percent": 3.231987736331121,
+        "gpu_avg_percent": 2.411764705882353,
+        "gpu_temperature_c": 43.0,
+        "gpu_free_vram_mib": 6742.0,
+        "ac": 1
+      }
+    }
+  ],
+  "quality_pilot_subjective_scores_assigned": false,
+  "limitations": [
+    "Single observation per pilot cell; no formal benchmark statistics or quality conclusions.",
+    "Requested seed 42; performance native sampler reports 4294967295 with greedy sampling; effective RNG seed NOT VERIFIED.",
+    "GPU power and VRAM sampled device-wide; TTFT, TTFV, response-only latency, CPU/package and wall power NOT VERIFIED.",
+    "No full-system comparison or actual loaded DLL enumeration."
+  ]
+}

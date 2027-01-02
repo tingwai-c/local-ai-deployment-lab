@@ -640,7 +640,17 @@ def run_trials(c, chash, evidence, track, plan, out, prompt_manifest=None, pilot
                 interpret_attempt(c,row,text,stdout or "",prompt,prompt_ids.get(item))
                 if track=="quality" and quality[item]["type"]=="objective":
                     row["objective_score"]=objective_score(quality[item],row["response"] if row["status"]=="PASS" else None)
-                if (warmup or (pilot and track=="quality")) and row["status"]!="PASS": blocked="warm-up/pilot invalid; session stopped"
+                # P2 requires GPU resource evidence alongside native offload logs,
+                # and fail-closed pilot sessions on both tracks. P1 parsing and
+                # formal schedules are unchanged.
+                if pilot and c["model"]["precision"]!="FP16" and b=="win-gpu" and row["status"]=="PASS":
+                    delta=measure.get("delta_vram_mib")
+                    if delta is None or delta<=0 or measure.get("peak_vram_used_mib") is None:
+                        row.update(status="NOT_VERIFIED",failure_reason="P2 GPU offload lacks corroborating sampled device VRAM increase")
+                        row["controls"]["gpu_vram_evidence"]="NOT_VERIFIED"
+                    else:
+                        row["controls"]["gpu_vram_evidence"]="PASS"
+                if (warmup or (pilot and (track=="quality" or c["model"]["precision"]!="FP16"))) and row["status"]!="PASS": blocked="warm-up/pilot invalid; session stopped"
             except (OSError,RuntimeError,subprocess.TimeoutExpired) as exc:
                 row.update(status="FAIL",failure_reason=str(exc),cleanup_verified=False)
                 blocked="process or cleanup failure; no further launches"
