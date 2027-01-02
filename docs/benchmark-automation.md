@@ -158,3 +158,46 @@ The 512-token CPU preflight exceeded the unchanged 30% mean GPU-utilization entr
 | Formal P1.3/P1.4, P2 quantization | NOT VERIFIED (not executed) |
 
 The performance track remains blocked from formal execution by incomplete four-cell pilot validation. The previous quality pilot history remains valid as historical evidence, but v1.1 formal quality entry still requires matching v1.1 quality pilot evidence. No software or dependency changes, settings changes, administrator access, other-project changes, commits/push, or intentional/observed external writes; no full-system snapshot comparison. All new raw artifacts remain Git-ignored.
+
+
+## P1.2 final performance pilot validation - protocol v1.1.0 (2027-01-01 local)
+
+**PASS: all four performance pilot cells completed in one newly authorized session.** This section supersedes the preceding partial status for performance validation only; the earlier failed and blocked records remain intact. No formal performance or quality requests were launched, and no pilot from a prior session was pooled into these results.
+
+Session: `benchmarks/raw/20270102T040335Z-1.1.0-pilot-performance-6885b003/` (UTC-stamped ID). Harness exit code: 0. Exact command from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -B src/benchmark_harness.py pilot --track performance --prompt-manifest benchmarks/raw/20270102T035125Z-1.1.0-tokenizer-a93b46a6/prompts.json
+```
+
+Configuration SHA-256: `d85d72c14fabeae0fb4609117c5872637c9eb9b6ab1267a6d1ccc8a0e7f130e4`. Frozen prompt manifest file SHA-256: `391de6e5bf355f7fd17d632e747221c0b11364c3fb2bff86e33fea7d3de81a69`. The FP16 model SHA-256 matched `fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649`; size 3,560,416,288 bytes. Both backends used the pinned b13368 runtime and unchanged controls. Each pilot row is repetition 1, attempt 1, warmup false; the runtime warm-up control passed. The formal five-repetition schedule is unchanged and was not run.
+
+| Backend | Workload | Actual prompt | Actual generated | Native eval runs | Sampler accepts | Offloaded layers | Exit | Cleanup | Status |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: | --- | --- |
+| CPU | P128-G128 | 128 | 128 | 127 | 256 | 0/29 | 0 | PASS | PASS |
+| GPU | P128-G128 | 128 | 128 | 127 | 256 | 29/29 | 0 | PASS | PASS |
+| CPU | P512-G128 | 512 | 128 | 127 | 640 | 0/29 | 0 | PASS | PASS |
+| GPU | P512-G128 | 512 | 128 | 127 | 640 | 29/29 | 0 | PASS | PASS |
+
+All recorded controls passed; no timeout. Native prompt IDs matched the frozen text, BOS addition was disabled, and there was no conversation/template overhead. Generation budget countdown 127 through 0, sampler counts, native n_past and EOG negative biases confirm the actual 128 sampled tokens in each trial. The 127 generation eval runs exclude the final sampled token's subsequent decode; they are the denominator of native generation throughput. Temperature-zero greedy sampling passed; the effective RNG seed remains NOT VERIFIED (the requested seed 42 was passed, but native logs report 4294967295).
+
+| Pilot observation | CPU P128 | GPU P128 | CPU P512 | GPU P512 |
+| --- | ---: | ---: | ---: | ---: |
+| Prompt processing (tokens/s) | 105.25 | 992.10 | 105.14 | 2648.23 |
+| Generation (tokens/s) | 11.29 | 84.05 | 11.12 | 84.93 |
+| Wall time (ms) | 13763.71 | 3869.53 | 17568.16 | 3929.40 |
+| Native completion load (ms) | 846.41 | 1543.09 | 825.01 | 1523.26 |
+| Peak sampled process working set (MiB) | 3068.46 | 3636.57 | 3068.92 | 3649.80 |
+| Peak sampled device VRAM (MiB) | 1221 | 4490 | 1249 | 4485 |
+| Device VRAM delta from idle median (MiB) | -1 | 3230 | 34 | 3271 |
+| Entry mean CPU utilization (%) | 6.23 | 4.89 | 5.81 | 4.94 |
+| Entry mean GPU utilization (%) | 18.47 | 17.94 | 24.24 | 18.00 |
+| Entry maximum GPU temperature (C) | 51 | 53 | 45 | 52 |
+| Entry minimum free VRAM (MiB) | 6670 | 6632 | 6677 | 6678 |
+| Entry available RAM (GiB) | 17.12 | 17.02 | 17.12 | 17.22 |
+
+All four resource gates accepted on AC power with approximately 798.86 GiB free disk. The interval from each prior trial finish to the next start was 20.11, 85.87 and 20.12 seconds respectively (includes cooldown and resource checks; minimum required cooldown 15 seconds). No threshold was reduced. No inference retries were performed. GPU VRAM measurements are device-level, not per-process allocations; the small negative CPU delta reflects sampling and idle-device variation. Sampled GPU power and covered-interval energy are retained in the raw ledger and must only be interpreted as device-level measurements. True TTFT/TTFV, response-only latency, CLI-style load-to-initialized timing, CPU package, process-specific and whole-system power remain NOT VERIFIED. These single-repetition observations are not formal benchmark statistics or a quality evaluation.
+
+Raw `trials.jsonl`, `trials.csv`, manifest, runtime logs, stdout/stderr and telemetry are separate from formal data and ignored by Git. Each of the four trial ledgers has cleanup verified; post-session process inspection found zero residual llama CLI, completion, server, bench, tokenizer or quantizer processes. The model remains Git-ignored. No new dependencies, quantization, system/driver settings changes, administrator access, commit/push, or intentional/observed external project writes; no full-system snapshot comparison was undertaken.
+
+**Validation conclusion:** four-cell v1.1.0 performance pilot PASS; the P1.2 authorized performance validation is complete. Formal P1.3/P1.4 results are NOT VERIFIED (not executed). Matching v1.1.0 quality pilot evidence remains a separate prerequisite for formal quality entry; the earlier quality pilot is historical evidence only. No P2 model was created or tested.
