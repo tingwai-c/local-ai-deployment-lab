@@ -28,6 +28,8 @@ Planned technologies (not installed or validated by project initialization): Pyt
 
 - P1.3 Formal FP16 performance benchmark: PASS (new complete session under protocol v1.1.0). All four warm-ups and 20 formal trials passed; CPU/GPU generation means were 15.00/96.26 tokens/s (P128-G128) and 14.87/91.77 tokens/s (P512-G128). Prior aborted session retained; quality and quantization not executed. See [docs/fp16-performance-benchmark.md](docs/fp16-performance-benchmark.md).
 
+- P1.4 FP16 model quality evaluation: quality pilot PASS; 48 formal inference requests valid after documented offline CRLF parser review, objective accuracy 9/16 (56.25%) on both CPU/GPU. Six original parser failures preserved; 16 anonymous subjective responses await manual scoring. See [docs/fp16-quality-evaluation.md](docs/fp16-quality-evaluation.md).
+
 | Directory | Purpose |
 | --- | --- |
 | `configs/` | Versioned configuration templates |

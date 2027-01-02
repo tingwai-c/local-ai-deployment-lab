@@ -1,0 +1,73 @@
+# P1.4 - FP16 Model Quality Evaluation
+
+**Date:** 2027-01-01 local (UTC-stamped session IDs 2027-01-02). **Status: Phase A PASS; Phase B inference and objective scoring PASS after documented offline transport-parser correction; subjective scoring PENDING HUMAN REVIEW.** One four-cell pilot and one 48-request formal session were run. No additional inference/retry, quality question change, protocol revision, or P2 work.
+
+## Frozen provenance and workflow
+
+- Protocol v1.1.0, config SHA-256 `d85d72c14fabeae0fb4609117c5872637c9eb9b6ab1267a6d1ccc8a0e7f130e4`, methodology SHA-256 `e7f98acfe32732d7fb7b91baca4ce8514b3c9da788c93c5b0efe5ec5b57a05cb`, frozen quality dataset `ladl-quality-v1`, SHA-256 of canonical sorted-key JSON items `bbcedd18ca559b901cc50b234341f5a7dd4cb05046672cef8769ec8e7aefe9e5`. No question, accepted answer, criterion, rating scale or scoring denominator altered.
+- Same Qwen2.5-1.5B-Instruct FP16 GGUF, size 3,560,416,288 bytes, SHA-256 verified `fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649`; existing Windows CPU/CUDA llama-cli b13368 commit 7b923e60a, version/required flags verified. Built-in chat template, no additional system prompt, single-turn, normal EOS, cap 128, context 1024, batch and microbatch 128, 4 threads and 4 batch threads, F16 KV, flash off, temperature zero, requested seed 42, internal warmup, offline, timeout 180 s. CPU no GPU compute, GPU full 29/29 layer offloading. Effective RNG seed not independently verified.
+- Harness additions: four-cell quality pilot, conservative pre-launch context bound (UTF-8 byte budget plus 256 tokens reserved for fixed template/role overhead plus 128 output tokens), native actual prompt/cap/no-truncation checks, native sampled-token events and streamed chat content cross-check against console, EOS and length cap verification, category summaries, per-response anonymous scoring cards, and formal pilot-evidence gate. No runtime configuration changed. Native actual evaluated prompt checks and no-input-truncation markers passed on all runs. Original native responses kept, with NFC/trim only for objective scoring. A bounded native 127-style eval assumption from performance was not used; quality native generation event counters separately checked.
+- All 13 offline tests passed before pilot and after parser repair. Historical earlier P1.2 quality logs were inspected offline only; not reused as current pilot evidence.
+
+## Phase A - quality pilot
+
+Pilot session: `benchmarks/raw/20270102T045742Z-1.1.0-pilot-quality-78c31eee/`.
+
+```powershell
+.\.venv\Scripts\python.exe -B src/benchmark_harness.py pilot --track quality
+```
+
+The first frozen objective and subjective items (O01 and S01) were selected before testing, each on both backends in protocol-relative order. No pilot data enters formal results.
+
+| Backend | Item | Prompt tokens | Native sampled tokens | EOS | Layers | Exit / cleanup | Objective score | Status |
+| --- | --- | ---: | ---: | --- | --- | --- | --- | --- |
+| CPU | O01 | 44 | 3 | yes | 0/29 | 0 / PASS | 1 | PASS |
+| GPU | O01 | 44 | 3 | yes | 29/29 | 0 / PASS | 1 | PASS |
+| CPU | S01 | 44 | 50 | yes | 0/29 | 0 / PASS | not scored | PASS |
+| GPU | S01 | 44 | 50 | yes | 29/29 | 0 / PASS | not scored | PASS |
+
+All four runtime controls, response extraction and prompt/cap checks passed; native EOS events observed on both backends and no truncation. Objective exact matching verified; two blind JSON responses and individual scoring cards generated, private mapping separate; fields contain only randomized response ID, item ID, prompt, criteria, original response and truncation flag. No subjective scores entered. Pilot harness exited 0; no residual llama processes. Explicit formal entry gate verified matching pilot evidence and blind export.
+
+## Phase B - formal inference
+
+Session: `benchmarks/raw/20270102T045918Z-1.1.0-formal-quality-836d5dab/`.
+
+```powershell
+.\.venv\Scripts\python.exe -B src/benchmark_harness.py run --track quality --authorize-formal --pilot-evidence benchmarks/raw/20270102T045742Z-1.1.0-pilot-quality-78c31eee/trials.jsonl
+```
+
+All 48 scheduled requests (16 objective + 8 subjective per backend) launched exactly once in the defined O01-O16/S01-S08 order, alternating CPU/GPU based on item index. All process exit codes 0, no timeouts, cleanup verified, appropriate layer offloading and native generation budget/actual prompt verified. The original live ledger had 42 PASS and six FAIL, all caused by response-extraction validation. Those records and initial partial exports are immutable; no attempt was removed or repeated.
+
+### Offline validation correction (no additional inference)
+
+The six failures (two O07, two S07, two S08) were diagnosed as Windows stdout CRLF transport representation versus LF in the native chat stream. Offline comparison confirmed only CRLF-vs-LF differences, with all other control checks passing and native EOS present for all six. This was an extraction cross-check defect, not a model runtime failure. Corrected comparison normalizes CRLF to LF only when checking the console against native content; the canonical original native stream is retained verbatim for scoring (NFC/trim rule unchanged, no punctuation/format forgiveness). Also flag any response reaching the generation cap, including one native EOS at exactly 128 tokens, per the protocol. Added offline regression tests. Original trial ledger SHA-256 `45a237f2dfad399b2e91f97760abd233eb13ae78e78392accb4afbcfce1917fb`.
+
+```powershell
+.\.venv\Scripts\python.exe -B src/benchmark_harness.py review-quality --track quality --quality-evidence benchmarks/raw/20270102T045918Z-1.1.0-formal-quality-836d5dab/trials.jsonl
+```
+
+Derived directory: `reviewed-quality-3087bb08/` under the formal session. Original status/reason, original ledger hash, parser hash and source log/stdout hashes are preserved per reviewed row. The offline review produced 48 PASS, 0 FAIL; original 42/6 ledger and incomplete 12-card export remain stored separately, not overwritten. No retry, model launch or data substitution. All 48 valid results checked against exact plan, artifact paths, native stop, token counts, cap, backend and cleanup. 47 native EOS stops, one length stop; two responses reached the 128-token cap (one EOS at cap, one length stop). Those two are marked capped/truncated for manual scoring of returned text only. All subjective responses have now been exported after review.
+
+## Objective evaluation (reviewed formal results only)
+
+| Category | CPU correct/scheduled | GPU correct/scheduled |
+| --- | ---: | ---: |
+| Arithmetic | 2/4 (50%) | 2/4 (50%) |
+| Logic | 2/4 (50%) | 2/4 (50%) |
+| Reading/extraction | 4/4 (100%) | 4/4 (100%) |
+| Instruction/formatting | 1/4 (25%) | 1/4 (25%) |
+| **Overall** | **9/16 (56.25%)** | **9/16 (56.25%)** |
+
+Coverage 16/16 valid per backend after review and 7 incorrect per backend. Intent-to-test and valid-only accuracy are both 56.25%. Original ledger had 15 valid objective items per backend and 9 correct, valid-only accuracy 60%; the corrected coverage restores the denominator without changing correct count. Each score independently recomputed using Unicode NFC, strip outer whitespace, case-sensitive exact accepted string; wrong answers and format mismatches remain incorrect. Small, synthetic fixed sample; equal aggregate accuracy is not proof of equal model behavior or general capability. Keep objective scores separate from subjective rubric scores.
+
+## Subjective evaluation - pending blinded human review
+
+16 valid formal responses (8 questions on each backend) and 64 binary criteria per reviewer are ready, zero scores entered. Use only the reviewed directory's `manual-review/` numbered TXT cards, in recorded shuffled order, one card at a time. Each card contains anonymous ID, frozen question, exact native response, cap flag, four frozen rubric criteria, blank score and reason fields. Save each rating before revealing the next card; use a reviewer pseudonym; prefer two independent reviewers (separate copies of blank cards) and record agreement/adjudication, otherwise label single-rater. All copies must remain within project. Private run-ID mapping stays outside human scoring view; do not open raw session ledger/mapping while scoring. A randomized JSON export is also available but use the one-card workflow to avoid revealing other answers before rating. No model/backend identifiers or timings were included in cards; keyword check found no obvious self-identifying model/backend metadata in reviewed response texts. No actual subjective score, normalized aggregate, agreement or quality conclusion is available until human ratings are supplied. Do not combine these with objective accuracy.
+
+Reviewer scale: each of four criteria is 0 or 1 (no partial credit); sum 0-4 per item. After review, compute per-backend intent-to-test normalized score = total points / 32 * 100; valid-only score using rated valid coverage (report missing ratings and do not treat unreviewed responses as failures). Follow original failure/truncation policy. Do not use external AI services for scoring. Retain raw and adjudicated ratings separately.
+
+## Resource and safety validation
+
+All 48 resource gates passed unchanged. Entry CPU mean 2.24-6.02%, GPU mean 2.59-6.00%, GPU temp 42-44 C, free VRAM 6988-7026 MiB, available RAM 20.41-20.72 GiB, disk free 798.82-798.85 GiB, AC connected. Finish-to-next-start gaps 20.11-20.17 s (>=15 s). Final five-second snapshot: available RAM 20.60 GiB, disk free 798.82 GiB, CPU mean 4.04%, GPU mean 4.94%, GPU last temperature 42 C, VRAM used 881 MiB, reported free 7011 MiB, AC connected. Both harness sessions exited 0; post-session zero residual llama processes. Existing power profile, full-system snapshot and unintended external writes beyond observed evidence NOT VERIFIED. No intentional/observed external project writes, drivers/Windows/system settings changes, administrator actions, dependencies, WSL/Docker execution, device power changes, quantization, external AI, commit or push.
+
+Raw pilot and formal ledgers, CSV, native logs/stdout/stderr/telemetry, original and reviewed exports and private mappings remain in Git-ignored locations. Dataset/model/config/protocol immutable. Review is a separate derived interpretation rather than a replacement of measured raw data. P1.4 inference and objective evaluation complete; **manual subjective rating remains pending**. P1.5 and P2 not executed.

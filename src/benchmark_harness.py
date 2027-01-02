@@ -249,18 +249,73 @@ def objective_score(item, response):
     return int(norm in [unicodedata.normalize("NFC",v).strip() for v in item["accepted_answers"]])
 
 
+def quality_pilot_plan(c):
+    # First frozen item of each type; both backends, protocol-relative order.
+    items = {next(x["id"] for x in c["quality"]["items"] if x["type"] == t)
+             for t in ("objective", "subjective")}
+    return [r for r in schedule(c, "quality") if r[1] in items]
+
+
+def quality_prompt_bound(c, prompt):
+    # Pinned Qwen byte-level tokenizer: UTF-8 bytes bound user tokens; reserve
+    # 256 extra tokens for this fixed single-turn template/system/role markers.
+    # Native task count and no-truncation marker must also pass after launch.
+    return len(prompt.encode("utf-8")) + 256 + c["quality"]["max_generation_tokens"] <= c["common"]["context_tokens"]
+
+
+def parse_quality(log, stdout, prompt, cap, context):
+    native = parse_native(log, stdout, prompt)
+    checks = {}
+    counts = [(int(a), int(b), int(t)) for a,b,t in re.findall(
+        r"\bslot process_toke:.*?n_gen = (\d+), n_remaining = (-?\d+), next token:\s*(\d+)", log)]
+    release = re.findall(r"\bslot\s+release:.*?stop processing: n_tokens = \d+, truncated = (\d+)", log)
+    chunks = []
+    for line in log.splitlines():
+        m = re.search(r"(?:^|http: streamed chunk: )data: (\{.*\})\s*$", line)
+        if m:
+            try: chunks.append(json.loads(m[1]))
+            except json.JSONDecodeError: pass
+    choices = [x["choices"][0] for x in chunks if isinstance(x.get("choices"), list) and len(x["choices"]) == 1]
+    finishes = [x.get("finish_reason") for x in choices if x.get("finish_reason") is not None]
+    streamed = "".join(x.get("delta", {}).get("content") or "" for x in choices)
+    last = counts[-1][0] if counts else None
+    eos_ids = {int(v) for v in re.findall(r"print_info: EOG token\s*=\s*(\d+)", log)}
+    native_eos = "stopped by EOS" in log and bool(counts) and counts[-1][2] in eos_ids
+    finish_ok = (finishes == ["stop"] and native_eos and last is not None and last <= cap) or (finishes == ["length"] and last == cap and not native_eos)
+    checks["normal_stop"] = "PASS" if finish_ok else "NOT_VERIFIED" if not finishes or not counts else "FAIL"
+    count_ok = bool(counts) and [(a,b) for a,b,_ in counts] == [(n,cap-n) for n in range(1,len(counts)+1)] and last <= cap and native["generation_eval_count"] == last
+    checks["generation_budget"] = "PASS" if count_ok else "NOT_VERIFIED" if not counts else "FAIL"
+    prompt_count = native["actual_prompt_tokens"]
+    checks["context_capacity"] = "PASS" if prompt_count is not None and prompt_count + cap <= context and native["prompt_eval_count"] == prompt_count and release == ["0"] else "NOT_VERIFIED" if prompt_count is None or not release else "FAIL"
+    checks["chat_template"] = "PASS" if "tokenizer.chat_template" in log and "chat template, example_format:" in log and re.search(r"common_sampler_init: prefill token:.*?= assistant", log) and choices else "NOT_VERIFIED"
+    # Windows stdout translates LF to CRLF. Compare transport-normalized
+    # text only for extraction validation; score the original native stream.
+    console = native["response"]
+    checks["response_extraction"] = "PASS" if console is not None and choices and streamed.replace("\r\n","\n").strip() == console.replace("\r\n","\n") else "NOT_VERIFIED" if not choices or console is None else "FAIL"
+    native.update(actual_generated_tokens=last if count_ok else None,
+                  response=streamed if checks["response_extraction"] == "PASS" else native["response"],
+                  truncated=(last == cap) if finish_ok else None,
+                  quality_checks=checks, finish_reason=finishes[0] if len(finishes)==1 else None,
+                  native_eos=native_eos, native_generation_events=len(counts))
+    return native
+
+
 def interpret_attempt(c, row, log, stdout, prompt, prompt_ids=None):
     """Shared live/offline interpretation; preserve original pilot rows unchanged."""
     track=row["source_track"]; b=row["backend"]; p=profiles(c)[b]
     expected=row["expected_prompt_tokens"]
     native=(parse_completion(log,stdout,prompt_ids,row["expected_generated_tokens"])
-            if track=="performance" else parse_native(log,stdout,prompt))
+            if track=="performance" else parse_quality(log,stdout,prompt,c["quality"]["max_generation_tokens"],c["common"]["context_tokens"]))
     controls=effective_controls(log,c,p,track)
     if track=="performance":
         controls.update(native["completion_checks"])
         row["completion_evidence"]={k:v for k,v in native.items() if k.startswith("native_") or k in ("sample_budget_countdown","add_bos")}
         row["completion_evidence"]["sampler_seed_log"]=re.findall(r"sampler seed:\s*(\d+)",log)
         row["completion_evidence"]["greedy_sampler"]=bool(re.search(r"sampler chain:[^\r\n]*\bgreedy\b",log))
+    else:
+        controls.update(native["quality_checks"])
+        row.update(truncated=native["truncated"],finish_reason=native["finish_reason"],native_eos=native["native_eos"],native_generation_events=native["native_generation_events"])
+        row["normalized_response"]=unicodedata.normalize("NFC",native["response"]).strip() if native["response"] is not None else None
     row.update(actual_prompt_tokens=native["actual_prompt_tokens"],actual_generated_tokens=native["actual_generated_tokens"],
                offloaded_layers=native["offloaded_layers"],controls=controls,response=native["response"],
                native_counts={k:v for k,v in native.items() if k.endswith("_count") or k.endswith("_eval_ms")})
@@ -277,7 +332,7 @@ def interpret_attempt(c, row, log, stdout, prompt, prompt_ids=None):
         fail=fail or (native["actual_prompt_tokens"] is not None and native["actual_prompt_tokens"]!=expected) or (native["actual_generated_tokens"] is not None and native["actual_generated_tokens"]!=row["expected_generated_tokens"])
         unknown=unknown or native["actual_prompt_tokens"] is None or native["actual_generated_tokens"] is None
     else:
-        unknown=unknown or native["response"] is None or native["actual_prompt_tokens"] is None
+        unknown=unknown or native["response"] is None or native["actual_prompt_tokens"] is None or native["actual_generated_tokens"] is None
     row["status"]="FAIL" if fail else "NOT_VERIFIED" if unknown else "PASS"
     row["failure_reason"]=None if row["status"]=="PASS" else "exit/timeout/backend/controls/count mismatch or missing required evidence; see raw logs"
     return row
@@ -484,6 +539,42 @@ def write_json(p,data):
     p.write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf-8")
 
 
+def quality_exports(c, rows, out):
+    quality = {x["id"]:x for x in c["quality"]["items"]}
+    report=[]; blind=[]; mapping=[]
+    def summary(group):
+        valid=[r for r in group if r["status"]=="PASS"]
+        correct=sum(r.get("objective_score",0) for r in valid)
+        return {"scheduled_count":len(group),"valid_count":len(valid),"correct_count":correct,
+                "intent_to_test_accuracy":correct/len(group) if group else None,
+                "valid_only_accuracy":correct/len(valid) if valid else None}
+    for b in profiles(c):
+        group=[r for r in rows if r["backend"]==b and quality[r["item_id"]]["type"]=="objective"]
+        report.append({"backend":b,**summary(group),"categories":{
+            cat:summary([r for r in group if quality[r["item_id"]]["category"]==cat])
+            for cat in sorted({quality[r["item_id"]]["category"] for r in group})}})
+    for r in rows:
+        item=quality[r["item_id"]]
+        if item["type"]=="subjective" and r["status"]=="PASS":
+            ident=uuid.uuid4().hex
+            blind.append({"response_id":ident,"item_id":item["id"],"prompt":item["prompt"],"criteria":item["criteria"],"response":r["response"],"truncated":r["truncated"]})
+            mapping.append({"response_id":ident,"run_id":r["run_id"]})
+    import random
+    random.Random(42).shuffle(blind)
+    write_json(out/"objective-summary.json",report)
+    write_json(out/"blind-review.json",blind)
+    write_json(out/"blind-review-private-map.json",mapping)
+    cards=out/"manual-review"; cards.mkdir()
+    for i,x in enumerate(blind,1):
+        # Only the randomized ID, question, exact decoded reply and rubric.
+        # One card at a time, no model/backend, timings or linked raw paths.
+        lines=[f"Response ID: {x['response_id']}",f"Question: {x['item_id']}",f"Output cap reached: {x['truncated']}","",x["prompt"],"","--- BEGIN ORIGINAL RESPONSE ---",x["response"],"--- END ORIGINAL RESPONSE ---","","Reviewer pseudonym: __________"]
+        for crit in x["criteria"]:
+            lines += [f"{crit['id']}: {crit['description']}","Score (0 or 1): ____", "Reason: ____", ""]
+        (cards/f"{i:02d}-{x['response_id']}.txt").write_text("\n".join(lines)+"\n",encoding="utf-8")
+    (cards/"README.txt").write_text("Open only one numbered response card at a time in order. Save each binary score and reason before opening the next card. Do not open the parent raw logs, private map, objective summary or other output for the same question before saving ratings. Use a reviewer pseudonym; preferably two independent reviewers with separate saved scores and adjudication. Missing/failed replies are not scored by reviewers; they remain zero in intent-to-test scoring. No scores have been entered.\n",encoding="utf-8")
+
+
 def run_trials(c, chash, evidence, track, plan, out, prompt_manifest=None, pilot=False):
     env=child_env(); model=model_file(c); model_sha=c["model"]["expected_sha256"]
     manifest={"status":"pilot" if pilot else "formal","config_hash":chash,"protocol_hash":digest(local(METHOD)),
@@ -493,6 +584,8 @@ def run_trials(c, chash, evidence, track, plan, out, prompt_manifest=None, pilot
     write_json(out/"manifest.json",manifest)
     rows=[]; blocked=None
     quality={x["id"]:x for x in c["quality"]["items"]}
+    if track=="quality" and not all(quality_prompt_bound(c,quality[item]["prompt"]) for _,item,_,_ in plan):
+        raise ValueError("quality prompt exceeds conservative context capacity bound")
     prompts={}; prompt_ids={}
     if prompt_manifest:
         pp=local(prompt_manifest); frozen=json.loads(pp.read_text(encoding="utf-8"))
@@ -547,7 +640,7 @@ def run_trials(c, chash, evidence, track, plan, out, prompt_manifest=None, pilot
                 interpret_attempt(c,row,text,stdout or "",prompt,prompt_ids.get(item))
                 if track=="quality" and quality[item]["type"]=="objective":
                     row["objective_score"]=objective_score(quality[item],row["response"] if row["status"]=="PASS" else None)
-                if warmup and row["status"]!="PASS": blocked="warm-up invalid; session stopped"
+                if (warmup or (pilot and track=="quality")) and row["status"]!="PASS": blocked="warm-up/pilot invalid; session stopped"
             except (OSError,RuntimeError,subprocess.TimeoutExpired) as exc:
                 row.update(status="FAIL",failure_reason=str(exc),cleanup_verified=False)
                 blocked="process or cleanup failure; no further launches"
@@ -572,26 +665,8 @@ def run_trials(c, chash, evidence, track, plan, out, prompt_manifest=None, pilot
         write_json(out/"summary.json",summary)
         with (out/"summary.csv").open("x",encoding="utf-8",newline="") as f:
             writer=csv.DictWriter(f,fieldnames=list(summary[0]));writer.writeheader();writer.writerows(summary)
-    if not pilot and track=="quality":
-        report=[]; blind=[]; mapping=[]
-        for b in profiles(c):
-            group=[r for r in rows if r["backend"]==b and quality[r["item_id"]]["type"]=="objective"]
-            valid=[r for r in group if r["status"]=="PASS"]
-            correct=sum(r.get("objective_score",0) for r in valid)
-            report.append({"backend":b,"scheduled_count":len(group),"valid_count":len(valid),"correct_count":correct,
-                           "intent_to_test_accuracy":correct/len(group) if group else None,
-                           "valid_only_accuracy":correct/len(valid) if valid else None})
-        for r in rows:
-            item=quality[r["item_id"]]
-            if item["type"]=="subjective" and r["status"]=="PASS":
-                ident=uuid.uuid4().hex
-                blind.append({"response_id":ident,"item_id":item["id"],"prompt":item["prompt"],"criteria":item["criteria"],"response":r["response"]})
-                mapping.append({"response_id":ident,"run_id":r["run_id"]})
-        import random
-        random.Random(42).shuffle(blind)
-        write_json(out/"objective-summary.json",report)
-        write_json(out/"blind-review.json",blind)
-        write_json(out/"blind-review-private-map.json",mapping)
+    if track=="quality":
+        quality_exports(c, rows, out)
     return rows
 
 
@@ -640,12 +715,52 @@ def review_performance_pilot(c,chash,source,manifest_path):
     return output,review
 
 
+def review_quality_session(c,chash,source):
+    """Reparse a completed formal quality ledger offline; never launch a model.
+
+    Source attempts and raw exports are immutable. Derived rows retain provenance
+    and original statuses including failed/unlaunched records.
+    """
+    source=local(source)
+    if source.name!="trials.jsonl" or not source.is_relative_to(local(c["data"]["raw_root"])):
+        raise ValueError("expected original ignored quality ledger")
+    manifest=json.loads((source.parent/"manifest.json").read_text(encoding="utf-8"))
+    dataset_hash=hashlib.sha256(json.dumps(c["quality"]["items"],ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+    if manifest["status"]!="formal" or manifest["dataset_hash"]!=dataset_hash or manifest["config_hash"]!=chash or manifest["protocol_hash"]!=digest(local(METHOD)) or manifest["model_sha256"]!=c["model"]["expected_sha256"]:
+        raise ValueError("formal quality provenance changed")
+    rows=[json.loads(l) for l in source.read_text(encoding="utf-8").splitlines()]
+    if [(r["backend"],r["item_id"],r["rep"],r["warmup"]) for r in rows]!=list(schedule(c,"quality")):
+        raise ValueError("quality schedule mismatch")
+    if len({r["run_id"] for r in rows})!=len(rows): raise ValueError("duplicate IDs")
+    items={x["id"]:x for x in c["quality"]["items"]}; source_hash=digest(source); parser_hash=digest(local("src/benchmark_harness.py"))
+    runtime_hashes={b:digest(executable(c,p,"quality")) for b,p in profiles(c).items()}
+    for r in rows:
+        item=items[r["item_id"]]; prompt=item["prompt"]
+        if r["track"]!="quality" or r["source_track"]!="quality" or r["session_id"]!=source.parent.name or r["config_hash"]!=chash or r["model_sha256"]!=manifest["model_sha256"] or r["runtime_hash"]!=runtime_hashes[r["backend"]] or r["prompt_sha256"]!=hashlib.sha256(prompt.encode()).hexdigest():
+            raise ValueError("trial provenance mismatch")
+        r["interpretation_revision"]={"kind":"offline transport-newline validation and cap flag review", "original_status":r["status"],"original_failure_reason":r["failure_reason"],"original_trials_sha256":source_hash,"parser_sha256":parser_hash}
+        if not r.get("artifact_paths") or r.get("exit_code") is None:
+            continue
+        log=local(r["artifact_paths"]["runtime.log"]); stdout=local(r["artifact_paths"]["stdout.bin"])
+        if not log.is_relative_to(source.parent) or not stdout.is_relative_to(source.parent): raise ValueError("artifact escaped source session")
+        r["interpretation_revision"].update(runtime_log_sha256=digest(log),stdout_sha256=digest(stdout))
+        interpret_attempt(c,r,log.read_text(encoding="utf-8",errors="replace"),stdout.read_bytes().decode("utf-8"),prompt)
+        if item["type"]=="objective": r["objective_score"]=objective_score(item,r["response"] if r["status"]=="PASS" else None)
+    out=source.parent/("reviewed-quality-"+uuid.uuid4().hex[:8]); out.mkdir(exist_ok=False)
+    with (out/"reviewed-trials.jsonl").open("x",encoding="utf-8") as fp:
+        for r in rows: fp.write(json.dumps(r,ensure_ascii=False,allow_nan=False)+"\n")
+    quality_exports(c,rows,out)
+    write_json(out/"review-provenance.json",{"source_trials_sha256":source_hash,"parser_sha256":parser_hash,"dataset_hash":dataset_hash,"config_hash":chash,"launched_model_processes":0})
+    return out,rows
+
+
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("mode",choices=["dry-run","inspect","prepare","pilot","review-pilot","run"])
+    parser.add_argument("mode",choices=["dry-run","inspect","prepare","pilot","review-pilot","review-quality","run"])
     parser.add_argument("--config",default=BASE);parser.add_argument("--track",choices=["performance","quality"],default="performance")
     parser.add_argument("--prompt-manifest");parser.add_argument("--reference-prompts",help="FP16 frozen manifest for P2 performance comparisons");parser.add_argument("--authorize-formal",action="store_true")
     parser.add_argument("--pilot-evidence",help="prior successful pilot trials.jsonl")
+    parser.add_argument("--quality-evidence",help="original formal quality trials.jsonl for offline review")
     args=parser.parse_args()
     if Path.cwd().resolve()!=ROOT: parser.error("run from authorized repository root")
     c,chash=read_config(args.config)
@@ -660,6 +775,10 @@ def main():
         out,rows=review_performance_pilot(c,chash,args.pilot_evidence,args.prompt_manifest)
         print(out.relative_to(ROOT))
         print(json.dumps([{k:r[k] for k in ("backend","item_id","status","actual_prompt_tokens","actual_generated_tokens")} for r in rows])); return
+    if args.mode=="review-quality":
+        if args.track!="quality" or not args.quality_evidence: parser.error("review-quality requires original formal quality ledger")
+        out,rows=review_quality_session(c,chash,args.quality_evidence)
+        print(out.relative_to(ROOT)); print(json.dumps({s:sum(r["status"]==s for r in rows) for s in sorted({r["status"] for r in rows})}));return
     if args.mode in ("pilot","run") and args.track=="performance" and c["model"]["precision"]!="FP16":
         if not args.prompt_manifest or not args.reference_prompts: parser.error("P2 performance needs both frozen manifests")
         current=json.loads(local(args.prompt_manifest).read_text(encoding="utf-8"))
@@ -681,7 +800,7 @@ def main():
             parser.error("selected pilot track incompatible with pinned tool; do not substitute another tool")
         if args.track=="performance" and not args.prompt_manifest:
             parser.error("performance pilot requires verified prompt manifest")
-        plan=[("win-cpu","O01",1,False),("win-gpu","O01",1,False)] if args.track=="quality" else [(*cell.split("/"),1,False) for cell in c["performance"]["external_warmup_order"]]
+        plan=quality_pilot_plan(c) if args.track=="quality" else [(*cell.split("/"),1,False) for cell in c["performance"]["external_warmup_order"]]
         out=session_dir(c,"pilot-"+args.track)
         print(out.relative_to(ROOT),flush=True)
         run_trials(c,chash,e,args.track,plan,out,args.prompt_manifest,pilot=True)
@@ -699,6 +818,29 @@ def main():
             spec=next(x for x in c["performance"]["prompt_definition"]["frozen_inputs"] if x["item_id"]==item)
             if not any(r.get("backend")==b and r.get("item_id")==item and r.get("track")=="pilot" and r.get("source_track")=="performance" and r.get("status")=="PASS" and r.get("config_hash")==chash and r.get("model_sha256")==c["model"]["expected_sha256"] and r.get("runtime_hash")==e[b]["llama-completion.exe"]["sha256"] and r.get("prompt_sha256")==spec["prompt_sha256"] and r.get("cleanup_verified") and r.get("actual_generated_tokens")==128 and r.get("actual_prompt_tokens")==spec["prompt_tokens"] for r in proof):
                 parser.error("all four fixed-length pilot cells must pass")
+    else:
+        required={(b,item) for b,item,_,_ in quality_pilot_plan(c)}
+        items={x["id"]:x for x in c["quality"]["items"]}
+        if len(proof)!=4 or {(r["backend"],r["item_id"]) for r in proof}!=required or any(
+                r.get("track")!="pilot" or r.get("source_track")!="quality" or r.get("status")!="PASS" or r.get("config_hash")!=chash
+                or r.get("model_sha256")!=c["model"]["expected_sha256"] or r.get("runtime_hash")!=e[r["backend"]]["llama-cli.exe"]["sha256"]
+                or r.get("prompt_sha256")!=hashlib.sha256(items[r["item_id"]]["prompt"].encode("utf-8")).hexdigest()
+                or r.get("exit_code")!=0 or not r.get("cleanup_verified") or not r.get("controls") or any(v!="PASS" for v in r["controls"].values())
+                for r in proof):
+            parser.error("all four quality pilot cells must pass")
+        if not all(any(r.get("native_eos") for r in proof if r["backend"]==b) for b in profiles(c)):
+            parser.error("normal EOS observed on both backends required")
+        pp=local(args.pilot_evidence).parent
+        blind=json.loads((pp/"blind-review.json").read_text(encoding="utf-8"))
+        mapping=json.loads((pp/"blind-review-private-map.json").read_text(encoding="utf-8"))
+        expected={r["run_id"]:r for r in proof if items[r["item_id"]]["type"]=="subjective"}
+        if len(blind)!=2 or len(mapping)!=2 or {x["run_id"] for x in mapping}!=set(expected) or {x["response_id"] for x in mapping}!={x["response_id"] for x in blind}:
+            parser.error("quality pilot blind export is incomplete")
+        for x in blind:
+            r=expected[next(m["run_id"] for m in mapping if m["response_id"]==x["response_id"])]
+            item=items[r["item_id"]]
+            if set(x)!={"response_id","item_id","prompt","criteria","response","truncated"} or x["item_id"]!=item["id"] or x["prompt"]!=item["prompt"] or x["criteria"]!=item["criteria"] or x["response"]!=r["response"] or x["truncated"]!=r["truncated"]:
+                parser.error("quality pilot blind export mismatch")
     out=session_dir(c,"formal-"+args.track);run_trials(c,chash,e,args.track,list(schedule(c,args.track)),out,args.prompt_manifest)
 
 

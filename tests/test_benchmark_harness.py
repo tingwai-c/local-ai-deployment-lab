@@ -122,6 +122,40 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(h.objective_score(item,"45."),0)
         self.assertEqual(h.objective_score(item,None),0)
 
+    def test_quality_pilot_plan_and_context(self):
+        plan=h.quality_pilot_plan(self.c)
+        self.assertEqual(len(plan),4)
+        self.assertEqual({(b,i) for b,i,_,_ in plan},{(b,i) for b in ('win-cpu','win-gpu') for i in ('O01','S01')})
+        self.assertTrue(all(h.quality_prompt_bound(self.c,x['prompt']) for x in self.c['quality']['items']))
+        self.assertFalse(h.quality_prompt_bound(self.c,'x'*1024))
+
+    def test_quality_native_eos_and_stream(self):
+        prompt='Question?'
+        stdout=f'banner\n> {prompt}\n 45 \n\n[ Prompt: 90.0 t/s | Generation: 10.0 t/s ]\n\nExiting...\n'
+        chunks=[{'choices':[{'finish_reason':None,'delta':{'content':' 45 '}}]},{'choices':[{'finish_reason':'stop','delta':{}}]}]
+        log=('tokenizer.chat_template\nchat template, example_format:\ncommon_sampler_init: prefill token: 1 = assistant\n'
+             'task.n_tokens = 20\nprint_info: EOG token = 99 \'end\'\n'
+             'slot process_toke: n_gen = 1, n_remaining = 127, next token: 45\n'
+             'slot process_toke: stopped by EOS\nslot process_toke: n_gen = 2, n_remaining = 126, next token: 99\n'
+             'slot release: stop processing: n_tokens = 21, truncated = 0\n'
+             'prompt eval time = 20.00 ms / 20 tokens (1 ms per token, 1000.00 tokens per second)\n'
+             'eval time = 2.00 ms / 2 tokens (1 ms per token, 1000.00 tokens per second)\n'
+             +'\n'.join('data: '+json.dumps(c) for c in chunks))
+        p=h.parse_quality(log,stdout,prompt,128,1024)
+        self.assertTrue(all(x=='PASS' for x in p['quality_checks'].values()))
+        self.assertEqual(p['response'],' 45 ')
+        self.assertTrue(p['native_eos']); self.assertFalse(p['truncated'])
+        self.assertEqual(p['actual_generated_tokens'],2)
+        self.assertEqual(h.parse_quality(log,stdout.replace('45','46'),prompt,128,1024)['quality_checks']['response_extraction'],'FAIL')
+        # Compare LF native stream against Windows CRLF console without
+        # altering the canonical native response used for scoring.
+        multiline=log.replace(json.dumps(chunks[0]),json.dumps({'choices':[{'finish_reason':None,'delta':{'content':'A\nB'}}]}))
+        p=h.parse_quality(multiline,stdout.replace(' 45 ','A\r\nB'),prompt,128,1024)
+        self.assertEqual(p['quality_checks']['response_extraction'],'PASS')
+        self.assertEqual(p['response'],'A\nB')
+        caplog=log.replace('n_remaining = 127','n_remaining = 1').replace('n_remaining = 126','n_remaining = 0')
+        self.assertTrue(h.parse_quality(caplog,stdout,prompt,2,1024)['truncated'])
+
     def test_external_path_denied(self):
         with self.assertRaises(ValueError):
             i.local("../outside.txt")
