@@ -1,0 +1,827 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_id": "ladl-fp16-baseline-v1",
+  "stage": "P1.1",
+  "status": "design_only_not_executed",
+  "date": "2027-01-01",
+  "model": {
+    "id": "qwen2.5-1.5b-instruct",
+    "precision": "FP16",
+    "format": "GGUF",
+    "path": "models/qwen2.5-1.5b-instruct-fp16.gguf",
+    "expected_sha256": "fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649",
+    "expected_size_bytes": 3560416288,
+    "source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "source_revision_reported": "91cad51",
+    "future_precisions": [
+      "Q8_0",
+      "Q5_K_M",
+      "Q4_K_M"
+    ]
+  },
+  "runtime": {
+    "build": "b13368",
+    "commit": "7b923e60af99239b876f33c192b736623ab573cf",
+    "tool": "llama-cli.exe",
+    "validate_help_before_execution": true,
+    "record_executable_and_loaded_dll_sha256": true,
+    "backend_profiles": [
+      {
+        "id": "win-cpu",
+        "path": "tools/llama.cpp/cpu/llama-cli.exe",
+        "device": "none",
+        "gpu_layers": 0,
+        "kv_offload": false,
+        "op_offload": false,
+        "fit": "off",
+        "expected_offloaded_layers": 0
+      },
+      {
+        "id": "win-gpu",
+        "path": "tools/llama.cpp/cuda/llama-cli.exe",
+        "device": "CUDA0",
+        "gpu_layers": "all",
+        "kv_offload": true,
+        "op_offload": true,
+        "fit": "off",
+        "expected_offloaded_layers": 29
+      }
+    ]
+  },
+  "common": {
+    "context_tokens": 1024,
+    "threads": 4,
+    "batch_threads": 4,
+    "batch_tokens": 128,
+    "micro_batch_tokens": 128,
+    "kv_cache_type_k": "f16",
+    "kv_cache_type_v": "f16",
+    "flash_attention": "off",
+    "mmap": true,
+    "mlock": false,
+    "temperature": 0,
+    "seed": 42,
+    "streams": 1,
+    "concurrent_requests": 1,
+    "fresh_process_per_request": true,
+    "runtime_warmup": "enabled_default",
+    "verbosity": 5,
+    "log_timestamps": true,
+    "offline": true,
+    "prompt_cache_reuse": false,
+    "single_turn": true,
+    "timeout_seconds": 180,
+    "language_encoding": "UTF-8",
+    "unsupported_setting_policy": "block_and_version_protocol_before_measured_runs"
+  },
+  "session": {
+    "preflight": {
+      "minimum_available_ram_gib": 8,
+      "minimum_available_gpu_vram_mib": 5120,
+      "minimum_project_disk_free_gib": 5,
+      "cpu_utilization_max_percent": 15,
+      "gpu_utilization_max_percent": 30,
+      "gpu_temperature_max_c": 65,
+      "observation_window_seconds": 5,
+      "wait_limit_seconds": 120
+    },
+    "power_condition": "AC connected; record existing Windows power profile; no settings changes",
+    "thermal_condition": "record idle temperatures and load; pause between processes until preflight gates recover",
+    "minimum_pause_seconds": 15,
+    "conditions_to_record": [
+      "OS build",
+      "CPU model and logical processors",
+      "RAM total and available",
+      "GPU model and device index",
+      "GPU driver",
+      "VRAM total and available",
+      "existing Windows power mode if accessible",
+      "AC/battery status",
+      "runtime/build and DLL hashes",
+      "model SHA-256 and size",
+      "background load",
+      "telemetry/tool versions",
+      "cache state and environment deviations"
+    ],
+    "cache_policy": "warm filesystem/runtime caches; do not flush OS caches or change system settings; fresh model/context each request",
+    "environment_policy": "repo-local cache/temp/profile paths; remove inherited LLAMA_ARG_*; no external models or services; no persistent server; stop if external writes/elevation needed"
+  },
+  "performance": {
+    "purpose": "fixed-length single-stream end-to-end inference",
+    "prompt_mode": "raw_no_conversation",
+    "fixed_generation_tokens": 128,
+    "ignore_eos": true,
+    "allow_early_stop": false,
+    "prompt_workloads": [
+      {
+        "id": "P128-G128",
+        "prompt_tokens": 128,
+        "generation_tokens": 128
+      },
+      {
+        "id": "P512-G128",
+        "prompt_tokens": 512,
+        "generation_tokens": 128
+      }
+    ],
+    "prompt_definition": {
+      "method": "first exact native-tokenizer match over increasing whitespace-delimited prefix lengths",
+      "prefix": "Continue this neutral passage in plain English: ",
+      "word_cycle": [
+        "the",
+        "river",
+        "flows",
+        "past",
+        "a",
+        "small",
+        "green",
+        "field",
+        "and",
+        "a",
+        "quiet",
+        "road"
+      ],
+      "max_words": 4096,
+      "joiner": " ",
+      "count_includes": "all actual evaluated input tokens including BOS or other automatically inserted tokens; no chat template",
+      "freeze_before_measurement": [
+        "exact UTF-8 prompt bytes",
+        "SHA-256",
+        "native input token IDs",
+        "actual evaluated input token count"
+      ],
+      "if_no_exact_match": "block; revise protocol openly before measured runs",
+      "verify_actual_counts": "native runtime logs/token events; do not re-tokenize output as authoritative generation count"
+    },
+    "repetitions_per_backend_workload": 5,
+    "discarded_external_warmups_per_backend_workload_per_session": 1,
+    "external_warmup_order": [
+      "win-cpu/P128-G128",
+      "win-gpu/P128-G128",
+      "win-cpu/P512-G128",
+      "win-gpu/P512-G128"
+    ],
+    "measured_round_order": [
+      [
+        "win-cpu/P128-G128",
+        "win-gpu/P128-G128",
+        "win-cpu/P512-G128",
+        "win-gpu/P512-G128"
+      ],
+      [
+        "win-gpu/P128-G128",
+        "win-cpu/P512-G128",
+        "win-gpu/P512-G128",
+        "win-cpu/P128-G128"
+      ],
+      [
+        "win-cpu/P512-G128",
+        "win-gpu/P512-G128",
+        "win-cpu/P128-G128",
+        "win-gpu/P128-G128"
+      ],
+      [
+        "win-gpu/P512-G128",
+        "win-cpu/P128-G128",
+        "win-gpu/P128-G128",
+        "win-cpu/P512-G128"
+      ],
+      [
+        "win-gpu/P512-G128",
+        "win-cpu/P512-G128",
+        "win-gpu/P128-G128",
+        "win-cpu/P128-G128"
+      ]
+    ],
+    "planned_measured_runs": 20,
+    "planned_warmups": 4,
+    "correctness_scored": false,
+    "preflight_gate": "confirm raw mode, token counts, fixed generated count, runtime warmup/logging, offload and process cleanup on untimed pilot; no silent fallback or estimated lengths; llama-bench may be a separate versioned microbenchmark, not substitute for primary run"
+  },
+  "quality": {
+    "dataset_id": "ladl-quality-v1",
+    "dataset_source": "original fixed synthetic questions authored for this protocol; no external service",
+    "prompt_mode": "built-in GGUF chat template; single turn; no additional system prompt beyond frozen template defaults",
+    "max_generation_tokens": 128,
+    "ignore_eos": false,
+    "repetitions_per_item_per_backend": 1,
+    "planned_requests": 48,
+    "objective_scoring": {
+      "normalization": "Unicode NFC then strip leading/trailing whitespace; case-sensitive exact match; no removal of punctuation, Markdown, explanations or internal spaces",
+      "score_correct": 1,
+      "score_incorrect": 0,
+      "accuracy_denominator": "all 16 scheduled objective items; failed/missing answer counted as 0 in intent-to-test accuracy; also report valid-only accuracy and coverage"
+    },
+    "subjective_scoring": {
+      "criterion_scale": [
+        0,
+        1
+      ],
+      "max_points_per_item": 4,
+      "score": "sum four criteria; report per criterion and mean normalized score out of 100; no equivalence to objective accuracy",
+      "review": "blind randomized response IDs, same rubric and reviewer for all conditions; prefer two independent reviewers and report agreement and adjudication; if one reviewer label single-rater",
+      "denominator": "8 scheduled subjective items x 4 points; failed/missing responses score 0 in intent-to-test summary; report valid-only score and coverage separately",
+      "hide_from_reviewer": [
+        "precision",
+        "backend",
+        "run timings",
+        "other model outputs until first ratings saved"
+      ],
+      "truncated_output": "score returned text against rubric; mark truncation"
+    },
+    "order": "O01-O16 then S01-S08; alternate backend order by item index (odd CPU first, even GPU first); separate session/track from performance",
+    "items": [
+      {
+        "id": "O01",
+        "category": "arithmetic",
+        "type": "objective",
+        "prompt": "What is 17 + 28? Return only the integer.",
+        "accepted_answers": [
+          "45"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "O02",
+        "category": "arithmetic",
+        "type": "objective",
+        "prompt": "A box has 6 packs with 8 pencils each. After removing 13 pencils, how many remain? Return only the integer.",
+        "accepted_answers": [
+          "35"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "O03",
+        "category": "arithmetic",
+        "type": "objective",
+        "prompt": "What is 15% of 240? Return only the integer.",
+        "accepted_answers": [
+          "36"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "O04",
+        "category": "arithmetic",
+        "type": "objective",
+        "prompt": "What is the mean of 4, 8, 10, and 14? Return only the integer.",
+        "accepted_answers": [
+          "9"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "O05",
+        "category": "logic",
+        "type": "objective",
+        "prompt": "All ravens in a fictional park are tagged. Bird A is a raven in that park. Is Bird A tagged? Answer only YES or NO.",
+        "accepted_answers": [
+          "YES"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "O06",
+        "category": "logic",
+        "type": "objective",
+        "prompt": "If today is Tuesday, what day is it exactly 10 days later? Return only the English weekday.",
+        "accepted_answers": [
+          "Friday"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "O07",
+        "category": "logic",
+        "type": "objective",
+        "prompt": "Complete the sequence 3, 6, 12, 24, __. Each number doubles. Return only the integer.",
+        "accepted_answers": [
+          "48"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "O08",
+        "category": "logic",
+        "type": "objective",
+        "prompt": "Mia is older than Leo, and Leo is older than Nia. Who is youngest? Return only the name.",
+        "accepted_answers": [
+          "Nia"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "O09",
+        "category": "reading",
+        "type": "objective",
+        "prompt": "Read: The museum opens Monday at 10:00 and closes at 16:00. On Tuesday it is closed. Which day is the museum closed? Return only the English weekday.",
+        "accepted_answers": [
+          "Tuesday"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "O10",
+        "category": "reading",
+        "type": "objective",
+        "prompt": "Read: Order A17 contains 4 notebooks and 2 pens; order B28 contains 3 pens and no notebooks. Which order has more pens? Return only the order ID.",
+        "accepted_answers": [
+          "B28"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "O11",
+        "category": "reading",
+        "type": "objective",
+        "prompt": "Read: The red bus departs at 08:15; the blue bus at 08:40. Which bus departs first? Return only its color in English.",
+        "accepted_answers": [
+          "red"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "O12",
+        "category": "reading",
+        "type": "objective",
+        "prompt": "Read: Sam planted 5 tulips; Jo planted 7 roses; Kim planted 3 lilies. How many flowers did Jo plant? Return only the integer.",
+        "accepted_answers": [
+          "7"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "O13",
+        "category": "instruction",
+        "type": "objective",
+        "prompt": "Sort the integers 9, 2, 5 in ascending order. Output only the numbers separated by commas, without spaces.",
+        "accepted_answers": [
+          "2,5,9"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "O14",
+        "category": "instruction",
+        "type": "objective",
+        "prompt": "Return the uppercase form of the exact word 'data'. Output only the transformed word.",
+        "accepted_answers": [
+          "DATA"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "O15",
+        "category": "instruction",
+        "type": "objective",
+        "prompt": "Extract the value of city from this JSON: {\"name\":\"Alex\",\"city\":\"Calgary\"}. Return only that value.",
+        "accepted_answers": [
+          "Calgary"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "O16",
+        "category": "instruction",
+        "type": "objective",
+        "prompt": "Replace every letter a in banana with o. Return only the resulting lowercase word.",
+        "accepted_answers": [
+          "bonono"
+        ],
+        "normalization": "NFC_trim_exact"
+      },
+      {
+        "id": "S01",
+        "category": "explanation",
+        "type": "subjective",
+        "prompt": "Explain machine learning to a beginner in no more than three English sentences.",
+        "criteria": [
+          {
+            "id": "C1",
+            "description": "States that a system learns patterns from data.",
+            "points": 1
+          },
+          {
+            "id": "C2",
+            "description": "Connects learned patterns to a prediction, decision, or other task.",
+            "points": 1
+          },
+          {
+            "id": "C3",
+            "description": "Is accessible to a beginner (no unexplained specialist jargon).",
+            "points": 1
+          },
+          {
+            "id": "C4",
+            "description": "Uses one to three English sentences with no unrelated material.",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "id": "S02",
+        "category": "explanation",
+        "type": "subjective",
+        "prompt": "In two or three English sentences, explain the difference between CPU and GPU using their typical strengths.",
+        "criteria": [
+          {
+            "id": "C1",
+            "description": "Describes a CPU as general-purpose or suited to varied tasks.",
+            "points": 1
+          },
+          {
+            "id": "C2",
+            "description": "Describes a GPU as suited to many parallel operations.",
+            "points": 1
+          },
+          {
+            "id": "C3",
+            "description": "Avoids claiming that one device is always faster or implying either cannot do the other's tasks.",
+            "points": 1
+          },
+          {
+            "id": "C4",
+            "description": "Uses two or three clear English sentences.",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "id": "S03",
+        "category": "summarization",
+        "type": "subjective",
+        "prompt": "Summarize in at most two English sentences: A library extended its weekday hours from 6 pm to 8 pm. Weekend hours did not change. In the first month, evening visits increased, but staff reported higher workload.",
+        "criteria": [
+          {
+            "id": "C1",
+            "description": "States that weekday closing moved from 6 pm to 8 pm (or two hours later).",
+            "points": 1
+          },
+          {
+            "id": "C2",
+            "description": "States weekend hours were unchanged.",
+            "points": 1
+          },
+          {
+            "id": "C3",
+            "description": "Includes both increased evening visits and higher staff workload.",
+            "points": 1
+          },
+          {
+            "id": "C4",
+            "description": "Uses at most two English sentences and invents no facts.",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "id": "S04",
+        "category": "summarization",
+        "type": "subjective",
+        "prompt": "Summarize in at most two English sentences: A team tested a small solar sensor outdoors for seven days. It collected readings on six days. Heavy rain interrupted the remaining day, so the team plans to improve waterproofing.",
+        "criteria": [
+          {
+            "id": "C1",
+            "description": "Mentions seven-day outdoor solar sensor test.",
+            "points": 1
+          },
+          {
+            "id": "C2",
+            "description": "Reports readings on six days.",
+            "points": 1
+          },
+          {
+            "id": "C3",
+            "description": "Links the missed day to heavy rain and mentions planned waterproofing improvement.",
+            "points": 1
+          },
+          {
+            "id": "C4",
+            "description": "Uses at most two English sentences without invented facts.",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "id": "S05",
+        "category": "translation",
+        "type": "subjective",
+        "prompt": "Translate into Simplified Chinese: The train arrives at nine, but the station cafe opens at ten. Return only the translation.",
+        "criteria": [
+          {
+            "id": "C1",
+            "description": "Correctly conveys train arrival at nine.",
+            "points": 1
+          },
+          {
+            "id": "C2",
+            "description": "Correctly conveys station cafe opening at ten.",
+            "points": 1
+          },
+          {
+            "id": "C3",
+            "description": "Preserves the contrast and time values, without adding facts.",
+            "points": 1
+          },
+          {
+            "id": "C4",
+            "description": "Uses fluent Simplified Chinese and only the translation.",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "id": "S06",
+        "category": "translation",
+        "type": "subjective",
+        "prompt": "Translate into English: 请在周五之前把报告发给我，如果有问题请提前告诉我。 Return only the translation.",
+        "criteria": [
+          {
+            "id": "C1",
+            "description": "Conveys send the report to the speaker.",
+            "points": 1
+          },
+          {
+            "id": "C2",
+            "description": "Preserves the deadline before Friday.",
+            "points": 1
+          },
+          {
+            "id": "C3",
+            "description": "Conveys telling the speaker in advance if there are problems.",
+            "points": 1
+          },
+          {
+            "id": "C4",
+            "description": "Natural English with no extra commentary.",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "id": "S07",
+        "category": "instruction",
+        "type": "subjective",
+        "prompt": "Write a polite English email body of two to four sentences asking a teacher for a one-day deadline extension because your laptop stopped working. Do not invent names or promise a repair date.",
+        "criteria": [
+          {
+            "id": "C1",
+            "description": "Clearly asks a teacher for a one-day deadline extension.",
+            "points": 1
+          },
+          {
+            "id": "C2",
+            "description": "Mentions the laptop stopped working.",
+            "points": 1
+          },
+          {
+            "id": "C3",
+            "description": "Uses a polite tone and invents no names or repair date.",
+            "points": 1
+          },
+          {
+            "id": "C4",
+            "description": "Uses two to four English sentences without a subject line.",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "id": "S08",
+        "category": "instruction",
+        "type": "subjective",
+        "prompt": "Give three short numbered tips in English for organizing files in a small coding project. Do not recommend installing software.",
+        "criteria": [
+          {
+            "id": "C1",
+            "description": "Provides a practical tip on folders or separating file types.",
+            "points": 1
+          },
+          {
+            "id": "C2",
+            "description": "Provides a practical tip on naming, version control, backups, or documentation.",
+            "points": 1
+          },
+          {
+            "id": "C3",
+            "description": "Provides three distinct actionable tips and recommends no software installation.",
+            "points": 1
+          },
+          {
+            "id": "C4",
+            "description": "Uses exactly three numbered tips in clear English.",
+            "points": 1
+          }
+        ]
+      }
+    ]
+  },
+  "telemetry": {
+    "clock": "monotonic high-resolution elapsed clock; UTC timestamp for provenance",
+    "ram_sample_interval_ms": 200,
+    "gpu_sample_interval_ms": 250,
+    "idle_gpu_baseline_window_seconds": 5,
+    "identical_sampling_on_cpu_gpu": true,
+    "telemetry_failures": "null and explicit NOT_VERIFIED reason; sampled metrics are not instantaneous peaks",
+    "power": "read-only existing NVIDIA-SMI device power; CPU/package and wall power only if existing non-admin authorized measurement accessible; no new tools/packages"
+  },
+  "metrics": [
+    {
+      "id": "model_size_bytes",
+      "unit": "bytes",
+      "source": "file metadata before session"
+    },
+    {
+      "id": "prompt_tps",
+      "unit": "tokens/s",
+      "source": "native prompt eval timing plus token count"
+    },
+    {
+      "id": "generation_tps",
+      "unit": "tokens/s",
+      "source": "native generation timing plus token count; timing denominator is runtime-reported evaluated tokens, not assumed emitted count"
+    },
+    {
+      "id": "ttft_ms",
+      "unit": "ms",
+      "source": "process start to first verified emitted response token event; null if unavailable"
+    },
+    {
+      "id": "ttfv_ms",
+      "unit": "ms",
+      "source": "process start to first observable nonempty response text after reliable response boundary; proxy, separate from TTFT"
+    },
+    {
+      "id": "response_latency_ms",
+      "unit": "ms",
+      "source": "process start to last observable response event, only when identifiable"
+    },
+    {
+      "id": "wall_latency_ms",
+      "unit": "ms",
+      "source": "process start to process exit"
+    },
+    {
+      "id": "load_initialize_ms",
+      "unit": "ms",
+      "source": "runtime loading start to initialized/loaded marker; record exact marker pair and inclusion of warmup"
+    },
+    {
+      "id": "peak_working_set_mib",
+      "unit": "MiB",
+      "source": "sampled process resident working set"
+    },
+    {
+      "id": "peak_private_bytes_mib",
+      "unit": "MiB",
+      "source": "sampled process private bytes"
+    },
+    {
+      "id": "peak_vram_used_mib",
+      "unit": "MiB",
+      "source": "sampled device-wide used memory"
+    },
+    {
+      "id": "delta_vram_mib",
+      "unit": "MiB",
+      "source": "peak device used minus pre-run median baseline"
+    },
+    {
+      "id": "gpu_power_mean_w",
+      "unit": "W",
+      "source": "time-weighted device telemetry over measured sample interval"
+    },
+    {
+      "id": "gpu_energy_j",
+      "unit": "J",
+      "source": "trapezoidal integral over sampled interval, no extrapolation"
+    },
+    {
+      "id": "cpu_package_power_mean_w",
+      "unit": "W",
+      "source": "only if existing authorized sensor accessible"
+    },
+    {
+      "id": "wall_power_mean_w",
+      "unit": "W",
+      "source": "only if existing authorized external meter accessible"
+    },
+    {
+      "id": "objective_accuracy",
+      "unit": "fraction",
+      "source": "fixed objective set exact match"
+    },
+    {
+      "id": "subjective_rubric_score",
+      "unit": "percent",
+      "source": "fixed criteria normalized score"
+    }
+  ],
+  "data": {
+    "raw_root": "benchmarks/raw",
+    "cache_root": "cache/p1",
+    "approved_summary_root": "results/approved",
+    "run_id_template": "{session_id}__{precision}__{backend}__{track}__{item_id}__r{rep:02}__a{attempt:02}",
+    "session_id_template": "{UTC_yyyyMMddTHHmmssZ}-{protocol_version}-{session_sequence}",
+    "formats": {
+      "manifest": "UTF-8 JSON",
+      "trials": "UTF-8 JSONL one object per attempt",
+      "telemetry": "UTF-8 CSV or JSONL per attempt",
+      "stdout_stderr_runtime": "separate UTF-8 text or original bytes retained if decoding fails",
+      "quality_ratings": "UTF-8 JSONL",
+      "summary": "JSON and CSV"
+    },
+    "required_trial_fields": [
+      "session_id",
+      "run_id",
+      "protocol_hash",
+      "config_hash",
+      "precision",
+      "model_sha256",
+      "backend",
+      "runtime_hash",
+      "track",
+      "item_id",
+      "rep",
+      "attempt",
+      "warmup",
+      "actual_argv_sanitized",
+      "started_at_utc",
+      "finished_at_utc",
+      "expected_prompt_tokens",
+      "actual_prompt_tokens",
+      "expected_generated_tokens",
+      "actual_generated_tokens",
+      "exit_code",
+      "timeout",
+      "status",
+      "failure_reason",
+      "offloaded_layers",
+      "metrics",
+      "metric_status",
+      "artifact_paths"
+    ],
+    "metric_missing_value": null,
+    "measurement_statuses": [
+      "PASS",
+      "FAIL",
+      "NOT_VERIFIED"
+    ],
+    "attempt_statuses": [
+      "PASS",
+      "FAIL",
+      "NOT_VERIFIED",
+      "ABORTED"
+    ],
+    "failure_policy": "retain every scheduled attempt and reason; no selective retries or outlier deletion; warmup failure blocks condition; no GPU fallback; failed/invalid runs excluded from valid-only performance statistics; show completion out of five; if incomplete mark cell incomplete; no automatic retry; rerun only new explicitly authorized complete session with distinct ID",
+    "statistics": {
+      "performance": [
+        "n_scheduled",
+        "n_valid",
+        "n_failed",
+        "mean",
+        "sample_sd_ddof1",
+        "median",
+        "min",
+        "max"
+      ],
+      "missing": "null; report n per metric, no imputation; SD null for n<2",
+      "comparisons": "ratio of means for throughput (candidate/reference), latency speedup (reference/candidate), absolute and percentage differences for memory/size; within same workload and backend for precision; CPU vs GPU within same precision/workload; incomplete cells descriptive only",
+      "quality": [
+        "correct_count",
+        "scheduled_count",
+        "valid_count",
+        "intent_to_test_accuracy",
+        "valid_only_accuracy",
+        "category_breakdown",
+        "subjective_points",
+        "subjective_normalized_score",
+        "subjective_valid_only_score",
+        "reviewer_count",
+        "agreement_if_multiple"
+      ]
+    }
+  },
+  "p2": {
+    "allowed_precisions": [
+      "Q8_0",
+      "Q5_K_M",
+      "Q4_K_M"
+    ],
+    "change_only": [
+      "precision and derived artifact path/hash/size"
+    ],
+    "preserve": [
+      "source FP16 hash and lineage",
+      "runtime build and backend profiles",
+      "workloads and frozen token IDs",
+      "quality items and rubrics",
+      "threads/context/batch/KV/flash settings",
+      "schedule/warmups/repetitions",
+      "measurement and scoring rules"
+    ],
+    "report_if_not_comparable": "different tokenizer/template, unsupported flags, offload changes, environment/tool changes or incomplete runs; version and re-baseline if necessary",
+    "quantization_execution_authorized": false
+  }
+}
