@@ -32,6 +32,10 @@ Planned technologies (not installed or validated by project initialization): Pyt
 
 - P1.5 FP16 baseline analysis: COMPLETE / PASS. Formal performance and quality evidence independently validated, consolidated into [docs/fp16-baseline-analysis.md](docs/fp16-baseline-analysis.md) and [results/approved/fp16-baseline.json](results/approved/fp16-baseline.json). Protocol v1.1.1 reference ready for matched Q8_0/Q5_K_M/Q4_K_M comparisons; actual P2 quantization/inference not executed.
 
+- P2.1 PTQ experimental design: COMPLETE / PASS. Three independent conversions from the verified original FP16 using portable CPU llama.cpp b13368, with unchanged benchmark controls. See [docs/quantization-methodology.md](docs/quantization-methodology.md) and [configs/quantization-experiment.json](configs/quantization-experiment.json).
+
+- P2.2 Model quantization: COMPLETE / PASS. Following user-authorized trailing-singleton GGUF shape validation correction (28/28 unit tests passed), the original Q8_0 artifact was revalidated without requantization; Q5_K_M and Q4_K_M were independently converted from the unchanged FP16 source in one sequential continuation. Actual file sizes: Q8_0 1.895 GB (46.79% smaller), Q5_K_M 1.286 GB (63.89% smaller), Q4_K_M 1.117 GB (68.62% smaller). All three passed structural and SHA-256 acceptance; original FAIL/BLOCKED records preserved. See [docs/model-quantization.md](docs/model-quantization.md) and [results/approved/quantization-models.json](results/approved/quantization-models.json). P2.3 inference and formal benchmarks remain NOT VERIFIED and unexecuted.
+
 | Directory | Purpose |
 | --- | --- |
 | `configs/` | Versioned configuration templates |

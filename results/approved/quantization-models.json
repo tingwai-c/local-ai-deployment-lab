@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0.0",
+  "stage": "P2.2",
+  "status": "PASS",
+  "protocol_version": "1.1.1",
+  "protocol_config_sha256": "749aae02b8884d8be5901d66ae8f593494bae960d61cb2980d09c7f93cd17c7b",
+  "baseline_sha256": "fa2f30b11df75b868263179f480a640ed01fefe12c5d78b85a4486718481db85",
+  "source_model": {
+    "id": "qwen2.5-1.5b-instruct",
+    "precision": "FP16",
+    "format": "GGUF",
+    "path": "models/qwen2.5-1.5b-instruct-fp16.gguf",
+    "size_bytes": 3560416288,
+    "sha256": "fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649",
+    "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "source_revision_reported": "91cad51",
+    "header_observed": {
+      "magic": "GGUF",
+      "version": 3,
+      "tensor_count": 339,
+      "metadata_count": 26
+    },
+    "identity_verification": "PASS"
+  },
+  "runtime_build": "b13368",
+  "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+  "shape_validation_rule": "gguf-v3-trailing-singletons-v1",
+  "acceptance_session": "20270102T095007Z-p2-quantization-c4b8731f",
+  "prior_failed_session": "20270102T093428Z-p2-quantization-9b8ce6f5",
+  "prior_attempt_records_preserved": true,
+  "prior_attempts_sha256": "9dd5e6dd8cf5dcecefd76224d0de9cd429629bbd2f9c479595290556cedbea56",
+  "acceptance_summary_sha256": "c3499804ed0a302bf41d5566f2fd3ea683030267b16597ab81d85b8b03601b2c",
+  "new_quantization_launches_in_continuation": 2,
+  "models": [
+    {
+      "precision": "Q8_0",
+      "path": "models/quantized/qwen2.5-1.5b-instruct-q8_0.gguf",
+      "sha256": "8b1b72c20c081b8c18a13c8df51b847ac69bae50b0bc4ffabd4acb8f7c00cb34",
+      "size_bytes": 1894538688,
+      "size_gb": 1.894538688,
+      "size_gib": 1.7644266486167908,
+      "size_reduction_percent": 46.788843361228885,
+      "compression_ratio": 1.8793051366813787,
+      "tensor_payload_bpw": 8.501916087441927,
+      "whole_file_bpw_including_overhead": 8.528733244498866,
+      "tensor_type_inventory": {
+        "Q8_0": {
+          "count": 198,
+          "elements": 1776943104,
+          "payload_bytes": 1888002048
+        },
+        "F32": {
+          "count": 141,
+          "elements": 144896,
+          "payload_bytes": 579584
+        }
+      },
+      "tensor_count": 339,
+      "element_count": 1777088000,
+      "metadata_count": 26,
+      "metadata_changes": [
+        "general.file_type"
+      ],
+      "shape_padding_differences": 339,
+      "conversion_wall_seconds": 5.296999999991385,
+      "conversion_started_at_utc": "2027-01-02T09:34:35.233695+00:00",
+      "conversion_finished_at_utc": "2027-01-02T09:34:40.529788+00:00",
+      "conversion_exit_code": 0,
+      "cleanup_verified": true,
+      "resource_observations": {
+        "samples": 17,
+        "min_available_ram_gib": 11.871623992919922,
+        "min_disk_free_gib": 797.053840637207,
+        "peak_process_working_mib": 4438.18359375,
+        "peak_process_private_mib": 1162.43359375,
+        "peak_system_cpu_percent": 29.44297082228117,
+        "peak_gpu_device_utilization_percent": 19.0,
+        "peak_gpu_device_vram_mib": 1841.0
+      },
+      "provenance": {
+        "acceptance_session": "20270102T095007Z-p2-quantization-c4b8731f",
+        "acceptance_attempt": "20270102T095007Z-p2-quantization-c4b8731f__Q8_0__a01",
+        "conversion_session": "20270102T093428Z-p2-quantization-9b8ce6f5",
+        "conversion_attempt": "20270102T093428Z-p2-quantization-9b8ce6f5__Q8_0__a01",
+        "conversion_argv": [
+          "tools/llama.cpp/cpu/llama-quantize.exe",
+          "models/qwen2.5-1.5b-instruct-fp16.gguf",
+          "models/quantized/.staging/20270102T093428Z-p2-quantization-9b8ce6f5/qwen2.5-1.5b-instruct-q8_0.gguf",
+          "Q8_0",
+          "4"
+        ],
+        "runtime_build": "b13368",
+        "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+        "quantizer_sha256": "0b70b898e1ec6da9f2b86de6c90826d5979e788d2d696f43e07954abd664b2bc",
+        "integrity_status": "PASS",
+        "shape_validation_rule": "gguf-v3-trailing-singletons-v1",
+        "integrity_record_sha256": "4ccaba5d1308fd25d189674a53356271874d1916532e18f01cf600cc0efef743"
+      },
+      "inference_status": "NOT VERIFIED"
+    },
+    {
+      "precision": "Q5_K_M",
+      "path": "models/quantized/qwen2.5-1.5b-instruct-q5_k_m.gguf",
+      "sha256": "8095a20e1809ee6cf9056d76fc04e907d16348b98fe89ec5230779c8c7533b19",
+      "size_bytes": 1285500864,
+      "size_gb": 1.285500864,
+      "size_gib": 1.197215974330902,
+      "size_reduction_percent": 63.894647141890616,
+      "compression_ratio": 2.7696724192944613,
+      "tensor_payload_bpw": 5.76018208664962,
+      "whole_file_bpw_including_overhead": 5.786999243706558,
+      "tensor_type_inventory": {
+        "Q6_K": {
+          "count": 29,
+          "elements": 431554560,
+          "payload_bytes": 354009600
+        },
+        "F32": {
+          "count": 141,
+          "elements": 144896,
+          "payload_bytes": 579584
+        },
+        "Q5_K": {
+          "count": 169,
+          "elements": 1345388544,
+          "payload_bytes": 924954624
+        }
+      },
+      "tensor_count": 339,
+      "element_count": 1777088000,
+      "metadata_count": 26,
+      "metadata_changes": [
+        "general.file_type"
+      ],
+      "shape_padding_differences": 339,
+      "conversion_wall_seconds": 19.0,
+      "conversion_started_at_utc": "2027-01-02T09:50:40.193643+00:00",
+      "conversion_finished_at_utc": "2027-01-02T09:50:59.185741+00:00",
+      "conversion_exit_code": 0,
+      "cleanup_verified": true,
+      "resource_observations": {
+        "samples": 61,
+        "min_available_ram_gib": 12.298595428466797,
+        "min_disk_free_gib": 795.855167388916,
+        "peak_process_working_mib": 4494.8984375,
+        "peak_process_private_mib": 1108.6875,
+        "peak_system_cpu_percent": 34.798534798534796,
+        "peak_gpu_device_utilization_percent": 19.0,
+        "peak_gpu_device_vram_mib": 1873.0
+      },
+      "provenance": {
+        "acceptance_session": "20270102T095007Z-p2-quantization-c4b8731f",
+        "acceptance_attempt": "20270102T095007Z-p2-quantization-c4b8731f__Q5_K_M__a01",
+        "conversion_session": "20270102T095007Z-p2-quantization-c4b8731f",
+        "conversion_attempt": "20270102T095007Z-p2-quantization-c4b8731f__Q5_K_M__a01",
+        "conversion_argv": [
+          "tools/llama.cpp/cpu/llama-quantize.exe",
+          "models/qwen2.5-1.5b-instruct-fp16.gguf",
+          "models/quantized/.staging/20270102T095007Z-p2-quantization-c4b8731f/qwen2.5-1.5b-instruct-q5_k_m.gguf",
+          "Q5_K_M",
+          "4"
+        ],
+        "runtime_build": "b13368",
+        "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+        "quantizer_sha256": "0b70b898e1ec6da9f2b86de6c90826d5979e788d2d696f43e07954abd664b2bc",
+        "integrity_status": "PASS",
+        "shape_validation_rule": "gguf-v3-trailing-singletons-v1",
+        "integrity_record_sha256": "7ab35e0d0d2d187bbe306947e1c5dd6527f93e21c09e2a707447ba07660efb42"
+      },
+      "inference_status": "NOT VERIFIED"
+    },
+    {
+      "precision": "Q4_K_M",
+      "path": "models/quantized/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "sha256": "1c317569216dd8b6169c5def536e18394b948468afb408b067e70c9840e53ad0",
+      "size_bytes": 1117327296,
+      "size_gb": 1.117327296,
+      "size_gib": 1.0405921339988708,
+      "size_reduction_percent": 68.61807143828008,
+      "compression_ratio": 3.1865473086947658,
+      "tensor_payload_bpw": 5.0031072856268235,
+      "whole_file_bpw_including_overhead": 5.029924442683761,
+      "tensor_type_inventory": {
+        "Q6_K": {
+          "count": 29,
+          "elements": 431554560,
+          "payload_bytes": 354009600
+        },
+        "F32": {
+          "count": 141,
+          "elements": 144896,
+          "payload_bytes": 579584
+        },
+        "Q4_K": {
+          "count": 169,
+          "elements": 1345388544,
+          "payload_bytes": 756781056
+        }
+      },
+      "tensor_count": 339,
+      "element_count": 1777088000,
+      "metadata_count": 26,
+      "metadata_changes": [
+        "general.file_type"
+      ],
+      "shape_padding_differences": 339,
+      "conversion_wall_seconds": 21.235000000015134,
+      "conversion_started_at_utc": "2027-01-02T09:51:23.561602+00:00",
+      "conversion_finished_at_utc": "2027-01-02T09:51:44.808517+00:00",
+      "conversion_exit_code": 0,
+      "cleanup_verified": true,
+      "resource_observations": {
+        "samples": 68,
+        "min_available_ram_gib": 12.220531463623047,
+        "min_disk_free_gib": 794.7468757629395,
+        "peak_process_working_mib": 4495.26171875,
+        "peak_process_private_mib": 1108.5859375,
+        "peak_system_cpu_percent": 30.66132264529058,
+        "peak_gpu_device_utilization_percent": 20.0,
+        "peak_gpu_device_vram_mib": 1886.0
+      },
+      "provenance": {
+        "acceptance_session": "20270102T095007Z-p2-quantization-c4b8731f",
+        "acceptance_attempt": "20270102T095007Z-p2-quantization-c4b8731f__Q4_K_M__a01",
+        "conversion_session": "20270102T095007Z-p2-quantization-c4b8731f",
+        "conversion_attempt": "20270102T095007Z-p2-quantization-c4b8731f__Q4_K_M__a01",
+        "conversion_argv": [
+          "tools/llama.cpp/cpu/llama-quantize.exe",
+          "models/qwen2.5-1.5b-instruct-fp16.gguf",
+          "models/quantized/.staging/20270102T095007Z-p2-quantization-c4b8731f/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "Q4_K_M",
+          "4"
+        ],
+        "runtime_build": "b13368",
+        "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+        "quantizer_sha256": "0b70b898e1ec6da9f2b86de6c90826d5979e788d2d696f43e07954abd664b2bc",
+        "integrity_status": "PASS",
+        "shape_validation_rule": "gguf-v3-trailing-singletons-v1",
+        "integrity_record_sha256": "891bae4b5e8d9658d8b681eb9ee1d5ef632bc639a38f1f38d0bc1a88710e466d"
+      },
+      "inference_status": "NOT VERIFIED"
+    }
+  ],
+  "inference_status": "NOT VERIFIED",
+  "limitations": [
+    "GGUF structural and byte identity checks do not establish inference compatibility or quality",
+    "conversion observations are sampled, not inference benchmark data",
+    "loaded DLL enumeration and whole-system snapshot comparison NOT VERIFIED"
+  ]
+}
