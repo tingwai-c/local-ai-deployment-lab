@@ -1,0 +1,1715 @@
+{
+  "schema_version": "1.0.0",
+  "baseline_id": "ladl-fp16-windows-native-v1",
+  "stage": "P1.5",
+  "status": "PASS",
+  "analysis_protocol_version": "1.1.1",
+  "inference_protocol_version": "1.1.0",
+  "protocol_provenance": {
+    "analysis_config_sha256": "749aae02b8884d8be5901d66ae8f593494bae960d61cb2980d09c7f93cd17c7b",
+    "analysis_methodology_sha256": "ce6fba93a3332f965ae77b653b249e1aff4a75970cd18eb9b21747799cbc3a2b",
+    "inference_config_sha256": "d85d72c14fabeae0fb4609117c5872637c9eb9b6ab1267a6d1ccc8a0e7f130e4",
+    "inference_methodology_sha256": "e7f98acfe32732d7fb7b91baca4ce8514b3c9da788c93c5b0efe5ec5b57a05cb",
+    "revision_scope": "score 0 reason required, score 1 optional; user authorized after scoring before unblinding; inference and scoring unchanged"
+  },
+  "model": {
+    "id": "qwen2.5-1.5b-instruct",
+    "precision": "FP16",
+    "format": "GGUF",
+    "size_bytes": 3560416288,
+    "size_gb": 3.560416288,
+    "size_gib": 3.315896064043045,
+    "sha256": "fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649",
+    "integrity_status": "PASS"
+  },
+  "source_sha256": {
+    "benchmarks/raw/20270102T044037Z-1.1.0-formal-performance-bb89d3e6/manifest.json": "b4edaf0d2fbb32524151dd13ada263324b5db4d2cdadfbb08e4a8bb35239e2c8",
+    "benchmarks/raw/20270102T044037Z-1.1.0-formal-performance-bb89d3e6/trials.jsonl": "4ce77558755724d5476ce1cf15d8514a430239cadf8b8fc90f49b050a67049c1",
+    "benchmarks/raw/20270102T044037Z-1.1.0-formal-performance-bb89d3e6/summary.json": "517500688bc0b5c2a6e194491b70e01a112141f4229e8d432eb4eabc60a9708e",
+    "benchmarks/raw/20270102T044037Z-1.1.0-formal-performance-bb89d3e6/summary.csv": "7f21aa3c764a6a4101390173b11364fb2af01f0feab200f98e723fdd2dc4bdff",
+    "benchmarks/raw/20270102T045918Z-1.1.0-formal-quality-836d5dab/manifest.json": "b4edaf0d2fbb32524151dd13ada263324b5db4d2cdadfbb08e4a8bb35239e2c8",
+    "benchmarks/raw/20270102T045918Z-1.1.0-formal-quality-836d5dab/trials.jsonl": "45a237f2dfad399b2e91f97760abd233eb13ae78e78392accb4afbcfce1917fb",
+    "benchmarks/raw/20270102T045918Z-1.1.0-formal-quality-836d5dab/reviewed-quality-3087bb08/reviewed-trials.jsonl": "844e560a65dd88a776ffe73ed9c641ffafa510ccbdf95b137d1f1e8f02165f2e",
+    "benchmarks/raw/20270102T045918Z-1.1.0-formal-quality-836d5dab/reviewed-quality-3087bb08/review-provenance.json": "4a1beb2f04155c99d83303e5e0093a4e7e1622aaede6eb1aadfd33cabe570f2c",
+    "benchmarks/raw/20270102T045918Z-1.1.0-formal-quality-836d5dab/reviewed-quality-3087bb08/objective-summary.json": "1616ee91fec939f0884756138cf742360658c7b1363a293538301311fd2fb614",
+    "benchmarks/raw/20270102T045918Z-1.1.0-formal-quality-836d5dab/reviewed-quality-3087bb08/manual-ratings-v1.1.1/validation-before-unblinding.json": "f9483a551da80cb6a11a2623873f914bf3ab038c537eb12154659bb377ca223c",
+    "benchmarks/raw/20270102T045918Z-1.1.0-formal-quality-836d5dab/reviewed-quality-3087bb08/manual-ratings-v1.1.1/blind-ratings.jsonl": "1f7464298bffe0c79864edf426f2821e2bdf28d970518ae89d7e2a502dd73380",
+    "benchmarks/raw/20270102T045918Z-1.1.0-formal-quality-836d5dab/reviewed-quality-3087bb08/manual-ratings-v1.1.1/unblinded-ratings.jsonl": "2ebaf41fdaa2a15ea61a6a1ff3a7664d00d9e4faf9ee63c10c071de9a49816ca",
+    "benchmarks/raw/20270102T045918Z-1.1.0-formal-quality-836d5dab/reviewed-quality-3087bb08/manual-ratings-v1.1.1/quality-summary.json": "c5c4a37ec8de7c93277f76622ce7a540108540c0b7a64b0e5edbdef81dcb61c8",
+    "benchmarks/raw/20270102T035125Z-1.1.0-tokenizer-a93b46a6/prompts.json": "391de6e5bf355f7fd17d632e747221c0b11364c3fb2bff86e33fea7d3de81a69",
+    "benchmarks/raw/20270102T041816Z-1.1.0-formal-performance-475d1adf/trials.jsonl": "79d8f5f57ed5f0084511ded24745713da3c10a9c8ea1d5d38013b91615067790"
+  },
+  "conditions": {
+    "os_build": 26300,
+    "logical_processors": 24,
+    "runtime_build": "b13368",
+    "runtime_commit": "7b923e60af99239b876f33c192b736623ab573cf",
+    "runtime_artifact_provenance": {
+      "win-cpu": {
+        "dll_inventory_sha256": {
+          "ggml-base.dll": "71ece3f497486a5cd3c08893039b0ae44a8eae3833c157b7ef55e475ba3892c1",
+          "ggml-cpu-alderlake.dll": "3bcf7f7d7f01101e189cbb5758fc33ac9e0f3241d6f9134c1ee792b47077cf90",
+          "ggml-cpu-cannonlake.dll": "f9fb5c4033e0655cf11586cba2d3d0100592260e96fcb7351b20ac14fa837537",
+          "ggml-cpu-cascadelake.dll": "cbf18d2dd1f2a394c1351ae9ecaeb2b0ccf62592c7120d94b697acd9104b5c64",
+          "ggml-cpu-cooperlake.dll": "f8e5d7440010aa6ebe6d0d0fcee4e3c0b53d6c395ce1c6c25227fff769a893fd",
+          "ggml-cpu-haswell.dll": "f172cffa8600ade4d46d8c0ea403c5f3159b48d589202cfb058a6befd2355c77",
+          "ggml-cpu-icelake.dll": "cdad66b5ed5ad8ad16e63f5a77eda192029dac2b1e9808e0810aba174531aadb",
+          "ggml-cpu-ivybridge.dll": "2192762a2ddf644c67635d2916422be1488a19d84e6de20bc9b142e59d3aeb90",
+          "ggml-cpu-piledriver.dll": "10c72c810179201b4a6f801a37593f724580f833cde7be6c827bd50df1edb479",
+          "ggml-cpu-sandybridge.dll": "7fd77da17d81509ede9978177f95d8590e3157bb9d2fb00ae7f71b38a3614ec0",
+          "ggml-cpu-sapphirerapids.dll": "0c736ece3cd7d1c9b53d41a0caa2d8beee5d6ab927582585e3439f1a5caa6c3c",
+          "ggml-cpu-skylakex.dll": "d71160cdb034b017c238b352cbbbbe6750d7a9358245183e608ff55df2c843e5",
+          "ggml-cpu-sse42.dll": "4b80a936290ef3a493569c122ae7b0751cb56fd721640c9d70592a9f83a771d8",
+          "ggml-cpu-x64.dll": "d23cd00a3fe8eed14f99b91a73187f2d1e900d0ddfb8673780159d14e223d416",
+          "ggml-cpu-zen4.dll": "e72f464e72aa0f2ceb876bbc33efab741e7de67a62c02fb94160cac5653f5eaf",
+          "ggml-rpc.dll": "34ab7d24aaa15eadd571c1568052a1dce35f35bab84b8faece53d17361bdb75c",
+          "ggml.dll": "7e929a23a5c800668d81862aad853286cf23c828651bf8adfef38567c85fd3d7",
+          "libomp.dll": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40",
+          "llama-batched-bench-impl.dll": "70da2a1f7b4ad6a07039c85d7fa347bd78e7ef3f0949a7fbdad12782d6d17d39",
+          "llama-bench-impl.dll": "89d63eff051ffeab7096ce463caa8159d8f0e458648de0ce674744bd03d31786",
+          "llama-cli-impl.dll": "fc92ce7540251a53e5090a2199ed5c93ef5dd07ca31e0b15793a78a5e174678d",
+          "llama-common.dll": "953a9c36db72f4edc162a728ef9cb9b02da7d85bbb0d1b0eaeb031a552361ebb",
+          "llama-completion-impl.dll": "b10e3ca0050fa1b18ba0d8f5f4710c85af2aa19563c1fa562353d39fd71f54b7",
+          "llama-fit-params-impl.dll": "c42479e8a453682fb8e7c9fc66af8227d5a44d7bcf0cdc92249cb48f9b86f32a",
+          "llama-perplexity-impl.dll": "034afa3d80df7b5fab85223e415fdf5fa140f9023a345b2b2f9284ae14b48bf0",
+          "llama-quantize-impl.dll": "b40c970c0f5b92f8505eb836323b24a56586097d41326ad547d8a6e780b79827",
+          "llama-server-impl.dll": "31923b72b5b436294df62dc2804ece4bbffc30228166bc0cad6b9e3f63b6703c",
+          "llama.dll": "626c7a7d36af55e49eafafa7027006d3acce3514330be559d9c49376d7251d8e",
+          "mtmd.dll": "987ae9aba8773228d4c0043a60f0ffff833693fc9e2c0fd6268f4f2058119ca2"
+        },
+        "executables": {
+          "performance": {
+            "filename": "llama-completion.exe",
+            "sha256": "3bea3a2ed9a75a57daeb5148886d4811fe62d45f4d12d851750e0a0fcfcc995d"
+          },
+          "quality": {
+            "filename": "llama-cli.exe",
+            "sha256": "56a50c65c050fb02f264f119fe9cd4ed6657624136c68ba8da573efa58410d68"
+          }
+        }
+      },
+      "win-gpu": {
+        "dll_inventory_sha256": {
+          "cublas64_13.dll": "db5a1d5a0ed0ef126e005fc7449d3584353aaeb8739a18d716fe74be1254a3da",
+          "cublasLt64_13.dll": "ca478e1ea932f883ef4fc284f8f33d910079df4e77f9a2ec38d9b4387795f96f",
+          "cudart64_13.dll": "16ab35d8150b6105b7e49da264d360db4ece090157ad48d226c1dc7254136008",
+          "ggml-base.dll": "71ece3f497486a5cd3c08893039b0ae44a8eae3833c157b7ef55e475ba3892c1",
+          "ggml-cpu-alderlake.dll": "3bcf7f7d7f01101e189cbb5758fc33ac9e0f3241d6f9134c1ee792b47077cf90",
+          "ggml-cpu-cannonlake.dll": "f9fb5c4033e0655cf11586cba2d3d0100592260e96fcb7351b20ac14fa837537",
+          "ggml-cpu-cascadelake.dll": "cbf18d2dd1f2a394c1351ae9ecaeb2b0ccf62592c7120d94b697acd9104b5c64",
+          "ggml-cpu-cooperlake.dll": "f8e5d7440010aa6ebe6d0d0fcee4e3c0b53d6c395ce1c6c25227fff769a893fd",
+          "ggml-cpu-haswell.dll": "f172cffa8600ade4d46d8c0ea403c5f3159b48d589202cfb058a6befd2355c77",
+          "ggml-cpu-icelake.dll": "cdad66b5ed5ad8ad16e63f5a77eda192029dac2b1e9808e0810aba174531aadb",
+          "ggml-cpu-ivybridge.dll": "2192762a2ddf644c67635d2916422be1488a19d84e6de20bc9b142e59d3aeb90",
+          "ggml-cpu-piledriver.dll": "10c72c810179201b4a6f801a37593f724580f833cde7be6c827bd50df1edb479",
+          "ggml-cpu-sandybridge.dll": "7fd77da17d81509ede9978177f95d8590e3157bb9d2fb00ae7f71b38a3614ec0",
+          "ggml-cpu-sapphirerapids.dll": "0c736ece3cd7d1c9b53d41a0caa2d8beee5d6ab927582585e3439f1a5caa6c3c",
+          "ggml-cpu-skylakex.dll": "d71160cdb034b017c238b352cbbbbe6750d7a9358245183e608ff55df2c843e5",
+          "ggml-cpu-sse42.dll": "4b80a936290ef3a493569c122ae7b0751cb56fd721640c9d70592a9f83a771d8",
+          "ggml-cpu-x64.dll": "d23cd00a3fe8eed14f99b91a73187f2d1e900d0ddfb8673780159d14e223d416",
+          "ggml-cpu-zen4.dll": "e72f464e72aa0f2ceb876bbc33efab741e7de67a62c02fb94160cac5653f5eaf",
+          "ggml-cuda.dll": "7f85e5a725936d606d3057305ceb77cb0e1ffb8734c84ca7a36c08369598ae82",
+          "ggml-rpc.dll": "34ab7d24aaa15eadd571c1568052a1dce35f35bab84b8faece53d17361bdb75c",
+          "ggml.dll": "7e929a23a5c800668d81862aad853286cf23c828651bf8adfef38567c85fd3d7",
+          "libomp.dll": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40",
+          "llama-batched-bench-impl.dll": "70da2a1f7b4ad6a07039c85d7fa347bd78e7ef3f0949a7fbdad12782d6d17d39",
+          "llama-bench-impl.dll": "89d63eff051ffeab7096ce463caa8159d8f0e458648de0ce674744bd03d31786",
+          "llama-cli-impl.dll": "fc92ce7540251a53e5090a2199ed5c93ef5dd07ca31e0b15793a78a5e174678d",
+          "llama-common.dll": "953a9c36db72f4edc162a728ef9cb9b02da7d85bbb0d1b0eaeb031a552361ebb",
+          "llama-completion-impl.dll": "b10e3ca0050fa1b18ba0d8f5f4710c85af2aa19563c1fa562353d39fd71f54b7",
+          "llama-fit-params-impl.dll": "c42479e8a453682fb8e7c9fc66af8227d5a44d7bcf0cdc92249cb48f9b86f32a",
+          "llama-perplexity-impl.dll": "034afa3d80df7b5fab85223e415fdf5fa140f9023a345b2b2f9284ae14b48bf0",
+          "llama-quantize-impl.dll": "b40c970c0f5b92f8505eb836323b24a56586097d41326ad547d8a6e780b79827",
+          "llama-server-impl.dll": "31923b72b5b436294df62dc2804ece4bbffc30228166bc0cad6b9e3f63b6703c",
+          "llama.dll": "626c7a7d36af55e49eafafa7027006d3acce3514330be559d9c49376d7251d8e",
+          "mtmd.dll": "987ae9aba8773228d4c0043a60f0ffff833693fc9e2c0fd6268f4f2058119ca2"
+        },
+        "executables": {
+          "performance": {
+            "filename": "llama-completion.exe",
+            "sha256": "3bea3a2ed9a75a57daeb5148886d4811fe62d45f4d12d851750e0a0fcfcc995d"
+          },
+          "quality": {
+            "filename": "llama-cli.exe",
+            "sha256": "56a50c65c050fb02f264f119fe9cd4ed6657624136c68ba8da573efa58410d68"
+          }
+        }
+      }
+    },
+    "backend_profiles": [
+      {
+        "id": "win-cpu",
+        "path": "tools/llama.cpp/cpu/llama-cli.exe",
+        "device": "none",
+        "gpu_layers": 0,
+        "kv_offload": false,
+        "op_offload": false,
+        "fit": "off",
+        "expected_offloaded_layers": 0,
+        "performance_path": "tools/llama.cpp/cpu/llama-completion.exe"
+      },
+      {
+        "id": "win-gpu",
+        "path": "tools/llama.cpp/cuda/llama-cli.exe",
+        "device": "CUDA0",
+        "gpu_layers": "all",
+        "kv_offload": true,
+        "op_offload": true,
+        "fit": "off",
+        "expected_offloaded_layers": 29,
+        "performance_path": "tools/llama.cpp/cuda/llama-completion.exe"
+      }
+    ],
+    "common": {
+      "context_tokens": 1024,
+      "threads": 4,
+      "batch_threads": 4,
+      "batch_tokens": 128,
+      "micro_batch_tokens": 128,
+      "kv_cache_type_k": "f16",
+      "kv_cache_type_v": "f16",
+      "flash_attention": "off",
+      "mmap": true,
+      "mlock": false,
+      "temperature": 0,
+      "seed": 42,
+      "streams": 1,
+      "concurrent_requests": 1,
+      "fresh_process_per_request": true,
+      "runtime_warmup": "enabled_default",
+      "verbosity": 5,
+      "log_timestamps": true,
+      "offline": true,
+      "prompt_cache_reuse": false,
+      "single_turn": true,
+      "timeout_seconds": 180,
+      "language_encoding": "UTF-8",
+      "unsupported_setting_policy": "block_and_version_protocol_before_measured_runs"
+    },
+    "session": {
+      "preflight": {
+        "minimum_available_ram_gib": 8,
+        "minimum_available_gpu_vram_mib": 5120,
+        "minimum_project_disk_free_gib": 5,
+        "cpu_utilization_max_percent": 15,
+        "gpu_utilization_max_percent": 30,
+        "gpu_temperature_max_c": 65,
+        "observation_window_seconds": 5,
+        "wait_limit_seconds": 120
+      },
+      "power_condition": "AC connected; record existing Windows power profile; no settings changes",
+      "thermal_condition": "record idle temperatures and load; pause between processes until preflight gates recover",
+      "minimum_pause_seconds": 15,
+      "conditions_to_record": [
+        "OS build",
+        "CPU model and logical processors",
+        "RAM total and available",
+        "GPU model and device index",
+        "GPU driver",
+        "VRAM total and available",
+        "existing Windows power mode if accessible",
+        "AC/battery status",
+        "runtime/build and DLL hashes",
+        "model SHA-256 and size",
+        "background load",
+        "telemetry/tool versions",
+        "cache state and environment deviations"
+      ],
+      "cache_policy": "warm filesystem/runtime caches; do not flush OS caches or change system settings; fresh model/context each request",
+      "environment_policy": "repo-local cache/temp/profile paths; remove inherited LLAMA_ARG_*; no external models or services; no persistent server; stop if external writes/elevation needed"
+    },
+    "telemetry": {
+      "clock": "monotonic high-resolution elapsed clock; UTC timestamp for provenance",
+      "ram_sample_interval_ms": 200,
+      "gpu_sample_interval_ms": 250,
+      "idle_gpu_baseline_window_seconds": 5,
+      "identical_sampling_on_cpu_gpu": true,
+      "telemetry_failures": "null and explicit NOT_VERIFIED reason; sampled metrics are not instantaneous peaks",
+      "power": "read-only existing NVIDIA-SMI device power; CPU/package and wall power only if existing non-admin authorized measurement accessible; no new tools/packages"
+    },
+    "performance_schedule": {
+      "external_warmup_order": [
+        "win-cpu/P128-G128",
+        "win-gpu/P128-G128",
+        "win-cpu/P512-G128",
+        "win-gpu/P512-G128"
+      ],
+      "measured_round_order": [
+        [
+          "win-cpu/P128-G128",
+          "win-gpu/P128-G128",
+          "win-cpu/P512-G128",
+          "win-gpu/P512-G128"
+        ],
+        [
+          "win-gpu/P128-G128",
+          "win-cpu/P512-G128",
+          "win-gpu/P512-G128",
+          "win-cpu/P128-G128"
+        ],
+        [
+          "win-cpu/P512-G128",
+          "win-gpu/P512-G128",
+          "win-cpu/P128-G128",
+          "win-gpu/P128-G128"
+        ],
+        [
+          "win-gpu/P512-G128",
+          "win-cpu/P128-G128",
+          "win-gpu/P128-G128",
+          "win-cpu/P512-G128"
+        ],
+        [
+          "win-gpu/P512-G128",
+          "win-cpu/P512-G128",
+          "win-gpu/P128-G128",
+          "win-cpu/P128-G128"
+        ]
+      ],
+      "repetitions_per_backend_workload": 5,
+      "discarded_external_warmups_per_backend_workload_per_session": 1,
+      "prompt_mode": "raw_no_conversation",
+      "fixed_generation_tokens": 128,
+      "ignore_eos": true
+    },
+    "frozen_inputs": [
+      {
+        "item_id": "P128-G128",
+        "word_count": 120,
+        "prompt_tokens": 128,
+        "prompt_sha256": "1467a6ea4855d68c76d1130d8654d915a9a7f7b6bf92191332ff0a22ffedf729",
+        "token_ids_sha256": "65a3bbd7ea8d5974e253a473f8b178db3f82c03659d618f0f4e11bb3e4ec63cc"
+      },
+      {
+        "item_id": "P512-G128",
+        "word_count": 504,
+        "prompt_tokens": 512,
+        "prompt_sha256": "9a0e6daa50900cffbbbd66852c77de3489b7b5b2e4294f2c337e654ceeb94ec4",
+        "token_ids_sha256": "79f16a8a2a6af05d3c7c72eedb89c73fefca9d9cd8cc4ba8a1c787a17b939f3f"
+      }
+    ],
+    "dataset_id": "ladl-quality-v1",
+    "dataset_sha256": "bbcedd18ca559b901cc50b234341f5a7dd4cb05046672cef8769ec8e7aefe9e5",
+    "quality_rules": {
+      "dataset_id": "ladl-quality-v1",
+      "dataset_source": "original fixed synthetic questions authored for this protocol; no external service",
+      "prompt_mode": "built-in GGUF chat template; single turn; no additional system prompt beyond frozen template defaults",
+      "max_generation_tokens": 128,
+      "ignore_eos": false,
+      "repetitions_per_item_per_backend": 1,
+      "planned_requests": 48,
+      "objective_scoring": {
+        "normalization": "Unicode NFC then strip leading/trailing whitespace; case-sensitive exact match; no removal of punctuation, Markdown, explanations or internal spaces",
+        "score_correct": 1,
+        "score_incorrect": 0,
+        "accuracy_denominator": "all 16 scheduled objective items; failed/missing answer counted as 0 in intent-to-test accuracy; also report valid-only accuracy and coverage"
+      },
+      "subjective_scoring": {
+        "criterion_scale": [
+          0,
+          1
+        ],
+        "max_points_per_item": 4,
+        "justification_required_for_scores": [
+          0
+        ],
+        "score": "sum four criteria; report per criterion and mean normalized score out of 100; no equivalence to objective accuracy",
+        "review": "blind randomized response IDs, same rubric and reviewer for all conditions; prefer two independent reviewers and report agreement and adjudication; if one reviewer label single-rater",
+        "denominator": "8 scheduled subjective items x 4 points; failed/missing responses score 0 in intent-to-test summary; report valid-only score and coverage separately",
+        "hide_from_reviewer": [
+          "precision",
+          "backend",
+          "run timings",
+          "other model outputs until first ratings saved"
+        ],
+        "truncated_output": "score returned text against rubric; mark truncation"
+      },
+      "order": "O01-O16 then S01-S08; alternate backend order by item index (odd CPU first, even GPU first); separate session/track from performance"
+    }
+  },
+  "performance": {
+    "session_id": "20270102T044037Z-1.1.0-formal-performance-bb89d3e6",
+    "formal_trials": 20,
+    "warmups_excluded": 4,
+    "groups": [
+      {
+        "backend": "win-cpu",
+        "workload": "P128-G128",
+        "prompt_tokens": 128,
+        "generated_tokens": 128,
+        "external_warmups_excluded": 1,
+        "valid_formal_trials": 5,
+        "metrics": {
+          "model_size_bytes": {
+            "unit": "bytes",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 3560416288,
+            "sample_sd_ddof1": 0.0,
+            "median": 3560416288,
+            "min": 3560416288,
+            "max": 3560416288
+          },
+          "prompt_tps": {
+            "unit": "tokens/s",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 108.95,
+            "sample_sd_ddof1": 0.7283543093852043,
+            "median": 109.34,
+            "min": 108.16,
+            "max": 109.72
+          },
+          "generation_tps": {
+            "unit": "tokens/s",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 15.004,
+            "sample_sd_ddof1": 0.07765307463326826,
+            "median": 15.01,
+            "min": 14.89,
+            "max": 15.1
+          },
+          "ttft_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "ttfv_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "response_latency_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "wall_latency_ms": {
+            "unit": "ms",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 10938.893880008254,
+            "sample_sd_ddof1": 38.247885247338196,
+            "median": 10926.295400015078,
+            "min": 10891.894200001843,
+            "max": 10985.49260001164
+          },
+          "load_initialize_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "peak_working_set_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 3068.48125,
+            "sample_sd_ddof1": 0.1729899913560753,
+            "median": 3068.4453125,
+            "min": 3068.33984375,
+            "max": 3068.77734375
+          },
+          "peak_private_bytes_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 240.97578125,
+            "sample_sd_ddof1": 0.18868441016847418,
+            "median": 240.90234375,
+            "min": 240.875,
+            "max": 241.3125
+          },
+          "peak_vram_used_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 898.0,
+            "sample_sd_ddof1": 74.21253263431993,
+            "median": 872.0,
+            "min": 848.0,
+            "max": 1029.0
+          },
+          "delta_vram_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 2.8,
+            "sample_sd_ddof1": 16.88786546606764,
+            "median": 5.0,
+            "min": -24.0,
+            "max": 23.0
+          },
+          "gpu_power_mean_w": {
+            "unit": "W",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 7.776861301156655,
+            "sample_sd_ddof1": 0.1201495612862684,
+            "median": 7.795213012140951,
+            "min": 7.627719201136411,
+            "max": 7.89949418563754
+          },
+          "gpu_energy_j": {
+            "unit": "J",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 83.90675108971581,
+            "sample_sd_ddof1": 1.799874416226496,
+            "median": 83.7406097549433,
+            "min": 82.01196302163896,
+            "max": 86.51293416156173
+          },
+          "cpu_package_power_mean_w": {
+            "unit": "W",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "wall_power_mean_w": {
+            "unit": "W",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "native_completion_load_ms": {
+            "unit": "ms",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 843.394,
+            "sample_sd_ddof1": 7.624190448827987,
+            "median": 840.62,
+            "min": 835.62,
+            "max": 853.55
+          },
+          "power_observed_seconds": {
+            "unit": "s",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 10.788749940000708,
+            "sample_sd_ddof1": 0.10577192294421067,
+            "median": 10.7462419999938,
+            "min": 10.725934999994934,
+            "max": 10.977171200007433
+          }
+        }
+      },
+      {
+        "backend": "win-cpu",
+        "workload": "P512-G128",
+        "prompt_tokens": 512,
+        "generated_tokens": 128,
+        "external_warmups_excluded": 1,
+        "valid_formal_trials": 5,
+        "metrics": {
+          "model_size_bytes": {
+            "unit": "bytes",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 3560416288,
+            "sample_sd_ddof1": 0.0,
+            "median": 3560416288,
+            "min": 3560416288,
+            "max": 3560416288
+          },
+          "prompt_tps": {
+            "unit": "tokens/s",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 107.27,
+            "sample_sd_ddof1": 1.0419452960688504,
+            "median": 107.59,
+            "min": 105.6,
+            "max": 108.1
+          },
+          "generation_tps": {
+            "unit": "tokens/s",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 14.866,
+            "sample_sd_ddof1": 0.07861297602813402,
+            "median": 14.88,
+            "min": 14.74,
+            "max": 14.94
+          },
+          "ttft_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "ttfv_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "response_latency_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "wall_latency_ms": {
+            "unit": "ms",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 14612.573179998435,
+            "sample_sd_ddof1": 51.46045058516436,
+            "median": 14628.250000008848,
+            "min": 14554.323799995473,
+            "max": 14682.337500009453
+          },
+          "load_initialize_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "peak_working_set_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 3068.66796875,
+            "sample_sd_ddof1": 0.16172063706628478,
+            "median": 3068.6484375,
+            "min": 3068.5,
+            "max": 3068.9296875
+          },
+          "peak_private_bytes_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 241.00859375,
+            "sample_sd_ddof1": 0.16734075919362862,
+            "median": 240.953125,
+            "min": 240.8984375,
+            "max": 241.3046875
+          },
+          "peak_vram_used_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 957.8,
+            "sample_sd_ddof1": 78.96644857152941,
+            "median": 989.0,
+            "min": 871.0,
+            "max": 1028.0
+          },
+          "delta_vram_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 13.0,
+            "sample_sd_ddof1": 16.1245154965971,
+            "median": 3.0,
+            "min": 0.0,
+            "max": 36.0
+          },
+          "gpu_power_mean_w": {
+            "unit": "W",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 8.556478963575806,
+            "sample_sd_ddof1": 0.7403209792531223,
+            "median": 8.255908426987535,
+            "min": 8.036266820609818,
+            "max": 9.860518390367696
+          },
+          "gpu_energy_j": {
+            "unit": "J",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 123.97951752220956,
+            "sample_sd_ddof1": 11.624839915551323,
+            "median": 120.12501559541603,
+            "min": 114.97645254716059,
+            "max": 144.18397277831855
+          },
+          "cpu_package_power_mean_w": {
+            "unit": "W",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "wall_power_mean_w": {
+            "unit": "W",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "native_completion_load_ms": {
+            "unit": "ms",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 834.21,
+            "sample_sd_ddof1": 6.359925314026899,
+            "median": 833.2,
+            "min": 825.29,
+            "max": 842.5
+          },
+          "power_observed_seconds": {
+            "unit": "s",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 14.483010419999482,
+            "sample_sd_ddof1": 0.14307693728370138,
+            "median": 14.550187499989988,
+            "min": 14.307197000016458,
+            "max": 14.622352199978195
+          }
+        }
+      },
+      {
+        "backend": "win-gpu",
+        "workload": "P128-G128",
+        "prompt_tokens": 128,
+        "generated_tokens": 128,
+        "external_warmups_excluded": 1,
+        "valid_formal_trials": 5,
+        "metrics": {
+          "model_size_bytes": {
+            "unit": "bytes",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 3560416288,
+            "sample_sd_ddof1": 0.0,
+            "median": 3560416288,
+            "min": 3560416288,
+            "max": 3560416288
+          },
+          "prompt_tps": {
+            "unit": "tokens/s",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 1045.632,
+            "sample_sd_ddof1": 30.20763264474726,
+            "median": 1053.04,
+            "min": 995.43,
+            "max": 1074.62
+          },
+          "generation_tps": {
+            "unit": "tokens/s",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 96.256,
+            "sample_sd_ddof1": 6.413437455842222,
+            "median": 98.21,
+            "min": 84.93,
+            "max": 100.53
+          },
+          "ttft_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "ttfv_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "response_latency_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "wall_latency_ms": {
+            "unit": "ms",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 3645.125699992059,
+            "sample_sd_ddof1": 92.83734100146665,
+            "median": 3607.350599981146,
+            "min": 3583.490699995309,
+            "max": 3809.432399983052
+          },
+          "load_initialize_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "peak_working_set_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 3636.62890625,
+            "sample_sd_ddof1": 0.232544938533394,
+            "median": 3636.62890625,
+            "min": 3636.36328125,
+            "max": 3636.98828125
+          },
+          "peak_private_bytes_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 4157.08984375,
+            "sample_sd_ddof1": 1.1054722007454976,
+            "median": 4156.68359375,
+            "min": 4156.15625,
+            "max": 4158.8125
+          },
+          "peak_vram_used_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 4192.8,
+            "sample_sd_ddof1": 92.97150100971803,
+            "median": 4142.0,
+            "min": 4116.0,
+            "max": 4297.0
+          },
+          "delta_vram_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 3259.8,
+            "sample_sd_ddof1": 13.084341787036902,
+            "median": 3264.0,
+            "min": 3246.0,
+            "max": 3274.0
+          },
+          "gpu_power_mean_w": {
+            "unit": "W",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 32.19172263145091,
+            "sample_sd_ddof1": 6.806463100383389,
+            "median": 35.06696724552525,
+            "min": 20.12407450973073,
+            "max": 36.1700395245326
+          },
+          "gpu_energy_j": {
+            "unit": "J",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 113.35284590530217,
+            "sample_sd_ddof1": 23.933633976302993,
+            "median": 125.0063671538692,
+            "min": 72.02066572699681,
+            "max": 128.80826730963832
+          },
+          "cpu_package_power_mean_w": {
+            "unit": "W",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "wall_power_mean_w": {
+            "unit": "W",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "native_completion_load_ms": {
+            "unit": "ms",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 1487.828,
+            "sample_sd_ddof1": 2.757112620115523,
+            "median": 1487.06,
+            "min": 1485.79,
+            "max": 1492.67
+          },
+          "power_observed_seconds": {
+            "unit": "s",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 3.5243850199971347,
+            "sample_sd_ddof1": 0.09906787065747873,
+            "median": 3.5647898000024725,
+            "min": 3.3475625999853946,
+            "max": 3.5788312000222504
+          }
+        }
+      },
+      {
+        "backend": "win-gpu",
+        "workload": "P512-G128",
+        "prompt_tokens": 512,
+        "generated_tokens": 128,
+        "external_warmups_excluded": 1,
+        "valid_formal_trials": 5,
+        "metrics": {
+          "model_size_bytes": {
+            "unit": "bytes",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 3560416288,
+            "sample_sd_ddof1": 0.0,
+            "median": 3560416288,
+            "min": 3560416288,
+            "max": 3560416288
+          },
+          "prompt_tps": {
+            "unit": "tokens/s",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 2794.556,
+            "sample_sd_ddof1": 122.61597012624411,
+            "median": 2835.54,
+            "min": 2578.44,
+            "max": 2876.4
+          },
+          "generation_tps": {
+            "unit": "tokens/s",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 91.76599999999999,
+            "sample_sd_ddof1": 4.9178023547108936,
+            "median": 91.74,
+            "min": 84.63,
+            "max": 97.78
+          },
+          "ttft_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "ttfv_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "response_latency_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "wall_latency_ms": {
+            "unit": "ms",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 3792.656019999413,
+            "sample_sd_ddof1": 96.54289019839948,
+            "median": 3773.6118999891914,
+            "min": 3711.7561000050046,
+            "max": 3949.6551000047475
+          },
+          "load_initialize_ms": {
+            "unit": "ms",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "peak_working_set_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 3650.1578125,
+            "sample_sd_ddof1": 0.1834399289127949,
+            "median": 3650.203125,
+            "min": 3649.91015625,
+            "max": 3650.37109375
+          },
+          "peak_private_bytes_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 4178.59453125,
+            "sample_sd_ddof1": 0.6316020927872874,
+            "median": 4178.68359375,
+            "min": 4177.859375,
+            "max": 4179.48046875
+          },
+          "peak_vram_used_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 4176.6,
+            "sample_sd_ddof1": 67.97646651599361,
+            "median": 4144.0,
+            "min": 4144.0,
+            "max": 4298.0
+          },
+          "delta_vram_mib": {
+            "unit": "MiB",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 3275.8,
+            "sample_sd_ddof1": 10.779610382569492,
+            "median": 3272.0,
+            "min": 3266.0,
+            "max": 3294.0
+          },
+          "gpu_power_mean_w": {
+            "unit": "W",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 31.23729386022059,
+            "sample_sd_ddof1": 4.857336943849386,
+            "median": 33.08143649129001,
+            "min": 22.727320865165055,
+            "max": 34.269862286206354
+          },
+          "gpu_energy_j": {
+            "unit": "J",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 112.74353846191973,
+            "sample_sd_ddof1": 14.883011941058271,
+            "median": 117.83030076364798,
+            "min": 87.03287525059932,
+            "max": 123.07713982113535
+          },
+          "cpu_package_power_mean_w": {
+            "unit": "W",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "wall_power_mean_w": {
+            "unit": "W",
+            "status": "NOT_VERIFIED",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 0,
+            "n_failed_or_aborted": 0,
+            "mean": null,
+            "sample_sd_ddof1": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "native_completion_load_ms": {
+            "unit": "ms",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 1506.238,
+            "sample_sd_ddof1": 20.35982244519825,
+            "median": 1508.78,
+            "min": 1486.0,
+            "max": 1536.83
+          },
+          "power_observed_seconds": {
+            "unit": "s",
+            "status": "PASS",
+            "n_scheduled": 5,
+            "n_valid": 5,
+            "n_available": 5,
+            "n_failed_or_aborted": 0,
+            "mean": 3.6230502000078557,
+            "sample_sd_ddof1": 0.11608542125485234,
+            "median": 3.573833400005242,
+            "min": 3.5587434000044595,
+            "max": 3.8294384000182617
+          }
+        }
+      }
+    ],
+    "prior_aborted_session": {
+      "session_id": "20270102T041816Z-1.1.0-formal-performance-475d1adf",
+      "passed_warmups": 2,
+      "aborted_scheduled_rows": 22,
+      "included": false
+    }
+  },
+  "quality": {
+    "session_id": "20270102T045918Z-1.1.0-formal-quality-836d5dab",
+    "reviewed_session": "reviewed-quality-3087bb08",
+    "requests": 48,
+    "original_pass": 42,
+    "original_parser_failures": 6,
+    "reviewed_valid": 48,
+    "native_eos": 47,
+    "cap_reached": 2,
+    "reviewer_count": 1,
+    "reviewer_method": "single human rater; user-reported translation assistance; no inter-rater reliability or adjudication",
+    "results": [
+      {
+        "backend": "win-cpu",
+        "subjective": {
+          "points": 30,
+          "max_points": 32,
+          "normalized_percentage": 93.75,
+          "valid_only_percentage": 93.75,
+          "rated_responses": 8,
+          "scheduled_responses": 8,
+          "criteria_rated": 32,
+          "by_category": {
+            "explanation": {
+              "points": 8,
+              "max": 8,
+              "percentage": 100.0
+            },
+            "instruction": {
+              "points": 7,
+              "max": 8,
+              "percentage": 87.5
+            },
+            "summarization": {
+              "points": 7,
+              "max": 8,
+              "percentage": 87.5
+            },
+            "translation": {
+              "points": 8,
+              "max": 8,
+              "percentage": 100.0
+            }
+          },
+          "by_item": {
+            "S01": {
+              "category": "explanation",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 1
+              },
+              "total": 4,
+              "max": 4
+            },
+            "S02": {
+              "category": "explanation",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 1
+              },
+              "total": 4,
+              "max": 4
+            },
+            "S03": {
+              "category": "summarization",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 0
+              },
+              "total": 3,
+              "max": 4
+            },
+            "S04": {
+              "category": "summarization",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 1
+              },
+              "total": 4,
+              "max": 4
+            },
+            "S05": {
+              "category": "translation",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 1
+              },
+              "total": 4,
+              "max": 4
+            },
+            "S06": {
+              "category": "translation",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 1
+              },
+              "total": 4,
+              "max": 4
+            },
+            "S07": {
+              "category": "instruction",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 0
+              },
+              "total": 3,
+              "max": 4
+            },
+            "S08": {
+              "category": "instruction",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 1
+              },
+              "total": 4,
+              "max": 4
+            }
+          },
+          "by_criterion_position": {
+            "C1": 8,
+            "C2": 8,
+            "C3": 8,
+            "C4": 6
+          }
+        },
+        "objective": {
+          "backend": "win-cpu",
+          "scheduled_count": 16,
+          "valid_count": 16,
+          "correct_count": 9,
+          "intent_to_test_accuracy": 0.5625,
+          "valid_only_accuracy": 0.5625,
+          "categories": {
+            "arithmetic": {
+              "scheduled_count": 4,
+              "valid_count": 4,
+              "correct_count": 2,
+              "intent_to_test_accuracy": 0.5,
+              "valid_only_accuracy": 0.5
+            },
+            "instruction": {
+              "scheduled_count": 4,
+              "valid_count": 4,
+              "correct_count": 1,
+              "intent_to_test_accuracy": 0.25,
+              "valid_only_accuracy": 0.25
+            },
+            "logic": {
+              "scheduled_count": 4,
+              "valid_count": 4,
+              "correct_count": 2,
+              "intent_to_test_accuracy": 0.5,
+              "valid_only_accuracy": 0.5
+            },
+            "reading": {
+              "scheduled_count": 4,
+              "valid_count": 4,
+              "correct_count": 4,
+              "intent_to_test_accuracy": 1.0,
+              "valid_only_accuracy": 1.0
+            }
+          }
+        }
+      },
+      {
+        "backend": "win-gpu",
+        "subjective": {
+          "points": 32,
+          "max_points": 32,
+          "normalized_percentage": 100.0,
+          "valid_only_percentage": 100.0,
+          "rated_responses": 8,
+          "scheduled_responses": 8,
+          "criteria_rated": 32,
+          "by_category": {
+            "explanation": {
+              "points": 8,
+              "max": 8,
+              "percentage": 100.0
+            },
+            "instruction": {
+              "points": 8,
+              "max": 8,
+              "percentage": 100.0
+            },
+            "summarization": {
+              "points": 8,
+              "max": 8,
+              "percentage": 100.0
+            },
+            "translation": {
+              "points": 8,
+              "max": 8,
+              "percentage": 100.0
+            }
+          },
+          "by_item": {
+            "S01": {
+              "category": "explanation",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 1
+              },
+              "total": 4,
+              "max": 4
+            },
+            "S02": {
+              "category": "explanation",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 1
+              },
+              "total": 4,
+              "max": 4
+            },
+            "S03": {
+              "category": "summarization",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 1
+              },
+              "total": 4,
+              "max": 4
+            },
+            "S04": {
+              "category": "summarization",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 1
+              },
+              "total": 4,
+              "max": 4
+            },
+            "S05": {
+              "category": "translation",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 1
+              },
+              "total": 4,
+              "max": 4
+            },
+            "S06": {
+              "category": "translation",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 1
+              },
+              "total": 4,
+              "max": 4
+            },
+            "S07": {
+              "category": "instruction",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 1
+              },
+              "total": 4,
+              "max": 4
+            },
+            "S08": {
+              "category": "instruction",
+              "criteria": {
+                "C1": 1,
+                "C2": 1,
+                "C3": 1,
+                "C4": 1
+              },
+              "total": 4,
+              "max": 4
+            }
+          },
+          "by_criterion_position": {
+            "C1": 8,
+            "C2": 8,
+            "C3": 8,
+            "C4": 8
+          }
+        },
+        "objective": {
+          "backend": "win-gpu",
+          "scheduled_count": 16,
+          "valid_count": 16,
+          "correct_count": 9,
+          "intent_to_test_accuracy": 0.5625,
+          "valid_only_accuracy": 0.5625,
+          "categories": {
+            "arithmetic": {
+              "scheduled_count": 4,
+              "valid_count": 4,
+              "correct_count": 2,
+              "intent_to_test_accuracy": 0.5,
+              "valid_only_accuracy": 0.5
+            },
+            "instruction": {
+              "scheduled_count": 4,
+              "valid_count": 4,
+              "correct_count": 1,
+              "intent_to_test_accuracy": 0.25,
+              "valid_only_accuracy": 0.25
+            },
+            "logic": {
+              "scheduled_count": 4,
+              "valid_count": 4,
+              "correct_count": 2,
+              "intent_to_test_accuracy": 0.5,
+              "valid_only_accuracy": 0.5
+            },
+            "reading": {
+              "scheduled_count": 4,
+              "valid_count": 4,
+              "correct_count": 4,
+              "intent_to_test_accuracy": 1.0,
+              "valid_only_accuracy": 1.0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "comparison_formulas": {
+    "model_size_reduction_percent": "100 * (B - C) / B",
+    "compression_ratio_x": "B / C",
+    "prompt_or_generation_speedup_x": "C / B",
+    "latency_speedup_x": "B / C",
+    "latency_reduction_percent": "100 * (B - C) / B",
+    "ram_or_vram_reduction_percent": "100 * (B - C) / B",
+    "absolute_resource_reduction": "B - C",
+    "quality_change_percentage_points": "C_percent - B_percent",
+    "guard": "B=FP16 baseline, C=candidate; same backend/workload/metric definition, complete matched cells; unavailable or nonpositive denominator => null, no ratio for incomplete cells; report absolute delta separately; VRAM delta ratio only for positive reference and meaningful comparable device-level measurements; do not infer CPU/process/system power."
+  },
+  "p2": {
+    "eligible_precisions": [
+      "Q8_0",
+      "Q5_K_M",
+      "Q4_K_M"
+    ],
+    "protocol_reuse_status": "PASS (design/provenance only; no quantized artifacts tested)",
+    "requirements": [
+      "source FP16 hash and lineage",
+      "runtime build and backend profiles",
+      "workloads and frozen token IDs",
+      "quality items and rubrics",
+      "threads/context/batch/KV/flash settings",
+      "schedule/warmups/repetitions",
+      "measurement and scoring rules"
+    ],
+    "additional_checks": [
+      "new variant hash, lineage, quantizer build and command",
+      "fresh matching v1.1.1 pilot evidence and frozen token IDs/template verification",
+      "same runtime/backend settings, resource gates, scoring rules and schedule",
+      "non-comparable if essential differences or missing evidence"
+    ],
+    "quantization_executed": false
+  },
+  "limitations": [
+    "small single-machine sample of five performance trials per cell; 16 objective and 8 subjective items per backend",
+    "single-rater, user-reported translation assistance; potential inconsistent rubric application; no inter-rater agreement",
+    "post-scoring pre-unblinding justification rule revision; scores unchanged",
+    "device VRAM/power/energy rather than process-specific or system measurements; sampled peaks and observed interval only",
+    "TTFT/TTFV/response-only latency/CLI load-initialize/CPU package and wall power unavailable; effective RNG seed and current Windows power profile not verified",
+    "warm-cache fresh-process wall latency includes startup and internal warm-up; short contexts; no long-context, concurrency or cold-start claims",
+    "native completion generation throughput uses 127 eval runs for 128 generated tokens; native completion load time is not pure disk I/O",
+    "two quality outputs reached cap; score visible text only; exact-match tests penalize formatting",
+    "no significance or causal generalization; no quantized model evaluated"
+  ]
+}

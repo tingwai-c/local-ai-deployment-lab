@@ -30,6 +30,8 @@ Planned technologies (not installed or validated by project initialization): Pyt
 
 - P1.4 FP16 model quality evaluation: COMPLETE / PASS. All 48 formal inference requests validated (six original CRLF parser failures preserved); objective accuracy 9/16 (56.25%) on both CPU/GPU; single-rater subjective scores CPU 30/32 (93.75%), GPU 32/32 (100%). Protocol v1.1.1 changes only justification documentation, authorized after scoring and before unblinding; original v1.1.0 inference preserved. See [docs/fp16-quality-evaluation.md](docs/fp16-quality-evaluation.md).
 
+- P1.5 FP16 baseline analysis: COMPLETE / PASS. Formal performance and quality evidence independently validated, consolidated into [docs/fp16-baseline-analysis.md](docs/fp16-baseline-analysis.md) and [results/approved/fp16-baseline.json](results/approved/fp16-baseline.json). Protocol v1.1.1 reference ready for matched Q8_0/Q5_K_M/Q4_K_M comparisons; actual P2 quantization/inference not executed.
+
 | Directory | Purpose |
 | --- | --- |
 | `configs/` | Versioned configuration templates |
